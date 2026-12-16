@@ -1,106 +1,278 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a09"><meta name="description" content="Dan's Daily Picks — follow the picks, make your call, and compete for points.">
-<title>Dan's Daily Picks</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080908">
+<meta name="description" content="Dan's Daily Picks — Dan's Diamond and your predictions.">
+<title>Dan's Daily Picks | Dan's Diamond</title>
 <style>
-:root{--bg:#080a09;--panel:#111513;--gold:#d5b36b;--gold2:#f2d991;--ink:#f7f5ee;--muted:#aaa99f;--line:rgba(213,179,107,.25);--green:#45d68b;--blue:#9ac7ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#92703a35,transparent 40%),radial-gradient(ellipse at 100% 55%,#17452e20,transparent 37%),linear-gradient(180deg,#111613 0%,var(--bg) 50%,#050606 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:19px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px;min-width:0;text-decoration:none}.brand-mark{width:66px;height:58px;position:relative;flex:none;display:grid;place-items:center;background:transparent;transform-style:preserve-3d;animation:logoTurn 8s ease-in-out infinite;filter:drop-shadow(0 3px 8px #d5b36b4a)}.brand-emblem{width:100%;height:100%;overflow:visible}.brand-fallback{display:none}.brand-title{font-size:clamp(16px,2.2vw,23px);font-weight:950;letter-spacing:.105em;white-space:nowrap}.brand-sub{font-size:9px;letter-spacing:.24em;color:var(--gold);margin-top:5px;font-weight:850}.header-actions{display:flex;align-items:center;gap:9px}.lang-toggle{display:flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:#ffffff08}.lang-toggle button{border:0;border-radius:99px;background:transparent;color:var(--muted);font-size:10px;font-weight:900;padding:7px 10px}.lang-toggle button.active{background:var(--gold);color:#17130a}.round-pill,.status-pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:10px;letter-spacing:.09em;color:var(--gold2);white-space:nowrap;background:#d5b36b0c}
-nav{display:flex;gap:19px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff0c;overflow:auto}nav a{text-decoration:none;color:#b9b7ad;font-size:11px;font-weight:850;white-space:nowrap}nav a:hover{color:var(--gold2)}
-.hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;padding:46px 0 35px;min-height:282px;background:radial-gradient(ellipse at 3% 18%,#ffe7b22a,transparent 19%),radial-gradient(ellipse at 95% 18%,#ffe7b222,transparent 20%)}.eyebrow,.section-kicker{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:950}.hero h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.045em;line-height:.98;margin:11px 0 13px}.hero h1 em{font-family:Georgia,serif;color:var(--gold2);font-weight:500}.hero p{font-size:14px;line-height:1.7;color:var(--muted);max-width:620px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn-primary,.btn-ghost{border-radius:11px;padding:12px 16px;font-size:11px;font-weight:950;letter-spacing:.07em;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}.btn-primary{border:1px solid #f0d28d;background:linear-gradient(135deg,#f2d991,#b98d45);color:#17130b}.btn-ghost{border:1px solid var(--line);background:#ffffff07;color:var(--ink)}.btn-primary:hover,.btn-ghost:hover{transform:translateY(-2px)}
-.hero-art{height:215px;position:relative;display:grid;place-items:center;perspective:900px}.hero-orbit{position:absolute;width:205px;height:205px;border:1px solid #d5b36b48;border-radius:50%;transform:rotateX(67deg) rotateZ(-25deg);animation:orbitSpin 18s linear infinite}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #d5b36b30;border-radius:50%;inset:17px}.hero-orbit:after{inset:34px}.hero-diamond{width:128px;height:128px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(145deg,#f4d991,#775622 50%,#e2c276);filter:drop-shadow(0 15px 25px #000b);animation:diamondFloat 4s ease-in-out infinite}.hero-diamond span{width:91%;height:91%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center;background:radial-gradient(circle at 50% 28%,#272b24,#090b0a 72%);font:italic 900 76px Georgia,serif;color:var(--gold2)}.hero-stamp{position:absolute;right:5%;bottom:15px;border:1px solid var(--line);background:#101311e8;border-radius:999px;padding:8px 12px;color:var(--gold2);font-size:9px;letter-spacing:.14em;font-weight:900;transform:rotate(-6deg)}
-.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#d5b36b0a}.ticker-track{display:flex;gap:34px;white-space:nowrap;width:max-content;padding:11px 0;animation:tickerMove 31s linear infinite}.ticker span{font-size:9px;font-weight:950;letter-spacing:.2em;color:#d6c18e}.ticker i{font-style:normal;color:#6b5a36}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:21px 0 31px}.stat{padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(140deg,#1b1d19,#101211);box-shadow:0 8px 26px #0003}.stat-label{font-size:9px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;font-weight:900}.stat-value{font-size:30px;font-weight:950;margin-top:4px;color:var(--gold2);font-variant-numeric:tabular-nums}.stat-note{font-size:10px;color:#817f75;margin-top:2px}
-.section{padding:12px 0 29px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:17px}.section-head h2{font-size:25px;letter-spacing:-.03em;margin:6px 0 0}.section-head p{font-size:12px;line-height:1.5;color:var(--muted);margin:6px 0 0}.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.filter-btn{border:1px solid var(--line);background:#ffffff06;color:#b9b7ad;border-radius:99px;padding:8px 12px;font-size:10px;font-weight:900}.filter-btn.active{background:#d5b36b20;color:var(--gold2);border-color:#d5b36b91}
-.picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.pick-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b211d,#101412 66%);padding:17px;box-shadow:0 18px 48px #0008;animation:cardIn .55s both}.pick-card:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-140px;top:-135px;border:1px solid #d5b36b20;box-shadow:0 0 0 18px #d5b36b08,0 0 0 36px #d5b36b05;pointer-events:none}.pick-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}.league-chip,.market-chip{font-size:9px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;border-radius:99px;padding:7px 10px}.league-chip{background:#d5b36b18;color:var(--gold2);border:1px solid #d5b36b37}.market-chip{border:1px solid #ffffff15;color:#c5c3b9;background:#ffffff06}.matchup-title{text-align:center;margin:16px 0 3px;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:850}.matchup-date{text-align:center;min-height:14px;font-size:9px;color:#777e74;margin-bottom:11px}
-.diamond-stage{display:grid;place-items:center;perspective:1000px;padding:5px 0 2px}.diamond-shell{width:min(100%,440px);height:171px;position:relative;transform-style:preserve-3d;filter:drop-shadow(0 12px 13px #0008);animation:diamondTurn 7s ease-in-out infinite}.pick-card:nth-child(2n) .diamond-shell{animation-delay:-2.6s}.diamond-frame{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(140deg,#f1d48e,#8a682f 50%,#e5c57d);padding:2px}.diamond-inner{width:100%;height:100%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:flex;overflow:hidden;background:#0d110f}
-.team-side{width:50%;height:100%;min-width:0;border:0;border-radius:0;color:var(--ink);background:linear-gradient(135deg,#1d2420,#0d110f);padding:24px 12% 21px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center;position:relative;transition:background .25s,filter .25s}.team-side+.team-side{border-left:1px solid #d5b36b62}.team-side.official{background:linear-gradient(145deg,#236d49,#0e3927 82%);color:#effff5;box-shadow:inset 0 0 0 2px #68edaa}.team-side.official:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,#ffffff19 49%,transparent 67%);transform:translateX(-130%);animation:greenShine 5.2s ease-in-out infinite;pointer-events:none}.team-side.user-choice{box-shadow:inset 0 0 0 2px var(--blue);background-color:#173047}.team-side.official.user-choice{box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 6px #68edaa}.team-side:disabled{cursor:default}.team-side:not(:disabled):hover{filter:brightness(1.23)}.side-label{font-size:8px;letter-spacing:.12em;font-weight:950;color:var(--gold2);min-height:11px}.team-side.official .side-label{color:#c9ffdd}.team-side.user-choice .side-label{color:var(--blue)}.team-name{font-size:clamp(10px,1.3vw,15px);font-weight:950;line-height:1.18;overflow-wrap:anywhere}.team-line{font-size:11px;font-weight:950;color:var(--gold2);letter-spacing:.05em}.team-side.official .team-line{color:#baffd3}.dan-pick-tag{position:absolute;bottom:17%;font-size:7px;letter-spacing:.12em;font-weight:1000;color:#cbffde}.your-pick-note{text-align:center;min-height:18px;color:var(--muted);font-size:10px;margin-top:6px}.your-pick-note strong{color:var(--blue)}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid #ffffff0c}.pick-source{font-size:9px;color:#92948b}.pick-source strong{color:var(--gold2)}.pick-region{font-size:9px;color:#9b9c92;text-transform:uppercase;letter-spacing:.1em}.empty-state{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:34px 18px;text-align:center;color:var(--muted);font-size:12px}
-.community-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.community-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1a201c,#101311);padding:19px}.community-panel h3{margin:6px 0 7px;font-size:18px}.community-panel p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.team-form{display:flex;gap:8px;margin-top:15px}.team-form input{min-width:0;flex:1;background:#090d0b;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font-size:12px;outline:none}.team-form input:focus{border-color:var(--gold)}.team-form button{border:1px solid #e7c879;background:linear-gradient(135deg,#f2d991,#b98d45);color:#17130b;border-radius:10px;padding:0 14px;font-size:10px;font-weight:950}.team-status{font-size:10px;min-height:16px;margin-top:9px;color:var(--green)}.leaderboard-empty{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid #ffffff10;margin-top:15px}.leaderboard-icon{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-size:18px}.leaderboard-empty strong{display:block;font-size:11px;color:var(--ink)}.leaderboard-empty span{display:block;font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
-footer{border-top:1px solid var(--line);margin-top:22px;padding:22px 0 35px;color:#8c8e85;font-size:10px;line-height:1.7}footer strong{color:#d9c48f}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@keyframes logoTurn{0%,100%{transform:perspective(500px) rotateY(-12deg)}50%{transform:perspective(500px) rotateY(12deg)}}@keyframes orbitSpin{from{transform:rotateX(67deg) rotateZ(-25deg)}to{transform:rotateX(67deg) rotateZ(335deg)}}@keyframes diamondFloat{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-8px) rotateY(7deg)}}@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes diamondTurn{0%,100%{transform:perspective(900px) rotateY(-8deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(8deg) rotateX(-2deg) translateY(-3px)}}@keyframes greenShine{0%,58%,100%{transform:translateX(-130%)}75%{transform:translateX(130%)}}@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:850px){.hero{grid-template-columns:1.1fr .7fr}.hero-art{height:185px}.hero-orbit{width:175px;height:175px}.hero-diamond{width:112px;height:112px}.picks-grid{grid-template-columns:1fr}.diamond-shell{max-width:470px}.community-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{width:calc(100% - 22px)}header{padding:14px 0}.brand-mark{width:43px;height:43px}.brand-fallback{font-size:29px}.brand-title{font-size:15px;letter-spacing:.08em}.brand-sub{font-size:7px}.header-actions{gap:5px}.round-pill{display:none}.lang-toggle button{padding:7px 8px}.hero{display:block;padding:35px 0 24px;min-height:0}.hero h1{font-size:42px}.hero p{font-size:12px}.hero-art{height:140px;margin-top:15px}.hero-orbit{width:135px;height:135px}.hero-diamond{width:88px;height:88px}.hero-diamond span{font-size:55px}.hero-stamp{right:12%;bottom:5px}.stats{gap:7px;padding:16px 0 24px}.stat{padding:11px 10px}.stat-label{font-size:8px;letter-spacing:.08em}.stat-value{font-size:24px}.stat-note{font-size:9px}.section-head{align-items:start;flex-direction:column}.section-head h2{font-size:22px}.filter-row{gap:6px}.filter-btn{padding:7px 9px;font-size:9px}.pick-card{padding:13px}.diamond-shell{height:154px}.team-side{padding-left:10%;padding-right:10%}.team-name{font-size:11px}.team-line{font-size:10px}.dan-pick-tag{font-size:6px}.team-form{flex-direction:column}.team-form button{min-height:42px}.footer-row{display:block}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{--bg:#070908;--panel:#111511;--panel2:#171d18;--gold:#d5ae5d;--gold2:#f3d990;--white:#f5f4ee;--muted:#a6a79e;--line:#d5ae5d45;--green:#35d27d;--greenDeep:#124b30;--red:#e76a6a;--shadow:0 22px 60px #000b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -8%,#b88b3a27,transparent 37%),radial-gradient(ellipse at 5% 46%,#254a3421,transparent 31%),linear-gradient(180deg,#101511 0%,#080a08 43%,#050606 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{width:min(1080px,calc(100% - 34px));margin:auto}
+header{height:69px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d5ae5d2b;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand-logo{width:44px;height:38px;filter:drop-shadow(0 3px 9px #d5ae5d55);flex:none}
+.brand-name{font-size:13px;font-weight:950;letter-spacing:.16em;white-space:nowrap}
+.brand-tag{font-size:7px;color:var(--gold);letter-spacing:.2em;margin-top:4px;font-weight:850}
+.head-right{display:flex;align-items:center;gap:9px}
+.language{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:#fff1}
+.language button{border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:9px;font-weight:950;padding:7px 9px}
+.language button.active{background:var(--gold);color:#18150d}
+.round-tag{font-size:8px;letter-spacing:.12em;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:7px 9px}
+.intro-stage{height:340px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;isolation:isolate}
+.stage-glow{position:absolute;width:440px;height:255px;top:38px;left:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#d1a34b32 0%,#bd8c3320 37%,transparent 73%);filter:blur(14px);z-index:-2}
+.stage-lights{position:absolute;inset:0;opacity:.52;z-index:-2;background:radial-gradient(ellipse at 8% 28%,#f2d9953a 0 1px,transparent 4px),radial-gradient(ellipse at 92% 24%,#f2d99538 0 1px,transparent 4px),radial-gradient(ellipse at 17% 65%,#d5ae5d20 0 1px,transparent 5px),radial-gradient(ellipse at 84% 65%,#d5ae5d20 0 1px,transparent 5px)}
+.orbit{position:absolute;width:250px;height:250px;border:1px solid #d5ae5d3e;border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);animation:orbit 22s linear infinite;z-index:-1}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:18px;border:1px solid #d5ae5d24;border-radius:50%}.orbit:after{inset:38px}
+.diamond-arrival{width:166px;height:166px;animation:diamondArrival 1.8s cubic-bezier(.16,.82,.25,1) both}
+.diamond-float{width:100%;height:100%;animation:diamondFloat 5.5s ease-in-out 1.8s infinite}
+.intro-diamond{width:100%;height:100%;position:relative;display:grid;place-items:center;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(140deg,#ffe9a5 0%,#9b702e 25%,#f9df98 49%,#74501b 73%,#e8c875 100%);filter:drop-shadow(0 20px 25px #000b)}
+.intro-diamond:before{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:radial-gradient(circle at 50% 28%,#30372d,#080b09 72%)}
+.intro-diamond:after{content:"";position:absolute;inset:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:1px solid #f6d99175;background:linear-gradient(135deg,#ffffff09,transparent 48%,#f3d9900d)}
+.intro-logo{position:relative;z-index:1;width:83px;height:75px;filter:drop-shadow(0 2px 10px #e5b95e7c)}
+.intro-title{margin-top:19px;font-family:Georgia,serif;font-size:clamp(21px,3vw,28px);letter-spacing:.18em;color:var(--gold2);text-shadow:0 3px 17px #d5ae5d35;animation:titleArrive 1.2s .55s both}
+.intro-rule{width:190px;height:1px;margin-top:11px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:lineArrive 1.2s .8s both}
+.section{padding:14px 0 27px}
+.section-top{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-kicker{font-size:8px;color:var(--gold);font-weight:950;letter-spacing:.22em;text-transform:uppercase}
+.section-title{font-family:Georgia,serif;font-size:23px;letter-spacing:.04em;margin:5px 0 0;font-weight:600}
+.feed-status{font-size:8px;color:var(--gold2);letter-spacing:.14em;border:1px solid var(--line);border-radius:999px;padding:7px 10px;white-space:nowrap}
+.picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 15px}
+.pick-card{min-width:0;padding:13px 13px 14px;border:1px solid #d5ae5d30;border-radius:17px;background:linear-gradient(145deg,#171d18,#0c100d);box-shadow:0 13px 38px #0006;animation:cardArrive .65s both}
+.pick-card:nth-child(2n){animation-delay:.12s}
+.pick-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sport-tag,.market-tag{font-size:8px;font-weight:950;letter-spacing:.13em;border-radius:999px;padding:7px 9px}
+.sport-tag{background:#d5ae5d1b;color:var(--gold2);border:1px solid #d5ae5d39}
+.market-tag{color:#c6c9c1;border:1px solid #ffffff1c;background:#ffffff05}
+.game-date{text-align:center;font-size:8px;color:#92958c;margin:9px 0 1px;min-height:12px;letter-spacing:.08em}
+.diamond-stage{display:grid;place-items:center;perspective:1100px;padding:3px 0 0}
+.pick-diamond{width:min(100%,470px);height:184px;position:relative;perspective:1100px;filter:drop-shadow(0 13px 14px #0009)}
+.flip-core{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.18,.75,.2,1)}
+.pick-card.revealed .flip-core{transform:rotateY(180deg)}
+.diamond-face{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(142deg,#f5d58a,#8e682b 30%,#f4d68d 52%,#775320 76%,#e5c477);padding:3px}
+.diamond-face:before{content:"";position:absolute;inset:4px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:radial-gradient(ellipse at 50% 45%,#212920,#090c0a 72%)}
+.diamond-front{display:grid;place-items:center}
+.front-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.front-icon{font-size:31px;filter:drop-shadow(0 3px 6px #d5ae5d45)}
+.front-league{font-size:16px;font-weight:950;letter-spacing:.2em;color:var(--gold2)}
+.front-word{font-size:7px;color:#bdb9a9;letter-spacing:.22em;font-weight:900}
+.diamond-back{transform:rotateY(180deg)}
+.back-content{position:absolute;inset:8px 11%;z-index:1;display:flex;align-items:center;justify-content:center}
+.match-side{height:100%;width:50%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:19px 10px 12px;position:relative;gap:5px}
+.match-side+ .match-side{border-left:1px solid #d5ae5d50}
+.match-side-name{font-size:clamp(10px,1.2vw,14px);line-height:1.18;font-weight:950;overflow-wrap:anywhere}
+.match-side-line{font-size:12px;font-weight:950;color:var(--gold2);letter-spacing:.06em}
+.dan-label{font-size:7px;letter-spacing:.13em;font-weight:1000;text-transform:uppercase;color:var(--gold2);border:1px solid #d5ae5d77;border-radius:999px;padding:4px 7px;background:#d5ae5d17}
+.vs-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:25px;height:25px;border:1px solid #d5ae5d70;border-radius:50%;background:#111710;display:grid;place-items:center;font-size:7px;letter-spacing:.05em;font-weight:950;color:var(--gold2)}
+.pick-question{margin:11px 0 8px;text-align:center;font-size:8px;letter-spacing:.14em;font-weight:950;color:#d2d2c8;text-transform:uppercase}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice-button{min-width:0;min-height:45px;border:1px solid #aeb3aa54;border-radius:10px;background:linear-gradient(145deg,#252b27,#141a16);color:#f0f1eb;padding:8px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .2s,border .2s,box-shadow .2s,transform .2s}
+.choice-button:hover:not(:disabled){border-color:#fff;box-shadow:0 0 0 1px #ffffff88,0 0 16px #ffffff28}
+.choice-button.is-selected{background:linear-gradient(140deg,#36d984,#116039);border:2px solid #fff;box-shadow:0 0 0 1px #35d27d,0 0 19px #35d27d60;color:#fff;transform:translateY(-1px)}
+.choice-button:disabled{cursor:default;opacity:1}
+.choice-name{font-size:9px;font-weight:950;line-height:1.2;overflow-wrap:anywhere}
+.choice-line{font-size:8px;color:var(--gold2);font-weight:850}
+.choice-button.is-selected .choice-line{color:#e4ffed}
+.pick-lock-note{min-height:14px;text-align:center;margin-top:7px;color:#a7b4a7;font-size:8px}
+.pick-lock-note strong{color:#b8f4ce}
+.empty-state{grid-column:1/-1;padding:27px 15px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:11px}
+.record-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#181e19,#0c100d);padding:16px 17px;box-shadow:var(--shadow)}
+.record-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.record-totals{display:flex;align-items:center;gap:7px}
+.record-pill{font-size:8px;font-weight:950;letter-spacing:.08em;padding:7px 9px;border-radius:999px}
+.record-pill.correct{color:#a9f3c5;background:#1b5838;border:1px solid #35d27d70}
+.record-pill.incorrect{color:#ffc0c0;background:#5c2424;border:1px solid #e76a6a70}
+.record-rows{display:grid;gap:10px}
+.record-row{display:grid;grid-template-columns:50px 53px 1fr;align-items:center;gap:9px}
+.record-league{font-size:8px;font-weight:950;color:var(--gold2);letter-spacing:.12em}
+.record-number{font-size:8px;color:#c4c7bf;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.meter-slot{height:9px;border-radius:3px;background:#343b35;border:1px solid #59615866}
+.meter-slot.correct{background:linear-gradient(90deg,#1c8e51,#43df87);border-color:#65e89d}
+.meter-slot.incorrect{background:linear-gradient(90deg,#9e3434,#f07a7a);border-color:#f19b9b}
+.meter-slot.pending{background:#9a762d;border-color:#d5ae5d}
+.record-legend{display:flex;gap:13px;margin-top:12px;color:#a9aaa2;font-size:7px;letter-spacing:.07em}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px}
+.legend-dot.green{background:var(--green)}.legend-dot.red{background:var(--red)}.legend-dot.gold{background:var(--gold)}
+.stake-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#181e19,#0d110e);padding:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.stake-copy{min-width:0}
+.stake-title{font-size:12px;font-weight:950;letter-spacing:.04em;color:#f2f0e8}
+.stake-title small{font-size:9px;color:#a6a69a;font-weight:650;letter-spacing:0;margin-left:4px}
+.stake-sub{font-size:8px;color:#a3a69d;line-height:1.5;margin-top:5px;max-width:460px}
+.stake-field{display:flex;align-items:center;min-width:155px;width:30%;border:1px solid #d5ae5d70;border-radius:10px;background:#080b09;padding:0 12px}
+.stake-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:20px;font-weight:900;padding:11px 0;text-align:center}
+.stake-field input::placeholder{color:#70766d;font-size:13px;font-weight:650}
+.stake-note{font-size:7px;color:#899087;line-height:1.5;margin:8px 2px 0}
+.books-panel{border:1px solid #d5ae5d26;border-radius:16px;background:#101511;padding:15px 17px}
+.books-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.books-title{font-size:9px;color:var(--gold2);font-weight:950;letter-spacing:.15em;text-transform:uppercase}
+.books-availability{font-size:7px;color:#999f95}
+.book-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.book-link{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;padding:8px 9px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff06;color:#ecece5;text-decoration:none;font-size:8px;font-weight:850;transition:border .2s,background .2s}
+.book-link:hover{border-color:#d5ae5d99;background:#d5ae5d14}
+.book-link span:last-child{color:var(--gold2)}
+.legal-note{font-size:7px;color:#92988e;line-height:1.55;margin:9px 1px 0}
+footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-height:1.5}
+@keyframes orbit{from{transform:rotateX(68deg) rotateZ(-22deg)}to{transform:rotateX(68deg) rotateZ(338deg)}}
+@keyframes diamondArrival{0%{opacity:0;transform:scale(2.45) translateY(62px) rotateZ(-12deg);filter:blur(9px)}55%{opacity:1;transform:scale(.92) translateY(-3px) rotateZ(1deg);filter:blur(0)}100%{transform:scale(1) translateY(0) rotateZ(0)}}
+@keyframes diamondFloat{0%,100%{transform:translateY(0) rotateY(-7deg)}50%{transform:translateY(-8px) rotateY(7deg)}}
+@keyframes titleArrive{from{opacity:0;transform:translateY(12px);letter-spacing:.34em}to{opacity:1;transform:translateY(0);letter-spacing:.18em}}
+@keyframes lineArrive{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+@keyframes cardArrive{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.picks-grid{grid-template-columns:1fr}.pick-diamond{height:190px;max-width:495px}.stake-panel{align-items:stretch}.stake-field{width:34%}}
+@media(max-width:520px){.wrap{width:calc(100% - 22px)}header{height:62px}.brand-logo{width:38px;height:33px}.brand-name{font-size:11px;letter-spacing:.12em}.brand-tag{font-size:6px}.round-tag{display:none}.intro-stage{height:295px}.diamond-arrival{width:143px;height:143px}.orbit{width:215px;height:215px}.intro-title{font-size:21px}.section-title{font-size:20px}.pick-card{padding:11px}.pick-diamond{height:167px}.back-content{inset:7px 9%}.match-side{padding-left:9px;padding-right:9px}.match-side-name{font-size:11px}.choice-row{gap:6px}.choice-button{min-height:47px;padding:7px 6px}.choice-name{font-size:8px}.record-panel{padding:13px 12px}.record-row{grid-template-columns:43px 48px 1fr;gap:6px}.meter{gap:3px}.meter-slot{height:8px}.stake-panel{display:block}.stake-field{width:100%;margin-top:12px}.stake-field input{text-align:left}.book-links{grid-template-columns:1fr 1fr}.books-head{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><div class="wrap">
+<body>
+<div class="wrap">
 <header>
   <a class="brand" href="#" aria-label="Dan's Daily Picks home">
-    <div class="brand-mark" aria-label="Dan’s original gold D emblem"><svg class="brand-emblem" viewBox="0 0 120 100" role="img" aria-hidden="true"><defs><linearGradient id="emblemGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".34" stop-color="#d6a84e"/><stop offset=".62" stop-color="#fff0aa"/><stop offset="1" stop-color="#98651d"/></linearGradient><filter id="emblemGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><text x="9" y="83" font-family="Georgia,serif" font-size="100" font-weight="bold" font-style="italic" fill="url(#emblemGold)" stroke="#fff0b0" stroke-opacity=".28" stroke-width="1">D</text><path d="M7 84 L111 11" fill="none" stroke="#6d4515" stroke-width="10" stroke-linecap="round"/><path d="M7 81 L111 8" fill="none" stroke="url(#emblemGold)" stroke-width="6" stroke-linecap="round" filter="url(#emblemGlow)"/><path d="M12 78 L107 12" fill="none" stroke="#fff6d7" stroke-opacity=".8" stroke-width="1.4" stroke-linecap="round"/></svg></div>
-    <div><div class="brand-title">DAN'S DAILY PICKS</div><div class="brand-sub" data-i18n="brandSub">PREDICT · COMPETE · EARN POINTS</div></div>
+    <svg class="brand-logo" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="goldD" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".42" stop-color="#d3a44c"/><stop offset=".7" stop-color="#ffedaa"/><stop offset="1" stop-color="#96651e"/></linearGradient></defs><text x="8" y="83" font-family="Georgia,serif" font-size="100" font-weight="bold" font-style="italic" fill="url(#goldD)">D</text><path d="M7 82 L112 9" stroke="#6d4515" stroke-width="10" stroke-linecap="round"/><path d="M7 79 L112 6" stroke="url(#goldD)" stroke-width="6" stroke-linecap="round"/></svg>
+    <div><div class="brand-name">DAN'S DAILY PICKS</div><div class="brand-tag" data-i18n="brandTag">DAN'S DIAMOND</div></div>
   </a>
-  <div class="header-actions"><div class="lang-toggle" aria-label="Language"><button id="enBtn" class="active" type="button">EN</button><button id="esBtn" type="button">ES</button></div><span class="round-pill" id="roundLabel">ROUND 01</span></div>
+  <div class="head-right">
+    <div class="language"><button id="enBtn" class="active" type="button">EN</button><button id="esBtn" type="button">ES</button></div>
+    <span class="round-tag" id="roundTag">ROUND 01</span>
+  </div>
 </header>
-<nav><a href="#picks" data-i18n="navPicks">TODAY'S PICKS</a><a href="#community" data-i18n="navCommunity">COMMUNITY</a><a href="#leaderboard" data-i18n="navLeaderboard">LEADERBOARD</a></nav>
 <main>
-<section class="hero"><div>
-  <div class="eyebrow" data-i18n="eyebrow">ONE COMMUNITY. TWO LANGUAGES. EVERY LEAGUE.</div>
-  <h1 data-i18n-html="heroTitle">THE GAME IS<br><em>YOUR CALL.</em></h1>
-  <p data-i18n="heroText">Follow Dan's official picks, make your own predictions, and build your reputation. From the major U.S. leagues to Salvadoran soccer and local matchups — everybody can play.</p>
-  <div class="hero-actions"><a href="#picks" class="btn-primary" data-i18n="heroButton">SEE DAN'S PICKS ↘</a><a href="#community" class="btn-ghost" data-i18n="joinButton">JOIN THE COMMUNITY</a></div>
-</div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div><div class="hero-diamond"><span>D</span></div><div class="hero-stamp">DAN'S DAILY PICKS</div></div></section>
-<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>NBA <i>✦</i> NFL <i>✦</i> MLB <i>✦</i> NHL <i>✦</i> SALVADORAN SOCCER <i>✦</i> LOCAL MATCHUPS <i>✦</i> PREDICT <i>✦</i> COMPETE <i>✦</i></span><span>NBA <i>✦</i> NFL <i>✦</i> MLB <i>✦</i> NHL <i>✦</i> SALVADORAN SOCCER <i>✦</i> LOCAL MATCHUPS <i>✦</i> PREDICT <i>✦</i> COMPETE <i>✦</i></span></div></div>
-<section class="stats" aria-label="Your stats">
-<div class="stat"><div class="stat-label" data-i18n="statPoints">YOUR POINTS</div><div class="stat-value" id="pointsValue">0</div><div class="stat-note" data-i18n="statPointsNote">Earn points for correct calls</div></div>
-<div class="stat"><div class="stat-label" data-i18n="statGuesses">YOUR PICKS</div><div class="stat-value" id="guessValue">0</div><div class="stat-note" data-i18n="statGuessesNote">Predictions saved on this device</div></div>
-<div class="stat"><div class="stat-label" data-i18n="statLive">DAN'S PICKS</div><div class="stat-value" id="danCount">0</div><div class="stat-note" data-i18n="statLiveNote">Official selections published</div></div>
+<section class="intro-stage" aria-label="Dan's Diamond">
+  <div class="stage-glow"></div><div class="stage-lights"></div><div class="orbit"></div>
+  <div class="diamond-arrival"><div class="diamond-float"><div class="intro-diamond">
+    <svg class="intro-logo" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="goldHero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".4" stop-color="#d3a44c"/><stop offset=".7" stop-color="#ffedaa"/><stop offset="1" stop-color="#96651e"/></linearGradient></defs><text x="8" y="83" font-family="Georgia,serif" font-size="100" font-weight="bold" font-style="italic" fill="url(#goldHero)">D</text><path d="M7 82 L112 9" stroke="#6d4515" stroke-width="10" stroke-linecap="round"/><path d="M7 79 L112 6" stroke="url(#goldHero)" stroke-width="6" stroke-linecap="round"/></svg>
+  </div></div></div>
+  <div class="intro-title" data-i18n="diamondTitle">DAN'S DIAMOND</div><div class="intro-rule"></div>
 </section>
-<section class="section" id="picks">
-<div class="section-head"><div><div class="section-kicker" data-i18n="pickKicker">THE OFFICIAL CARD</div><h2 data-i18n="pickTitle">Dan's Daily Picks</h2><p data-i18n="pickIntro">The green side is Dan's selection. Choose a side to save your own free prediction.</p></div><span class="status-pill" id="feedStatus" data-i18n="feedStatus">LIVE PICK FEED</span></div>
-<div class="filter-row" id="filters">
-<button class="filter-btn active" data-filter="all" type="button" data-i18n="filterAll">ALL PICKS</button><button class="filter-btn" data-filter="NBA" type="button">NBA</button><button class="filter-btn" data-filter="NFL" type="button">NFL</button><button class="filter-btn" data-filter="MLB" type="button">MLB</button><button class="filter-btn" data-filter="NHL" type="button">NHL</button><button class="filter-btn" data-filter="SV" type="button" data-i18n="filterSV">EL SALVADOR</button><button class="filter-btn" data-filter="COMMUNITY" type="button" data-i18n="filterCommunity">COMMUNITY</button>
-</div><div class="picks-grid" id="picksGrid" aria-live="polite"><div class="empty-state" data-i18n="loading">Loading Dan's picks…</div></div>
+<section class="section" id="gameCard">
+  <div class="section-top"><div class="section-kicker" data-i18n="officialCard">THE CARD</div><span class="feed-status" id="feedStatus">PICKS LOADING</span></div>
+  <div class="picks-grid" id="picksGrid"><div class="empty-state" data-i18n="loading">Loading…</div></div>
 </section>
-<section class="section" id="community"><div class="section-head"><div><div class="section-kicker" data-i18n="communityKicker">PLAY TOGETHER</div><h2 data-i18n="communityTitle">One game. Two countries.</h2><p data-i18n="communityIntro">Make predictions in English or Spanish, represent your team, and compete across borders.</p></div></div>
-<div class="community-grid">
-<div class="community-panel"><div class="section-kicker" data-i18n="teamKicker">YOUR CREW</div><h3 data-i18n="teamTitle">Choose your team</h3><p data-i18n="teamText">Create a team name or enter the name of a crew you want to represent. This prototype saves your choice on this device.</p>
-<form class="team-form" id="teamForm"><input id="teamName" type="text" maxlength="28" placeholder="Enter a team name" data-i18n-placeholder="teamPlaceholder" autocomplete="off"><button type="submit" data-i18n="teamButton">SAVE TEAM</button></form><div class="team-status" id="teamStatus" role="status"></div></div>
-<div class="community-panel" id="leaderboard"><div class="section-kicker" data-i18n="leaderboardKicker">THE RANKINGS</div><h3 data-i18n="leaderboardTitle">Community leaderboard</h3><p data-i18n="leaderboardText">The shared leaderboard will connect when player accounts and the server are added.</p><div class="leaderboard-empty"><div class="leaderboard-icon">✦</div><div><strong data-i18n="leaderboardReady">Ready for the community</strong><span data-i18n="leaderboardNote">Your saved picks and team are local for now — shared rankings are not switched on yet.</span></div></div></div>
-</div></section>
+<section class="section">
+  <div class="section-top"><div class="section-kicker" data-i18n="recordTitle">DAN'S RECORD</div><div class="record-totals"><span class="record-pill correct" id="totalCorrect">0 CORRECT</span><span class="record-pill incorrect" id="totalIncorrect">0 INCORRECT</span></div></div>
+  <div class="record-panel">
+    <div class="record-rows" id="recordRows"></div>
+    <div class="record-legend"><span><i class="legend-dot green"></i><span data-i18n="correctLegend">CORRECT</span></span><span><i class="legend-dot red"></i><span data-i18n="incorrectLegend">INCORRECT</span></span><span><i class="legend-dot gold"></i><span data-i18n="pendingLegend">PENDING</span></span></div>
+  </div>
+</section>
+<section class="section">
+  <div class="stake-panel">
+    <div class="stake-copy"><div class="stake-title"><span data-i18n="stakeQuestion">How much would you wager?</span> <small data-i18n="hypothetical">(Hypothetical)</small></div><div class="stake-sub" data-i18n="stakeSub">Enter a number to track your hypothetical amount. No currency is specified.</div></div>
+    <label class="stake-field"><input id="hypotheticalAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount" aria-label="Hypothetical amount"></label>
+  </div>
+  <div class="stake-note" data-i18n="stakeDisclaimer">This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.</div>
+</section>
+<section class="section">
+  <div class="books-panel">
+    <div class="books-head"><div class="books-title" data-i18n="bookTitle">EXTERNAL SPORTSBOOK WEBSITES</div><div class="books-availability" data-i18n="bookAvailability">Only where legally available</div></div>
+    <div class="book-links">
+      <a class="book-link" href="https://sportsbook.draftkings.com/" target="_blank" rel="noopener noreferrer"><span>DraftKings</span><span>↗</span></a>
+      <a class="book-link" href="https://sportsbook.fanduel.com/" target="_blank" rel="noopener noreferrer"><span>FanDuel</span><span>↗</span></a>
+      <a class="book-link" href="https://sports.betmgm.com/" target="_blank" rel="noopener noreferrer"><span>BetMGM</span><span>↗</span></a>
+      <a class="book-link" href="https://www.caesars.com/sportsbook-and-casino" target="_blank" rel="noopener noreferrer"><span>Caesars</span><span>↗</span></a>
+    </div>
+    <div class="legal-note" data-i18n="bookDisclaimer">These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.</div>
+  </div>
+</section>
 </main>
-<footer><div class="footer-row"><strong>© DAN'S DAILY PICKS</strong><span data-i18n="footerTag">PREDICT · COMPETE · EARN POINTS</span></div><p data-i18n="footerNote">Free-to-play sports predictions for entertainment and community competition. No wagers, deposits, withdrawals, or cash prizes are accepted or paid through this site. Picks and team settings in this prototype are stored on this device. Shared accounts, teams, and leaderboards require a connected backend.</p></footer>
+<footer data-i18n="footer">DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY</footer>
 </div>
 <script>
-const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published"}]};
-const COPY={
-en:{brandSub:"FOUR GAMES. FOUR ANSWERS.",navPicks:"TODAY'S PICKS",navCommunity:"COMMUNITY",navLeaderboard:"LEADERBOARD",eyebrow:"ONE COMMUNITY. TWO LANGUAGES. EVERY LEAGUE.",heroTitle:"THE GAME IS<br><em>YOUR CALL.</em>",heroText:"Follow Dan's official picks, make your own predictions, and build your reputation. From the major U.S. leagues to Salvadoran soccer and local matchups — everybody can play.",heroButton:"SEE DAN'S PICKS ↘",joinButton:"JOIN THE COMMUNITY",statPoints:"YOUR POINTS",statPointsNote:"Earn points for correct calls",statGuesses:"YOUR PICKS",statGuessesNote:"Predictions saved on this device",statLive:"DAN'S PICKS",statLiveNote:"Official selections published",pickKicker:"THE OFFICIAL CARD",pickTitle:"Dan's Daily Picks",pickIntro:"The green side is Dan's selection. Choose a side to save your own free prediction.",feedStatus:"LIVE PICK FEED",filterAll:"ALL PICKS",filterSV:"EL SALVADOR",filterCommunity:"COMMUNITY",loading:"Loading Dan's picks…",communityKicker:"PLAY TOGETHER",communityTitle:"One game. Two countries.",communityIntro:"Make predictions in English or Spanish, represent your team, and compete across borders.",teamKicker:"YOUR CREW",teamTitle:"Choose your team",teamText:"Create a team name or enter the name of a crew you want to represent. This prototype saves your choice on this device.",teamPlaceholder:"Enter a team name",teamButton:"SAVE TEAM",leaderboardKicker:"THE RANKINGS",leaderboardTitle:"Community leaderboard",leaderboardText:"The shared leaderboard will connect when player accounts and the server are added.",leaderboardReady:"Ready for the community",leaderboardNote:"Your saved picks and team are local for now — shared rankings are not switched on yet.",footerTag:"TRUST THE PICKS. FOLLOW THE RESULTS.",footerNote:"Free-to-play sports predictions for entertainment and community competition. No wagers, deposits, withdrawals, or cash prizes are accepted or paid through this site. Picks and team settings in this prototype are stored on this device. Shared accounts, teams, and leaderboards require a connected backend.",danPick:"DAN'S PICK",yourPick:"YOUR PICK",spread:"SPREAD",moneyline:"MONEYLINE",total:"TOTAL",pickSaved:"Your prediction is saved on this device.",chooseSide:"Choose a side to save your prediction.",noPicks:"No picks in this category yet.",feedReady:"PICK FEED UPDATED",feedError:"SHOWING SAVED PICKS",teamSaved:"Team saved on this device: ",noTeam:"Enter a team name first.",regionUS:"UNITED STATES",regionSV:"EL SALVADOR",regionCommunity:"COMMUNITY",byDan:"OFFICIAL PICK FROM DAN",lineLabel:"LINE",versus:"VS"},
-es:{brandSub:"CUATRO JUEGOS. CUATRO RESPUESTAS.",navPicks:"PICKS DE HOY",navCommunity:"COMUNIDAD",navLeaderboard:"CLASIFICACIÓN",eyebrow:"UNA COMUNIDAD. DOS IDIOMAS. TODAS LAS LIGAS.",heroTitle:"EL JUEGO ES<br><em>TU DECISIÓN.</em>",heroText:"Sigue los picks oficiales de Dan, haz tus propias predicciones y gana reputación. Desde las grandes ligas de Estados Unidos hasta el fútbol salvadoreño y los partidos locales: todos pueden jugar.",heroButton:"VER LOS PICKS DE DAN ↘",joinButton:"ÚNETE A LA COMUNIDAD",statPoints:"TUS PUNTOS",statPointsNote:"Gana puntos por tus aciertos",statGuesses:"TUS PICKS",statGuessesNote:"Predicciones guardadas en este dispositivo",statLive:"PICKS DE DAN",statLiveNote:"Selecciones oficiales publicadas",pickKicker:"LA CARTILLA OFICIAL",pickTitle:"Dan's Daily Picks",pickIntro:"El lado verde es la selección de Dan. Elige un lado para guardar tu propia predicción gratis.",feedStatus:"PICKS ACTUALIZADOS",filterAll:"TODOS",filterSV:"EL SALVADOR",filterCommunity:"COMUNIDAD",loading:"Cargando los picks de Dan…",communityKicker:"JUGUEMOS JUNTOS",communityTitle:"Un juego. Dos países.",communityIntro:"Haz predicciones en inglés o español, representa a tu equipo y compite sin fronteras.",teamKicker:"TU GRUPO",teamTitle:"Elige tu equipo",teamText:"Crea un nombre para tu equipo o escribe el nombre del grupo que quieres representar. Esta versión guarda tu elección en este dispositivo.",teamPlaceholder:"Escribe el nombre de tu equipo",teamButton:"GUARDAR EQUIPO",leaderboardKicker:"LA TABLA",leaderboardTitle:"Clasificación de la comunidad",leaderboardText:"La clasificación compartida se conectará cuando agreguemos las cuentas de jugadores y el servidor.",leaderboardReady:"Listos para la comunidad",leaderboardNote:"Tus picks y tu equipo se guardan localmente por ahora; la clasificación compartida todavía no está activa.",footerTag:"CONFÍA EN LOS PICKS. SIGUE LOS RESULTADOS.",footerNote:"Predicciones deportivas gratuitas para entretenimiento y competencia comunitaria. Este sitio no acepta ni paga apuestas, depósitos, retiros ni premios en efectivo. En esta versión, los picks y equipos se guardan en este dispositivo. Las cuentas, equipos y clasificaciones compartidas requieren un servidor conectado.",danPick:"PICK DE DAN",yourPick:"TU PICK",spread:"HÁNDICAP",moneyline:"GANADOR",total:"TOTAL",pickSaved:"Tu predicción se guardó en este dispositivo.",chooseSide:"Elige un lado para guardar tu predicción.",noPicks:"Todavía no hay picks en esta categoría.",feedReady:"PICKS ACTUALIZADOS",feedError:"MOSTRANDO PICKS GUARDADOS",teamSaved:"Equipo guardado en este dispositivo: ",noTeam:"Primero escribe el nombre de un equipo.",regionUS:"ESTADOS UNIDOS",regionSV:"EL SALVADOR",regionCommunity:"COMUNIDAD",byDan:"PICK OFICIAL DE DAN",lineLabel:"LÍNEA",versus:"CONTRA"}
+const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published",result:"pending"}]};
+const SPORTS=["NFL","NBA","MLB","NHL"];
+const I18N={
+en:{brandTag:"DAN'S DIAMOND",diamondTitle:"DAN'S DIAMOND",officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"WHO DO YOU PICK?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
+es:{brandTag:"EL DIAMANTE DE DAN",diamondTitle:"EL DIAMANTE DE DAN",officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"¿A QUIÉN ELIGES?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
-const STORE="ddp_platform_v1";
-let feed=DEFAULT_FEED,filter="all",lang=localStorage.getItem(STORE+"_lang")||"en";
-let state=(function(){try{return Object.assign({predictions:{},team:"",points:0},JSON.parse(localStorage.getItem(STORE)||"{}"));}catch(e){return {predictions:{},team:"",points:0};}})();
-function $(id){return document.getElementById(id)}function t(k){return (COPY[lang]&&COPY[lang][k])||COPY.en[k]||k}
-function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];})}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
-function setLanguage(next){lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});document.querySelectorAll("[data-i18n-html]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-i18n-html"));});document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){el.placeholder=t(el.getAttribute("data-i18n-placeholder"));});$("enBtn").classList.toggle("active",lang==="en");$("esBtn").classList.toggle("active",lang==="es");renderPicks();renderStats();if(state.team)$("teamStatus").textContent=t("teamSaved")+state.team;}
-function regionText(r){return t(r==="SV"?"regionSV":r==="COMMUNITY"?"regionCommunity":"regionUS")}
-function marketText(m){return t(m==="moneyline"?"moneyline":m==="total"?"total":"spread")}
-function dateText(v){if(!v)return "";const d=new Date(v+"T12:00:00");return Number.isNaN(d.getTime())?String(v):new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"short",day:"numeric",year:"numeric"}).format(d)}
-function selectionSide(p){const a=p.matchup&&p.matchup.away||"",h=p.matchup&&p.matchup.home||"";return String(p.selection||"").trim().toLowerCase()===a.trim().toLowerCase()?"away":String(p.selection||"").trim().toLowerCase()===h.trim().toLowerCase()?"home":""}
-function renderStats(){const ps=Array.isArray(feed.picks)?feed.picks:[];$("pointsValue").textContent=Number(state.points)||0;$("guessValue").textContent=Object.keys(state.predictions||{}).length;$("danCount").textContent=ps.length;$("roundLabel").textContent=(feed.roundId||"ROUND 01").toUpperCase()}
-function renderPicks(){
- const ps=Array.isArray(feed.picks)?feed.picks:[],visible=filter==="all"?ps:ps.filter(function(p){return String(p.league||"").toUpperCase()===filter||String(p.region||"").toUpperCase()===filter}),grid=$("picksGrid");
- if(!visible.length){grid.innerHTML='<div class="empty-state">'+esc(t("noPicks"))+'</div>';return}
- grid.innerHTML=visible.map(function(p,i){
-  const away=p.matchup&&p.matchup.away||"Away team",home=p.matchup&&p.matchup.home||"Home team",side=selectionSide(p),mine=state.predictions[p.id]||"",aOfficial=side==="away",hOfficial=side==="home",aMine=mine.toLowerCase()===away.toLowerCase(),hMine=mine.toLowerCase()===home.toLowerCase(),date=dateText(p.scheduledDate||"");
-  const aLine=aOfficial&&p.line?'<span class="team-line">'+esc(p.line)+'</span>':"",hLine=hOfficial&&p.line?'<span class="team-line">'+esc(p.line)+'</span>':"";
-  const aClass="team-side"+(aOfficial?" official":"")+(aMine?" user-choice":""),hClass="team-side"+(hOfficial?" official":"")+(hMine?" user-choice":"");
-  return '<article class="pick-card" style="animation-delay:'+Math.min(i*65,350)+'ms"><div class="pick-top"><span class="league-chip">'+esc(p.league||p.sport||"SPORT")+' · '+esc(regionText(p.region||"US"))+'</span><span class="market-chip">'+esc(marketText(p.market||"moneyline"))+(p.market==="spread"?" · "+t("lineLabel"):"")+'</span></div>'+
-   '<div class="matchup-title">'+esc(p.league||p.sport||"MATCHUP")+' · '+esc(t("versus"))+'</div><div class="matchup-date">'+esc(date)+'</div>'+
-   '<div class="diamond-stage"><div class="diamond-shell"><div class="diamond-frame"><div class="diamond-inner">'+
-   '<button class="'+aClass+'" type="button" data-pick-id="'+esc(p.id)+'" data-team="'+esc(away)+'" aria-label="'+esc(away)+'"><span class="side-label">'+(aOfficial?esc(t("danPick")):aMine?esc(t("yourPick")):"")+'</span><span class="team-name">'+esc(away)+'</span>'+aLine+(aOfficial?'<span class="dan-pick-tag">'+esc(t("danPick"))+'</span>':"")+'</button>'+
-   '<button class="'+hClass+'" type="button" data-pick-id="'+esc(p.id)+'" data-team="'+esc(home)+'" aria-label="'+esc(home)+'"><span class="side-label">'+(hOfficial?esc(t("danPick")):hMine?esc(t("yourPick")):"")+'</span><span class="team-name">'+esc(home)+'</span>'+hLine+(hOfficial?'<span class="dan-pick-tag">'+esc(t("danPick"))+'</span>':"")+'</button></div></div></div></div>'+
-   '<div class="your-pick-note">'+(mine?'<strong>'+esc(t("yourPick"))+': '+esc(mine)+'</strong> · '+esc(t("pickSaved")):esc(t("chooseSide")))+'</div><div class="card-bottom"><span class="pick-source">'+esc(t("byDan"))+'</span><span class="pick-region">'+esc(regionText(p.region||"US"))+'</span></div></article>';
- }).join("");
- grid.querySelectorAll(".team-side").forEach(function(b){b.addEventListener("click",function(){state.predictions[b.getAttribute("data-pick-id")]=b.getAttribute("data-team");save();renderPicks();renderStats();});});
+const STORE="ddp_diamond_v2";
+let lang=localStorage.getItem(STORE+"_lang")||"en";
+let feed=DEFAULT_FEED;
+let filter="all";
+let userState=loadUserState();
+function $(id){return document.getElementById(id)}
+function loadUserState(){try{return Object.assign({choices:{},hypothetical:""},JSON.parse(localStorage.getItem(STORE)||"{}"))}catch(e){return {choices:{},hypothetical:""}}}
+function saveUserState(){try{localStorage.setItem(STORE,JSON.stringify(userState))}catch(e){}}
+function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pickSide(p){const a=p.matchup&&p.matchup.away||"",h=p.matchup&&p.matchup.home||"",s=String(p.selection||"").trim().toLowerCase();return s===a.trim().toLowerCase()?"away":s===h.trim().toLowerCase()?"home":""}
+function dateText(s){if(!s)return "";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"short",day:"numeric"}).format(d)}
+function leagueIcon(s){return ({NBA:"🏀",NFL:"🏈",MLB:"⚾",NHL:"🏒",SOCCER:"⚽"})[String(s||"").toUpperCase()]||"◆"}
+function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase();if(["correct","win","won","hit"].includes(v))return "correct";if(["incorrect","loss","lost","miss"].includes(v))return "incorrect";return "pending"}
+function renderStats(){
+ const total=(feed.picks||[]).reduce(function(a,p){const r=resultOf(p);if(r==="correct")a.correct++;if(r==="incorrect")a.incorrect++;return a},{correct:0,incorrect:0});
+ $("totalCorrect").textContent=total.correct+" "+t("correctCount");
+ $("totalIncorrect").textContent=total.incorrect+" "+t("incorrectCount");
+ $("roundTag").textContent=(feed.roundId||"ROUND 01").toUpperCase();
 }
-async function loadFeed(){try{const r=await fetch("dan-picks.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Feed unavailable");const d=await r.json();if(!d||!Array.isArray(d.picks))throw new Error("Invalid feed");feed=d;$("feedStatus").textContent=t("feedReady");}catch(e){feed=DEFAULT_FEED;$("feedStatus").textContent=t("feedError");}renderPicks();renderStats()}
-$("enBtn").addEventListener("click",function(){setLanguage("en")});$("esBtn").addEventListener("click",function(){setLanguage("es")});
-$("filters").addEventListener("click",function(e){const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.getAttribute("data-filter");$("filters").querySelectorAll("button").forEach(function(x){x.classList.toggle("active",x===b)});renderPicks()});
-$("teamForm").addEventListener("submit",function(e){e.preventDefault();const v=$("teamName").value.trim();if(!v){$("teamStatus").textContent=t("noTeam");return}state.team=v;save();$("teamStatus").textContent=t("teamSaved")+v;$("teamName").value=""});
-if(state.team)$("teamStatus").textContent=t("teamSaved")+state.team;
-setLanguage(lang);loadFeed();
+function renderPicks(){
+ const picks=Array.isArray(feed.picks)?feed.picks:[];
+ const grid=$("picksGrid");
+ if(!picks.length){grid.innerHTML='<div class="empty-state">'+esc(t("noPicks"))+'</div>';return}
+ grid.innerHTML=picks.map(function(p,i){
+   const away=p.matchup&&p.matchup.away||"Away team",home=p.matchup&&p.matchup.home||"Home team",side=pickSide(p),mine=userState.choices[p.id]||"",result=resultOf(p),chosenAway=mine.toLowerCase()===away.toLowerCase(),chosenHome=mine.toLowerCase()===home.toLowerCase(),awayLine=side==="away"&&p.line?p.line:"",homeLine=side==="home"&&p.line?p.line:"",sport=String(p.league||p.sport||"SPORT").toUpperCase(),market=String(p.market||"moneyline").toUpperCase();
+   const marketName=market==="SPREAD"?"SPREAD":market==="MONEYLINE"?"MONEYLINE":market;
+   const date=dateText(p.scheduledDate||"");
+   const awayOfficial=side==="away",homeOfficial=side==="home";
+   const awayTitle=awayOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
+   const homeTitle=homeOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
+   const awayLock=mine?"disabled":"",homeLock=mine?"disabled":"";
+   const lockText=mine?'<strong>'+esc(t("locked"))+': '+esc(mine)+'</strong> · '+esc(t(result==="pending"?"pending":result)):esc(t("choose"));
+   return '<article class="pick-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms">'+
+    '<div class="pick-card-head"><span class="sport-tag">'+esc(leagueIcon(sport))+' '+esc(sport)+'</span><span class="market-tag">'+esc(marketName)+'</span></div>'+
+    '<div class="game-date">'+esc(date)+'</div>'+
+    '<div class="diamond-stage"><div class="pick-diamond"><div class="flip-core">'+
+      '<div class="diamond-face diamond-front"><div class="front-content"><div class="front-icon">'+esc(leagueIcon(sport))+'</div><div class="front-league">'+esc(sport)+'</div><div class="front-word">DAN\\'S DAILY PICKS</div></div></div>'+
+      '<div class="diamond-face diamond-back"><div class="back-content">'+
+        '<div class="match-side"><div class="match-side-name">'+esc(away)+'</div>'+awayTitle+(awayLine?'<div class="match-side-line">'+esc(awayLine)+'</div>':"")+'</div>'+
+        '<div class="vs-mark">VS</div>'+
+        '<div class="match-side"><div class="match-side-name">'+esc(home)+'</div>'+homeTitle+(homeLine?'<div class="match-side-line">'+esc(homeLine)+'</div>':"")+'</div>'+
+      '</div></div></div></div></div>'+
+    '<div class="pick-question">'+esc(t("choose"))+'</div><div class="choice-row">'+
+      '<button type="button" class="choice-button'+(chosenAway?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(away)+'" '+awayLock+'><span class="choice-name">'+esc(away)+'</span>'+(awayOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
+      '<button type="button" class="choice-button'+(chosenHome?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(home)+'" '+homeLock+'><span class="choice-name">'+esc(home)+'</span>'+(homeOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
+    '</div><div class="pick-lock-note">'+lockText+'</div></article>';
+ }).join("");
+ requestAnimationFrame(function(){grid.querySelectorAll(".pick-card").forEach(function(card,i){setTimeout(function(){card.classList.add("revealed")},450+i*160)})});
+ grid.querySelectorAll(".choice-button").forEach(function(button){
+  button.addEventListener("click",function(){
+   const id=button.getAttribute("data-pick"),team=button.getAttribute("data-team");
+   if(userState.choices[id])return;
+   userState.choices[id]=team;saveUserState();renderPicks();
+  });
+ });
+}
+function renderRecord(){
+ const rows=SPORTS.map(function(sport){
+  const items=(feed.picks||[]).filter(function(p){return String(p.league||"").toUpperCase()===sport}).slice(-4);
+  const correct=items.filter(p=>resultOf(p)==="correct").length;
+  const incorrect=items.filter(p=>resultOf(p)==="incorrect").length;
+  const slots=items.map(function(p){return '<span class="meter-slot '+resultOf(p)+'" title="'+esc(sport+": "+resultOf(p))+'"></span>'}).join("");
+  const blanks=new Array(Math.max(0,4-items.length)).fill('<span class="meter-slot"></span>').join("");
+  return '<div class="record-row"><div class="record-league">'+sport+'</div><div class="record-number">'+correct+'-'+incorrect+'</div><div class="meter">'+slots+blanks+'</div></div>';
+ }).join("");
+ $("recordRows").innerHTML=rows;
+}
+function applyLanguage(next){
+ lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
+ $("enBtn").classList.toggle("active",lang==="en");$("esBtn").classList.toggle("active",lang==="es");
+ renderStats();renderPicks();renderRecord();
+}
+async function loadFeed(){
+ try{const r=await fetch("dan-picks.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("feed");const d=await r.json();if(!d||!Array.isArray(d.picks))throw new Error("shape");feed=d;$("feedStatus").textContent="PICKS UPDATED";}
+ catch(e){feed=DEFAULT_FEED;$("feedStatus").textContent="SAVED PICK FEED";}
+ renderStats();renderPicks();renderRecord();
+}
+$("enBtn").addEventListener("click",function(){applyLanguage("en")});
+$("esBtn").addEventListener("click",function(){applyLanguage("es")});
+$("hypotheticalAmount").value=userState.hypothetical||"";
+$("hypotheticalAmount").addEventListener("input",function(){userState.hypothetical=$("hypotheticalAmount").value;saveUserState()});
+applyLanguage(lang);
+loadFeed();
 </script>
-</body></html>
+</body>
+</html>
