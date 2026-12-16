@@ -1,10 +1,21 @@
 {
-  "roundId": "ROUND-01",
-  "updatedAt": "",
-  "picks": {
-    "nfl": "",
-    "nba": "",
-    "mlb": "",
-    "nhl": ""
-  }
+  "roundId": "2026-12-16",
+  "updatedAt": "2026-12-16",
+  "picks": [
+    {
+      "id": "nba-wizards-plus-11-5-celtics-2026-12-16",
+      "league": "NBA",
+      "region": "US",
+      "sport": "Basketball",
+      "matchup": {
+        "away": "Washington Wizards",
+        "home": "Boston Celtics"
+      },
+      "market": "spread",
+      "selection": "Washington Wizards",
+      "line": "+11.5",
+      "scheduledDate": "2026-12-16",
+      "status": "published"
+    }
+  ]
 }
