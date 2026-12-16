@@ -1,373 +1,1299 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dan's Daily Picks</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="Dan's Daily Picks — make your predictions, compare them with Dan's picks, and track your record.">
+  <title>Dan's Daily Picks</title>
+  <style>
+    :root {
+      --bg: #090d0b;
+      --panel: #111815;
+      --panel-2: #17211b;
+      --line: rgba(194, 220, 201, .13);
+      --text: #f3f7f3;
+      --muted: #9ba99f;
+      --green: #42d483;
+      --green-2: #1e9e5b;
+      --gold: #d7b66a;
+      --red: #f17c78;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
 
-<style>
-* {box-sizing:border-box;margin:0;padding:0}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-body {
-  font-family:Arial,sans-serif;
-  background:#0b1220;
-  color:white;
-  line-height:1.5;
-}
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(49, 133, 83, .19), transparent 46%),
+        linear-gradient(180deg, #0c120f 0%, var(--bg) 48%, #080b09 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
 
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:20px 7%;
-  border-bottom:1px solid #263449;
-  flex-wrap:wrap;
-  gap:15px;
-}
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
 
-.logo {color:#35d399;font-size:21px;font-weight:bold}
+    .wrap {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
 
-nav {display:flex;gap:17px;flex-wrap:wrap}
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
 
-nav a {color:white;text-decoration:none;font-size:13px}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
 
-.hero {
-  text-align:center;
-  padding:65px 20px;
-  background:linear-gradient(135deg,#172b46,#0b1220);
-}
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 13px;
+    }
 
-.hero h1 {font-size:clamp(36px,7vw,58px);line-height:1.15}
-.hero span {color:#35d399}
-.hero p {color:#b5c1d3;margin:20px auto;max-width:550px}
+    .brand-copy { min-width: 0; }
 
-.button {
-  display:inline-block;
-  background:#35d399;
-  color:#07131a;
-  border:0;
-  padding:13px 23px;
-  border-radius:8px;
-  font-weight:bold;
-  cursor:pointer;
-  text-decoration:none;
-}
+    .brand-name {
+      margin: 0;
+      font-size: clamp(17px, 2.2vw, 22px);
+      letter-spacing: .09em;
+      font-weight: 900;
+      line-height: 1.08;
+    }
 
-.section {padding:55px 7%;text-align:center}
-.section h2 {font-size:29px;margin-bottom:12px}
-.muted {color:#aab7c8;font-size:14px}
+    .brand-tag {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .22em;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
 
-.panel {
-  background:#17243a;
-  border:1px solid #2b3c54;
-  border-radius:13px;
-  padding:22px;
-  margin:25px auto;
-  max-width:850px;
-  text-align:left;
-}
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-.sports {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:16px;
-  margin-top:25px;
-}
+    .guest-pill, .round-pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+      color: #d7e3da;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
 
-.sport-card {
-  background:#17243a;
-  border:1px solid #2b3c54;
-  border-radius:12px;
-  padding:20px;
-  text-align:center;
-}
+    .guest-pill::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(66,212,131,.7);
+    }
 
-.sport-card h3 {margin-bottom:8px}
-.sport-card p {color:#aab7c8;font-size:13px;margin-bottom:14px}
+    .hero {
+      text-align: center;
+      padding: 55px 0 30px;
+    }
 
-.pick-btn {
-  width:100%;
-  padding:12px;
-  margin-top:9px;
-  border-radius:7px;
-  border:1px solid #35d399;
-  background:#0b1220;
-  color:white;
-  cursor:pointer;
-}
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
 
-.pick-btn.selected {
-  background:#35d399;
-  color:#07131a;
-  font-weight:bold;
-}
+    h1 {
+      margin: 12px 0 12px;
+      font-size: clamp(34px, 6vw, 62px);
+      line-height: .98;
+      letter-spacing: -.045em;
+      font-weight: 950;
+    }
 
-input {
-  width:100%;
-  background:#0b1220;
-  border:1px solid #40516b;
-  border-radius:7px;
-  padding:13px;
-  color:white;
-  font-size:16px;
-  margin:8px 0 16px;
-}
+    h1 span { color: var(--green); }
 
-label {font-size:13px;color:#c5d1df}
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
 
-.result {
-  color:#35d399;
-  font-weight:bold;
-  margin-top:15px;
-  line-height:1.7;
-}
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0 43px;
+    }
 
-.big-number {
-  font-size:36px;
-  color:#35d399;
-  font-weight:bold;
-}
+    .stat {
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px 18px;
+    }
 
-.notice {
-  font-size:12px;
-  color:#aab7c8;
-  margin-top:15px;
-}
+    .stat-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .15em;
+    }
 
-footer {
-  text-align:center;
-  padding:30px;
-  border-top:1px solid #263449;
-  color:#8998ac;
-  font-size:12px;
-}
+    .stat-value {
+      font-size: 27px;
+      font-weight: 850;
+      margin-top: 7px;
+      letter-spacing: -.03em;
+    }
 
-@media(max-width:600px) {
-  header {justify-content:center}
-  nav {justify-content:center}
-}
-</style>
+    .stat-note {
+      color: #7e8d83;
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 17px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 29px);
+      letter-spacing: -.03em;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .section-kicker {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .flip-card {
+      min-height: 270px;
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transform-style: preserve-3d;
+      transition: transform .65s cubic-bezier(.2,.75,.25,1);
+    }
+
+    .flip-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .game-face {
+      position: absolute;
+      inset: 0;
+      min-height: 270px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(25,39,30,.98), rgba(15,22,18,.98));
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .game-face::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      right: -95px;
+      top: -105px;
+      background: rgba(66,212,131,.08);
+      pointer-events: none;
+    }
+
+    .game-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(21,34,27,.99), rgba(12,18,15,.99));
+    }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sport-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .sport-icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 24px;
+    }
+
+    .sport-name {
+      font-weight: 900;
+      letter-spacing: .09em;
+      font-size: 14px;
+    }
+
+    .sport-sub {
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .status {
+      color: #b8c6bc;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .matchup {
+      text-align: center;
+      padding: 22px 0 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .matchup-label {
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .matchup-title {
+      font-weight: 800;
+      font-size: 17px;
+      margin-top: 8px;
+    }
+
+    .team-picks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .team-btn {
+      border: 1px solid rgba(194,220,201,.2);
+      background: rgba(255,255,255,.045);
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 43px;
+      padding: 9px 10px;
+      font-weight: 750;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .team-btn:hover:not(:disabled) {
+      border-color: rgba(66,212,131,.7);
+      background: rgba(66,212,131,.09);
+    }
+
+    .team-btn.selected {
+      border-color: var(--green);
+      background: rgba(66,212,131,.15);
+      box-shadow: inset 0 0 0 1px rgba(66,212,131,.2);
+    }
+
+    .team-btn:disabled {
+      cursor: default;
+      opacity: .78;
+    }
+
+    .empty-matchup {
+      color: #c4cfc7;
+      font-size: 13px;
+      line-height: 1.5;
+      padding: 7px 12px 18px;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      margin-top: 17px;
+      padding-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .your-pick {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .your-pick strong { color: var(--text); }
+
+    .flip-btn {
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 11px;
+      padding: 6px 0 6px 8px;
+    }
+
+    .flip-btn:hover { color: #9af0ba; }
+
+    .back-content {
+      display: grid;
+      gap: 13px;
+      padding: 18px 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .back-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: .16em;
+    }
+
+    .back-pick {
+      font-size: 21px;
+      font-weight: 900;
+      margin-top: 5px;
+    }
+
+    .back-result {
+      font-size: 13px;
+      color: #dce6df;
+      margin-top: 5px;
+    }
+
+    .correct-text { color: var(--green) !important; }
+    .incorrect-text { color: var(--red) !important; }
+
+    .notice {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .panel {
+      margin-top: 44px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(20,30,24,.94), rgba(13,19,16,.96));
+      box-shadow: var(--shadow);
+    }
+
+    .wager-layout {
+      display: grid;
+      grid-template-columns: minmax(0,1.15fr) minmax(230px,.85fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .wager-panel h2, .hpc-panel h2 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -.03em;
+    }
+
+    .wager-panel p, .hpc-panel p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 8px 0 0;
+    }
+
+    .input-wrap {
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(194,220,201,.19);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .input-wrap label {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .money-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .money-symbol {
+      font-size: 23px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .money-input input {
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      outline: 0;
+      width: 100%;
+      min-width: 0;
+      font-size: 28px;
+      font-weight: 850;
+    }
+
+    .wager-help {
+      color: #819087;
+      font-size: 11px;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .primary-btn, .secondary-btn {
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      transition: .2s;
+    }
+
+    .primary-btn {
+      background: var(--green);
+      color: #07140c;
+      border: 1px solid var(--green);
+      box-shadow: 0 7px 22px rgba(46,190,111,.14);
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: #68e79e;
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: .42;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,.04);
+      color: #d9e4dc;
+      border: 1px solid var(--line);
+    }
+
+    .secondary-btn:hover:not(:disabled) {
+      border-color: rgba(66,212,131,.55);
+    }
+
+    .lock-summary {
+      min-height: 138px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(0,0,0,.18);
+      padding: 17px;
+    }
+
+    .summary-kicker {
+      color: var(--green);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      font-weight: 850;
+    }
+
+    .summary-title {
+      font-size: 18px;
+      font-weight: 850;
+      margin: 9px 0 6px;
+    }
+
+    .summary-copy {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .message {
+      margin-top: 12px;
+      min-height: 18px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .hpc-panel { margin-bottom: 60px; }
+
+    .hpc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .hpc-tag {
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .17em;
+    }
+
+    .hpc-game-select {
+      max-width: 230px;
+      min-width: 180px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--text);
+      background: #121a15;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .provider {
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      min-width: 0;
+    }
+
+    .provider-name {
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .provider-odds {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 14px 0 2px;
+    }
+
+    .provider-sub {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+      min-height: 28px;
+    }
+
+    .provider-link {
+      display: inline-flex;
+      margin-top: 12px;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 850;
+    }
+
+    .provider-link:hover { text-decoration: underline; }
+
+    .hpc-footnote {
+      margin-top: 15px;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      color: #849189;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 35px;
+      color: #748178;
+      font-size: 10px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .footer strong { color: #aebbb2; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 24px, 600px); }
+      .topbar { padding: 16px 0; }
+      .brand-logo { width: 43px; height: 43px; }
+      .guest-pill { display: none; }
+      .hero { padding: 42px 0 22px; }
+      .stats { margin: 20px 0 33px; gap: 8px; }
+      .stat { padding: 12px 11px; }
+      .stat-value { font-size: 22px; }
+      .stat-label { font-size: 9px; }
+      .game-grid { gap: 10px; }
+      .flip-card, .flip-inner, .game-face { min-height: 292px; }
+      .game-face { padding: 14px; }
+      .sport-icon { width: 39px; height: 39px; font-size: 21px; }
+      .status { font-size: 9px; padding: 5px 7px; }
+      .matchup-title { font-size: 14px; }
+      .team-picks { grid-template-columns: 1fr; gap: 6px; }
+      .team-btn { min-height: 37px; font-size: 11px; }
+      .panel { padding: 19px 15px; margin-top: 30px; }
+      .wager-layout { grid-template-columns: 1fr; }
+      .provider-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hpc-top { flex-direction: column; }
+      .hpc-game-select { max-width: none; width: 100%; }
+    }
+
+    @media (max-width: 390px) {
+      .round-pill { display: none; }
+      .brand-tag { font-size: 8px; }
+      .game-grid { grid-template-columns: 1fr; }
+      .flip-card, .flip-inner, .game-face { min-height: 255px; }
+      .team-picks { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
 
 <body>
-
-<header>
-  <div class="logo">DAN'S DAILY PICKS</div>
-  <nav>
-    <a href="#sports">Sports</a>
-    <a href="#picks">Pick Against Dan</a>
-    <a href="#calculator">Calculator</a>
-    <a href="#leaderboard">Leaderboard</a>
-  </nav>
-</header>
-
-<section class="hero">
-  <h1>Make Your Picks.<br><span>Prove Your Game.</span></h1>
-  <p>
-    Follow Dan's predictions, test your instincts,
-    track your performance and compete with friends.
-  </p>
-  <a href="#picks" class="button">Play For Free</a>
-</section>
-
-<section class="section" id="sports">
-  <h2>Choose Your Sport</h2>
-  <p class="muted">Four major leagues. One prediction platform.</p>
-
-  <div class="sports">
-    <div class="sport-card"><h3>🏈 NFL</h3><p>Football</p></div>
-    <div class="sport-card"><h3>🏀 NBA</h3><p>Basketball</p></div>
-    <div class="sport-card"><h3>⚾ MLB</h3><p>Baseball</p></div>
-    <div class="sport-card"><h3>🏒 NHL</h3><p>Hockey</p></div>
-  </div>
-</section>
-
-<section class="section" id="picks">
-  <h2>Pick Against Dan</h2>
-  <p class="muted">
-    Can you predict what Dan is going to pick?
-  </p>
-
-  <div class="panel">
-    <h3>Your Prediction Session</h3>
-    <p class="muted">
-      Select your predictions before Dan's official selections
-      are published. These are demonstration matchups.
-    </p>
-
-    <div class="sports">
-
-      <div class="sport-card">
-        <h3>🏈 NFL</h3>
-        <p>Sample matchup</p>
-        <button class="pick-btn" onclick="choose('NFL','Home Team',this)">Home Team</button>
-        <button class="pick-btn" onclick="choose('NFL','Away Team',this)">Away Team</button>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <!-- Add the original approved D logo to the repository as d-logo.png. -->
+        <img class="brand-logo" src="d-logo.png" alt="Dan's Daily Picks original logo" onerror="this.style.display='none'">
+        <div class="brand-copy">
+          <p class="brand-name">DAN'S DAILY PICKS</p>
+          <div class="brand-tag">Predict · Compete · Track</div>
+        </div>
       </div>
 
-      <div class="sport-card">
-        <h3>🏀 NBA</h3>
-        <p>Sample matchup</p>
-        <button class="pick-btn" onclick="choose('NBA','Home Team',this)">Home Team</button>
-        <button class="pick-btn" onclick="choose('NBA','Away Team',this)">Away Team</button>
+      <div class="top-actions">
+        <span class="round-pill" id="roundPill">ROUND 001</span>
+        <span class="guest-pill">Guest mode</span>
       </div>
+    </header>
 
-      <div class="sport-card">
-        <h3>⚾ MLB</h3>
-        <p>Sample matchup</p>
-        <button class="pick-btn" onclick="choose('MLB','Home Team',this)">Home Team</button>
-        <button class="pick-btn" onclick="choose('MLB','Away Team',this)">Away Team</button>
-      </div>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">The daily prediction challenge</div>
+        <h1>MAKE YOUR PICKS.<br><span>BACK YOUR INSTINCT.</span></h1>
+        <p>Choose your winners, lock in your predictions, and see how your calls compare with Dan's. No account required for this preview.</p>
+      </section>
 
-      <div class="sport-card">
-        <h3>🏒 NHL</h3>
-        <p>Sample matchup</p>
-        <button class="pick-btn" onclick="choose('NHL','Home Team',this)">Home Team</button>
-        <button class="pick-btn" onclick="choose('NHL','Away Team',this)">Away Team</button>
-      </div>
+      <section class="stats" aria-label="Your personal prediction record">
+        <div class="stat">
+          <div class="stat-label">Correct picks</div>
+          <div class="stat-value" id="correctCount">0</div>
+          <div class="stat-note">Across your saved guest history</div>
+        </div>
 
-    </div>
+        <div class="stat">
+          <div class="stat-label">Prediction points</div>
+          <div class="stat-value" id="pointCount">0</div>
+          <div class="stat-note">One point per correct pick</div>
+        </div>
 
-    <button class="button" style="margin-top:22px" onclick="savePicks()">
-      Save My Predictions
-    </button>
+        <div class="stat">
+          <div class="stat-label">Current entry</div>
+          <div class="stat-value" id="entryStatus">OPEN</div>
+          <div class="stat-note" id="guestLabel">Guest entry saved on this device</div>
+        </div>
+      </section>
 
-    <p id="pick-message" class="result" aria-live="polite"></p>
+      <section id="gamesSection">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Today's slate</div>
+            <h2>Choose your winners</h2>
+            <p>Tap a team to make your prediction. Flip any card to see Dan's pick.</p>
+          </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+
+        <p class="notice">Your selections are stored in this browser on this device. Guest mode does not sync across phones or computers.</p>
+      </section>
+
+      <section class="panel wager-panel" id="wagerSection">
+        <div class="wager-layout">
+          <div>
+            <div class="section-kicker">Lock in your entry</div>
+            <h2>How much would you hypothetically wager?</h2>
+            <p>Enter an imaginary amount for each selected game. No money is collected, and this amount has no cash value.</p>
+
+            <div class="input-wrap" style="margin-top:17px; max-width:420px;">
+              <label for="stakeInput">Hypothetical amount per pick</label>
+              <div class="money-input">
+                <span class="money-symbol">$</span>
+                <input id="stakeInput" type="number" inputmode="decimal" min="1" max="100000" step="1" placeholder="30" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="wager-help" id="riskSummary">Select your teams and enter an amount to see your total hypothetical amount at risk.</div>
+
+            <div class="button-row">
+              <button class="primary-btn" id="lockBtn" type="button" disabled>LOCK IN MY PICKS</button>
+              <button class="secondary-btn" id="resetBtn" type="button">RESET ENTRY</button>
+            </div>
+
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="lock-summary" aria-live="polite">
+            <div class="summary-kicker">Your guest entry</div>
+            <div class="summary-title" id="summaryTitle">Your picks are not locked yet.</div>
+            <div class="summary-copy" id="summaryCopy">Choose at least one team, enter your hypothetical amount, and lock in your entry before Dan's picks are revealed.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel hpc-panel" id="hpcSection">
+        <div class="hpc-top">
+          <div>
+            <div class="hpc-tag">HPC · HYPOTHETICAL PAYOUT COMPARISON</div>
+            <h2 style="margin-top:7px;">What could the payout look like?</h2>
+            <p>Compare how the same hypothetical amount would calculate at different listed American odds.</p>
+          </div>
+
+          <select class="hpc-game-select" id="hpcGameSelect" aria-label="Choose a prediction to compare">
+            <option value="">Choose one of your picks</option>
+          </select>
+        </div>
+
+        <div class="provider-grid" id="providerGrid"></div>
+
+        <div class="hpc-footnote" id="hpcFootnote">
+          HPC odds are not connected to a live data feed yet. No odds or payouts are being invented. Operator links are informational; products and availability vary by location.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>Dan's Daily Picks</strong> is a sports-prediction and information experience. All amounts shown here are hypothetical; no deposits, wagers, withdrawals, or cash prizes are handled by this website. Prediction points in this preview are scorekeeping only and cannot be purchased, transferred, or redeemed.<br>
+      Guest selections and personal totals are stored locally in this browser and are not a shared public leaderboard.
+    </footer>
   </div>
 
-  <div class="panel">
-    <h3>Dan's Official Picks</h3>
-    <p class="muted">
-      Dan's selections will appear here when officially published.
-      Follow along and see how your predictions compare.
-    </p>
-    <p class="result">Waiting for Dan's official selections.</p>
-  </div>
-</section>
+  <script>
+    /*
+      DAN'S DAILY PICKS — FIRST FRONT-END VERSION
 
-<section class="section" id="calculator">
-  <h2>Hypothetical Winnings Calculator</h2>
-  <p class="muted">
-    See what a hypothetical prediction could have returned.
-  </p>
+      TO UPDATE A SLATE:
+      1. Change ROUND_ID whenever Dan starts a new set of picks.
+      2. Add the real team names in teamA and teamB.
+      3. Add Dan's selection in dansPick after he publishes it.
+      4. After the game is final, add the winner in winner.
+      5. HPC odds stay null until verified current odds are available.
 
-  <div class="panel">
-    <h3>What would your return have been?</h3>
+      IMPORTANT:
+      - This is a single-device guest prototype.
+      - It does not fetch live schedules, results, or odds.
+      - Prediction points are scorekeeping only in this version.
+      - The hypothetical amount is applied separately to each selected pick.
+    */
 
-    <label for="stake">How much would you hypothetically wager?</label>
-    <input id="stake" type="number" min="0.01" step="0.01" value="100">
+    const ROUND_ID = "ROUND-001";
 
-    <label for="odds">American odds (example: +100 or -110)</label>
-    <input id="odds" type="number" step="1" value="100">
+    const GAMES = [
+      { id: "nfl", sport: "NFL", icon: "🏈", teamA: "", teamB: "", dansPick: "", winner: "" },
+      { id: "nba", sport: "NBA", icon: "🏀", teamA: "", teamB: "", dansPick: "", winner: "" },
+      { id: "mlb", sport: "MLB", icon: "⚾", teamA: "", teamB: "", dansPick: "", winner: "" },
+      { id: "nhl", sport: "NHL", icon: "🏒", teamA: "", teamB: "", dansPick: "", winner: "" }
+    ];
 
-    <button class="button" onclick="calculate()">Calculate Return</button>
+    const PROVIDERS = [
+      { id: "draftkings", name: "DraftKings", url: "https://sportsbook.draftkings.com/" },
+      { id: "fanduel", name: "FanDuel", url: "https://www.fanduel.com/sportsbook/" },
+      { id: "betmgm", name: "BetMGM", url: "https://sports.betmgm.com/" },
+      { id: "caesars", name: "Caesars", url: "https://www.caesars.com/sportsbook-and-casino/" }
+    ];
 
-    <div id="calc-result" class="result" aria-live="polite">
-      Enter your hypothetical stake and odds.
-    </div>
+    // Add verified American odds for the selected team when available.
+    // Example: +120 is entered as 120; -110 is entered as -110.
+    const HPC_QUOTES = {
+      nfl: { draftkings: null, fanduel: null, betmgm: null, caesars: null },
+      nba: { draftkings: null, fanduel: null, betmgm: null, caesars: null },
+      mlb: { draftkings: null, fanduel: null, betmgm: null, caesars: null },
+      nhl: { draftkings: null, fanduel: null, betmgm: null, caesars: null }
+    };
 
-    <p class="notice">
-      Simulation only. No real money is accepted, wagered,
-      deposited, or paid out. Results are hypothetical and
-      do not guarantee future performance.
-    </p>
-  </div>
-</section>
+    const STORAGE_KEY = "dansDailyPicks_guest_v1";
 
-<section class="section" id="leaderboard">
-  <h2>Leaderboard</h2>
-  <p class="muted">
-    Earn virtual points by correctly predicting Dan's selections.
-  </p>
+    const emptyState = () => ({
+      roundId: ROUND_ID,
+      guestId: "GUEST-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      picks: {},
+      stake: "",
+      locked: false,
+      settled: [],
+      totalCorrect: 0,
+      totalIncorrect: 0,
+      predictionPoints: 0,
+      roundNet: 0,
+      roundReturn: 0,
+      roundSettledCount: 0
+    });
 
-  <div class="panel" style="text-align:center">
-    <h3>Your Virtual Points</h3>
-    <div class="big-number" id="points">0</div>
-    <p class="muted">
-      Your scoring system will activate when official Dan's
-      selections and game results are connected.
-    </p>
-  </div>
-</section>
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
 
-<footer>
-  © 2026 Dan's Daily Picks. All rights reserved.
-  <p class="notice">
-    Predictions are for entertainment and informational purposes.
-    Hypothetical results are not actual winnings.
-  </p>
-</footer>
+        if (!saved) return emptyState();
 
-<script>
-const selectedPicks = {};
+        if (saved.roundId !== ROUND_ID) {
+          return {
+            ...saved,
+            roundId: ROUND_ID,
+            picks: {},
+            stake: "",
+            locked: false,
+            settled: [],
+            roundNet: 0,
+            roundReturn: 0,
+            roundSettledCount: 0
+          };
+        }
 
-function choose(sport,team,button) {
-  selectedPicks[sport] = team;
+        return { ...emptyState(), ...saved };
+      } catch (error) {
+        return emptyState();
+      }
+    }
 
-  const card = button.closest(".sport-card");
+    let state = loadState();
+    let flippedCards = {};
+    let hpcGameId = "";
 
-  card.querySelectorAll(".pick-btn").forEach(btn => {
-    btn.classList.remove("selected");
-  });
+    const $ = (id) => document.getElementById(id);
 
-  button.classList.add("selected");
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
 
-  document.getElementById("pick-message").textContent =
-    sport + ": " + team + " selected.";
-}
+    const norm = (value) => String(value || "").trim().toLowerCase();
 
-function savePicks() {
-  const sports = ["NFL","NBA","MLB","NHL"];
+    const money = (value) => new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 2
+    }).format(value);
 
-  const complete = sports.every(sport => selectedPicks[sport]);
+    const selectedGames = () => GAMES.filter((game) => Boolean(state.picks[game.id]));
 
-  const message = document.getElementById("pick-message");
+    const stakeValue = () => Math.max(0, Number(state.stake) || 0);
 
-  if (!complete) {
-    message.textContent =
-      "Please make a prediction for all four sports.";
-    return;
-  }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        showMessage("This browser could not save guest data. Keep this page open while using the preview.");
+      }
+    }
 
-  sessionStorage.setItem(
-    "danDailyPicks",
-    JSON.stringify(selectedPicks)
-  );
+    function showMessage(message) {
+      $("message").textContent = message || "";
+    }
 
-  message.textContent =
-    "Your predictions have been saved for this browser session!";
-}
+    function processResults() {
+      if (!state.locked) return;
 
-function calculate() {
-  const stake = Number(document.getElementById("stake").value);
-  const odds = Number(document.getElementById("odds").value);
+      let changed = false;
+      const amount = stakeValue();
 
-  const result = document.getElementById("calc-result");
+      GAMES.forEach((game) => {
+        const pick = state.picks[game.id];
 
-  if (!Number.isFinite(stake) || stake <= 0 ||
-      !Number.isInteger(odds) || odds === 0 ||
-      Math.abs(odds) < 100) {
-    result.textContent =
-      "Enter a positive stake and valid American odds.";
-    return;
-  }
+        if (!pick || !game.winner || state.settled.includes(game.id)) return;
 
-  let profit;
+        const correct = norm(pick) === norm(game.winner);
 
-  if (odds > 0) {
-    profit = stake * odds / 100;
-  } else {
-    profit = stake * 100 / Math.abs(odds);
-  }
+        state.settled.push(game.id);
+        state.roundSettledCount += 1;
 
-  const total = stake + profit;
+        if (correct) {
+          state.totalCorrect += 1;
+          state.predictionPoints += 1;
+          state.roundNet += amount;
+          state.roundReturn += amount * 2;
+        } else {
+          state.totalIncorrect += 1;
+          state.roundNet -= amount;
+        }
 
-  result.innerHTML =
-    "Hypothetical profit: $" + profit.toFixed(2) +
-    "<br>Total hypothetical return: $" + total.toFixed(2);
-}
-</script>
+        changed = true;
+      });
 
+      if (changed) saveState();
+    }
+
+    function renderStats() {
+      $("correctCount").textContent = state.totalCorrect;
+      $("pointCount").textContent = state.predictionPoints;
+      $("entryStatus").textContent = state.locked ? "LOCKED" : "OPEN";
+      $("entryStatus").style.color = state.locked ? "var(--green)" : "var(--text)";
+      $("guestLabel").textContent = state.guestId + " · saved on this device";
+      $("roundPill").textContent = ROUND_ID.replace(/-/g, " ").toUpperCase();
+    }
+
+    function renderCards() {
+      const grid = $("gameGrid");
+
+      grid.innerHTML = GAMES.map((game) => {
+        const teamA = game.teamA ? escapeHtml(game.teamA) : "Team A";
+        const teamB = game.teamB ? escapeHtml(game.teamB) : "Team B";
+        const hasMatchup = Boolean(game.teamA && game.teamB);
+        const pick = state.picks[game.id] || "";
+        const canChoose = hasMatchup && !state.locked && !game.winner;
+        const flipped = Boolean(flippedCards[game.id]);
+        const resultKnown = Boolean(game.winner && pick && state.settled.includes(game.id));
+        const isCorrect = resultKnown && norm(pick) === norm(game.winner);
+
+        const status = game.winner
+          ? "FINAL"
+          : (game.dansPick ? "DAN'S PICK POSTED" : "PICKS PENDING");
+
+        const myPickText = pick
+          ? "Your pick: " + escapeHtml(pick)
+          : "Your pick: not selected";
+
+        const teamButtons = hasMatchup ? `
+          <div class="team-picks">
+            <button class="team-btn ${pick === game.teamA ? "selected" : ""}" data-pick="${game.id}" data-team="${escapeHtml(game.teamA)}" ${canChoose ? "" : "disabled"}>${teamA}</button>
+            <button class="team-btn ${pick === game.teamB ? "selected" : ""}" data-pick="${game.id}" data-team="${escapeHtml(game.teamB)}" ${canChoose ? "" : "disabled"}>${teamB}</button>
+          </div>
+        ` : `
+          <div class="empty-matchup">Today's ${game.sport} matchup will appear here when the slate is added.</div>
+        `;
+
+        const resultLine = resultKnown
+          ? `<div class="back-result ${isCorrect ? "correct-text" : "incorrect-text"}">${isCorrect ? "Correct prediction · +1 point" : "Incorrect prediction"}</div>`
+          : `<div class="back-result">${game.winner ? "Make sure your entry was locked before the result was posted." : "The final result will appear here after the game."}</div>`;
+
+        return `
+          <article class="flip-card">
+            <div class="flip-inner ${flipped ? "flipped" : ""}" id="flip-${game.id}">
+              <div class="game-face game-front">
+                <div class="game-top">
+                  <div class="sport-lockup">
+                    <div class="sport-icon">${game.icon}</div>
+                    <div>
+                      <div class="sport-name">${game.sport}</div>
+                      <div class="sport-sub">DAILY MATCHUP</div>
+                    </div>
+                  </div>
+                  <span class="status">${status}</span>
+                </div>
+
+                <div class="matchup">
+                  <div class="matchup-label">Today's game</div>
+                  <div class="matchup-title">${hasMatchup ? teamA + " vs. " + teamB : "Matchup coming soon"}</div>
+                </div>
+
+                ${teamButtons}
+
+                <div class="card-bottom">
+                  <div class="your-pick">${myPickText}</div>
+                  <button class="flip-btn" data-flip="${game.id}" type="button">SEE DAN'S PICK ↗</button>
+                </div>
+              </div>
+
+              <div class="game-face game-back">
+                <div class="game-top">
+                  <div class="sport-lockup">
+                    <div class="sport-icon">${game.icon}</div>
+                    <div>
+                      <div class="sport-name">${game.sport}</div>
+                      <div class="sport-sub">DAN'S SELECTION</div>
+                    </div>
+                  </div>
+                  <span class="status">${status}</span>
+                </div>
+
+                <div class="back-content">
+                  <div>
+                    <div class="back-label">Dan's pick</div>
+                    <div class="back-pick">${game.dansPick ? escapeHtml(game.dansPick) : "Not posted yet"}</div>
+                  </div>
+
+                  <div>
+                    <div class="back-label">Your prediction</div>
+                    <div class="back-pick" style="font-size:16px;">${pick ? escapeHtml(pick) : "Not selected"}</div>
+                    ${resultLine}
+                  </div>
+
+                  <div>
+                    <div class="back-label">Official result</div>
+                    <div class="back-result">${game.winner ? escapeHtml(game.winner) : "Awaiting final score"}</div>
+                  </div>
+                </div>
+
+                <div class="card-bottom">
+                  <div class="your-pick">${game.dansPick ? "Compare your pick with Dan's." : "Dan's selection is pending."}</div>
+                  <button class="flip-btn" data-flip="${game.id}" type="button">BACK TO GAME ↩</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-pick]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (state.locked) return;
+
+          const gameId = button.dataset.pick;
+          const team = button.dataset.team;
+
+          state.picks[gameId] = team;
+          saveState();
+          renderAll();
+        });
+      });
+
+      grid.querySelectorAll("[data-flip]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const id = button.dataset.flip;
+          flippedCards[id] = !flippedCards[id];
+          renderCards();
+        });
+      });
+    }
+
+    function renderWager() {
+      const count = selectedGames().length;
+      const amount = stakeValue();
+      const total = count * amount;
+
+      $("stakeInput").value = state.stake;
+
+      $("riskSummary").textContent = count && amount
+        ? `${count} selected ${count === 1 ? "pick" : "picks"} × ${money(amount)} each = ${money(total)} total hypothetical amount at risk.`
+        : "Select your teams and enter an amount to see your total hypothetical amount at risk.";
+
+      $("lockBtn").disabled = state.locked || count === 0 || amount <= 0;
+      $("stakeInput").disabled = state.locked;
+      $("resetBtn").disabled = state.locked;
+
+      if (state.locked) {
+        const completed = state.settled.length;
+        $("summaryTitle").textContent = `Your entry is locked · ${count} ${count === 1 ? "pick" : "picks"}`;
+
+        const pending = count - completed;
+        let summary = `Your ${money(amount)} hypothetical amount applies separately to each pick. `;
+
+        summary += pending > 0
+          ? `${pending} ${pending === 1 ? "result is" : "results are"} still pending.`
+          : "All selected games have been settled.";
+
+        if (completed > 0) {
+          summary += ` Round result: ${money(state.roundNet)} net (illustrative even-money calculation).`;
+        }
+
+        $("summaryCopy").textContent = summary;
+
+        $("message").textContent = "Your picks are locked for this round. Your guest entry is saved on this device.";
+      } else {
+        $("summaryTitle").textContent = "Your picks are not locked yet.";
+        $("summaryCopy").textContent = "Choose at least one team, enter your hypothetical amount, and lock in your entry before Dan's picks are revealed.";
+      }
+    }
+
+    function americanProfit(stake, odds) {
+      if (!Number.isFinite(odds) || odds === 0) return null;
+
+      return odds > 0
+        ? stake * odds / 100
+        : stake * 100 / Math.abs(odds);
+    }
+
+    function renderHpc() {
+      const chosen = selectedGames();
+      const select = $("hpcGameSelect");
+      const previous = hpcGameId;
+
+      select.innerHTML = `<option value="">Choose one of your picks</option>` +
+        chosen.map((game) => {
+          const team = state.picks[game.id];
+          return `<option value="${game.id}">${escapeHtml(game.sport)} · ${escapeHtml(team)}</option>`;
+        }).join("");
+
+      if (chosen.some((game) => game.id === previous)) {
+        hpcGameId = previous;
+      } else {
+        hpcGameId = chosen.length ? chosen[0].id : "";
+      }
+
+      select.value = hpcGameId;
+
+      const amount = stakeValue();
+      const quoteSet = hpcGameId ? HPC_QUOTES[hpcGameId] : null;
+
+      $("providerGrid").innerHTML = PROVIDERS.map((provider) => {
+        const odds = quoteSet ? quoteSet[provider.id] : null;
+
+        const profit = (odds !== null && odds !== undefined && amount > 0)
+          ? americanProfit(amount, Number(odds))
+          : null;
+
+        const oddsLabel = odds === null || odds === undefined
+          ? "—"
+          : (Number(odds) > 0 ? "+" : "") + odds;
+
+        const profitText = profit === null
+          ? "Odds unavailable"
+          : `${money(profit)} potential profit`;
+
+        const returnText = profit === null
+          ? "Connect verified odds"
+          : `${money(amount + profit)} total return`;
+
+        return `
+          <div class="provider">
+            <div class="provider-name">${provider.name}</div>
+            <div class="provider-odds">${oddsLabel}</div>
+            <div class="provider-sub">${profitText}<br>${returnText}</div>
+            <a class="provider-link" href="${provider.url}" target="_blank" rel="noopener noreferrer">Official website ↗</a>
+          </div>
+        `;
+      }).join("");
+
+      if (!hpcGameId) {
+        $("hpcFootnote").textContent = "Lock in at least one prediction to choose a game for comparison. Verified current odds are not connected yet, so no payout estimates are shown.";
+      } else {
+        $("hpcFootnote").textContent = `Comparison amount: ${money(amount)}. Odds must be verified for ${state.picks[hpcGameId]} in this specific game. The website does not accept wagers. Operator links are informational; availability and eligibility depend on location.`;
+      }
+    }
+
+    function renderAll() {
+      processResults();
+      renderStats();
+      renderCards();
+      renderWager();
+      renderHpc();
+    }
+
+    $("stakeInput").addEventListener("input", (event) => {
+      if (state.locked) return;
+
+      const value = event.target.value;
+      state.stake = value;
+
+      saveState();
+      renderWager();
+      renderHpc();
+    });
+
+    $("lockBtn").addEventListener("click", () => {
+      const count = selectedGames().length;
+      const amount = stakeValue();
+
+      if (!count) {
+        showMessage("Choose at least one team before locking in.");
+        return;
+      }
+
+      if (!amount || amount < 1) {
+        showMessage("Enter a hypothetical amount of at least $1.");
+        return;
+      }
+
+      state.locked = true;
+      saveState();
+
+      showMessage("Locked in. Your predictions are saved on this device.");
+      renderAll();
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      if (state.locked) return;
+
+      state.picks = {};
+      state.stake = "";
+      flippedCards = {};
+
+      saveState();
+      showMessage("Your current selections have been cleared.");
+      renderAll();
+    });
+
+    $("hpcGameSelect").addEventListener("change", (event) => {
+      hpcGameId = event.target.value;
+      renderHpc();
+    });
+
+    renderAll();
+  </script>
 </body>
 </html>
-
