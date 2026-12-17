@@ -1154,6 +1154,36 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 }
 </style>
 
+
+<style id="dp-bottom-panel-alignment-v28">
+/* Final geometry override: the old MLB registration used the same tile class
+   and was winning in the cascade. Lock all four squares to one exact 2x2 grid. */
+.intro-stage .diamond-object .hero-tile{
+  position:absolute!important;
+  box-sizing:border-box!important;
+  width:50%!important;height:50%!important;
+  margin:0!important;padding:0!important;
+  border:2px solid #d9b86c!important;
+  border-radius:2px!important;
+  clip-path:none!important;-webkit-clip-path:none!important;
+  transform:none!important;
+  overflow:hidden!important;
+  background-image:none!important;
+  background-size:cover!important;
+  background-position:center!important;
+}
+.intro-stage .diamond-object .hero-tile.nfl{left:0!important;top:0!important}
+.intro-stage .diamond-object .hero-tile.nhl{left:0!important;top:50%!important}
+.intro-stage .diamond-object .hero-tile.nba{left:50%!important;top:0!important}
+.intro-stage .diamond-object .hero-tile.mlb{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important}
+.intro-stage .diamond-object .hero-tile.mlb .tile-inner{inset:0!important}
+.intro-stage .diamond-object .hero-tile.mlb .tile-front,
+.intro-stage .diamond-object .hero-tile.mlb .tile-back{inset:0!important;clip-path:none!important;-webkit-clip-path:none!important}
+@media(max-width:600px){
+ .intro-stage .diamond-object .hero-tile{border-width:1.5px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
