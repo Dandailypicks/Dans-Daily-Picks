@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="70 138 256 256">
 <title>NHL panel cropped from the complete original emblem</title>
 <defs><clipPath id="panel" clipPathUnits="userSpaceOnUse"><polygon points="198,138 326,266 198,394 70,266"/></clipPath></defs>
-<image x="0" y="0" width="653" height="668" xlink:href="diamond-emblem.webp" preserveAspectRatio="none" clip-path="url(#panel)"/>
+<image x="0" y="0" width="653" height="668" xlink:href="/Dans-Daily-Picks/assets/diamond-emblem.png" href="/Dans-Daily-Picks/assets/diamond-emblem.png" preserveAspectRatio="none" clip-path="url(#panel)"/>
 </svg>
