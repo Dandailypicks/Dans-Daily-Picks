@@ -154,6 +154,99 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 @media(max-width:760px){.intro-stage{height:82svh;min-height:445px}.diamond-object-wrap{width:min(96vw,780px,calc(78svh * .9775))}}
 @media(max-width:520px){.intro-stage{height:78svh;min-height:420px;margin:0 -8px}.diamond-object-wrap{width:96vw}.tile-pick{font-size:11px}.tile-back-content{gap:3px}.after-hero-controls{padding:0 2px 14px}}
 @media(prefers-reduced-motion:reduce){.diamond-object-wrap,.diamond-object{animation:none!important}.tile-inner{transition:none!important}}
+
+/* Premium black-and-gold refinement */
+:root{--bg:#030303;--panel:#080808;--panel2:#101010;--gold:#c8a052;--gold2:#f2d995;--white:#faf7ef;--muted:#a99d83;--line:#c8a05255;--shadow:0 18px 44px #000d}
+html,body{background:#030303!important}
+body{background:#030303!important;color:var(--white)}
+.wrap{max-width:1040px}
+.intro-stage{background:#030303!important}
+.diamond-object-wrap{aspect-ratio:653/669}
+.hero-tile{-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);overflow:hidden;touch-action:manipulation}
+.tile-front img{object-fit:fill}
+.after-hero-controls{border-color:#c8a05245}
+.section{padding:13px 0 22px}
+.section-top{align-items:center}
+.section-kicker{color:#dfbd72}
+.picks-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:17px}
+.pick-card{width:min(100%,560px);text-align:center;border:1px solid #9e793c70;background:linear-gradient(145deg,#0d0c09 0%,#030303 72%);box-shadow:inset 0 1px #fff1,0 16px 42px #000b}
+.pick-card-head{width:100%}
+.game-date{margin:8px 0 0;color:#b3a88e}
+.pick-question{width:100%;margin:14px 0 9px;text-align:center;font-size:10px;letter-spacing:.2em;font-weight:950;color:#f2d995;text-shadow:0 0 12px #c8a05236}
+.diamond-stage{width:100%;padding:0;display:grid;place-items:center}
+.pick-diamond{width:min(100%,470px);height:184px;filter:drop-shadow(0 11px 19px #000)}
+.choice-row{width:min(100%,440px);margin:0 auto;gap:10px}
+.choice-button{border-color:#c8a05275;background:linear-gradient(145deg,#17130b,#080808);box-shadow:inset 0 1px #fff1}
+.choice-button:hover:not(:disabled){border-color:#fff;box-shadow:0 0 0 1px #fff8,0 0 16px #dfc27a35}
+.choice-button.is-selected{background:linear-gradient(140deg,#249b59,#0d4f30);border:2px solid #fff;box-shadow:0 0 0 1px #35d27d,0 0 19px #35d27d55}
+.pick-lock-note{width:100%;color:#c6b996}
+.record-panel{border:1px solid #b58c48a8;border-radius:13px;background:linear-gradient(145deg,#0d0c09,#030303);padding:13px 15px;box-shadow:inset 0 1px #fff1,0 12px 30px #0009}
+.record-totals{gap:5px}
+.record-pill{padding:5px 7px;font-size:7px}
+.record-rows{gap:7px}
+.record-row{grid-template-columns:38px 30px minmax(0,1fr);gap:7px;min-height:16px}
+.record-league{font-size:8px}
+.record-number{font-size:7px;color:#d0c7b3}
+.meter{gap:4px;max-width:360px}
+.meter-slot{height:7px;border-radius:2px;background:#1d1b17;border-color:#5d4b2d}
+.meter-slot.correct{background:linear-gradient(90deg,#1b8750,#4cda8a);border-color:#58d88c}
+.meter-slot.incorrect{background:linear-gradient(90deg,#8c2929,#e87575);border-color:#e87575}
+.meter-slot.pending{background:linear-gradient(90deg,#80602b,#d4ad61);border-color:#d4ad61}
+.record-legend{justify-content:flex-start;gap:11px;margin-top:9px;font-size:7px;color:#c1b79f}
+.dashboard-row{width:min(100%,930px);margin:8px auto 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.82fr);gap:15px;align-items:stretch}
+.record-module,.stake-module{min-width:0}
+.record-module .section-top{margin-bottom:8px}
+.stake-panel{height:calc(100% - 24px);min-height:137px;border:1px solid #b58c48a8;border-radius:13px;background:linear-gradient(145deg,#0d0c09,#030303);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;box-shadow:inset 0 1px #fff1,0 12px 30px #0009}
+.stake-title{font-family:Georgia,serif;font-size:17px;font-weight:700;letter-spacing:.02em;color:#f2d995;line-height:1.2}
+.stake-title small{display:block;margin:5px 0 0;font-size:8px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#c2b28c;letter-spacing:.13em;text-transform:uppercase}
+.stake-sub{font-size:8px;color:#bcb29d;max-width:none}
+.stake-field{width:100%;min-width:0;border-color:#c8a052a8;background:#020202;border-radius:8px}
+.stake-field input{font-size:21px;padding:9px 0}
+.stake-note{font-size:7px;line-height:1.5;color:#938872;margin:7px 2px 0}
+.books-panel{border:1px solid #b58c486b;border-radius:14px;background:linear-gradient(145deg,#0c0b09,#030303);padding:16px}
+.books-head{margin-bottom:12px}
+.books-title{color:#f2d995}
+.books-availability{color:#b9ad91}
+.book-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.book-link{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;justify-content:stretch;gap:8px;min-height:74px;padding:10px;border-radius:10px;background:#070707;color:#fff;text-decoration:none;border:1px solid #80622f88;box-shadow:inset 0 1px #fff1,0 8px 20px #0007;transition:transform .2s,border-color .2s,box-shadow .2s}
+.book-link:hover{transform:translateY(-2px);border-color:#f0d38d;box-shadow:0 0 0 1px #f0d38d22,0 12px 24px #000a}
+.book-logo{width:48px;height:42px;display:block;filter:drop-shadow(0 2px 5px #000)}
+.book-wordmark{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.book-wordmark strong{font-size:11px;line-height:1.05;letter-spacing:.04em;color:#fff;white-space:nowrap}
+.book-wordmark strong span{color:var(--gold2)}
+.book-wordmark small{font-size:6px;letter-spacing:.1em;color:#b6a989;white-space:nowrap}
+.book-arrow{font-size:15px;color:#f1d58f;justify-self:end}
+.book-link.draftkings{border-color:#4d842c}
+.book-link.draftkings .book-wordmark strong{color:#79c342}
+.book-link.fanduel{border-color:#4375aa}
+.book-link.fanduel .book-wordmark strong{color:#91c2fb}
+.book-link.betmgm{border-color:#9c8144}
+.book-link.betmgm .book-wordmark strong{color:#f0d48e}
+.book-link.caesars{border-color:#9d854d}
+.book-link.caesars .book-wordmark strong{color:#eed59d}
+.legal-note{color:#a49a83;font-size:7px}
+footer{color:#85785e}
+@media(max-width:760px){
+ .dashboard-row{grid-template-columns:1fr;max-width:620px;gap:13px}
+ .stake-panel{height:auto;min-height:0}
+ .record-panel{padding:12px}
+ .book-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .diamond-object-wrap{width:96vw}
+ .pick-card{padding:12px 10px}
+ .pick-diamond{height:167px}
+ .pick-question{margin:12px 0 8px}
+ .dashboard-row{padding-left:0;padding-right:0}
+ .record-row{grid-template-columns:36px 28px minmax(0,1fr);gap:6px}
+ .meter{gap:3px}
+ .book-link{grid-template-columns:40px minmax(0,1fr) 12px;gap:6px;padding:9px 7px;min-height:68px}
+ .book-logo{width:40px;height:36px}
+ .book-wordmark strong{font-size:9px}
+ .book-wordmark small{font-size:5.5px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){.hero-tile,.tile-inner{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -187,28 +280,39 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
   <div class="section-top"><div class="section-kicker" data-i18n="officialCard">THE CARD</div><span class="feed-status" id="feedStatus">PICKS LOADING</span></div>
   <div class="picks-grid" id="picksGrid"><div class="empty-state" data-i18n="loading">Loading…</div></div>
 </section>
-<section class="section">
-  <div class="section-top"><div class="section-kicker" data-i18n="recordTitle">DAN'S RECORD</div><div class="record-totals"><span class="record-pill correct" id="totalCorrect">0 CORRECT</span><span class="record-pill incorrect" id="totalIncorrect">0 INCORRECT</span></div></div>
-  <div class="record-panel">
-    <div class="record-rows" id="recordRows"></div>
-    <div class="record-legend"><span><i class="legend-dot green"></i><span data-i18n="correctLegend">CORRECT</span></span><span><i class="legend-dot red"></i><span data-i18n="incorrectLegend">INCORRECT</span></span><span><i class="legend-dot gold"></i><span data-i18n="pendingLegend">PENDING</span></span></div>
+<section class="section dashboard-row" aria-label="Dan's record and your hypothetical amount">
+  <div class="record-module">
+    <div class="section-top"><div class="section-kicker" data-i18n="recordTitle">DAN'S RECORD</div><div class="record-totals"><span class="record-pill correct" id="totalCorrect">0 CORRECT</span><span class="record-pill incorrect" id="totalIncorrect">0 INCORRECT</span></div></div>
+    <div class="record-panel"><div class="record-rows" id="recordRows"></div><div class="record-legend"><span><i class="legend-dot green"></i><span data-i18n="correctLegend">CORRECT</span></span><span><i class="legend-dot red"></i><span data-i18n="incorrectLegend">INCORRECT</span></span><span><i class="legend-dot gold"></i><span data-i18n="pendingLegend">PENDING</span></span></div></div>
   </div>
-</section>
-<section class="section">
-  <div class="stake-panel">
-    <div class="stake-copy"><div class="stake-title"><span data-i18n="stakeQuestion">How much would you wager?</span> <small data-i18n="hypothetical">(Hypothetical)</small></div><div class="stake-sub" data-i18n="stakeSub">Enter a number to track your hypothetical amount. No currency is specified.</div></div>
-    <label class="stake-field"><input id="hypotheticalAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount" aria-label="Hypothetical amount"></label>
+  <div class="stake-module">
+    <div class="stake-panel">
+      <div class="stake-copy"><div class="stake-title"><span data-i18n="stakeQuestion">How much would you wager?</span> <small data-i18n="hypothetical">(Hypothetical)</small></div><div class="stake-sub" data-i18n="stakeSub">Enter a number to track your hypothetical amount. No currency is specified.</div></div>
+      <label class="stake-field"><input id="hypotheticalAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount" aria-label="Hypothetical amount"></label>
+    </div>
+    <div class="stake-note" data-i18n="stakeDisclaimer">This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.</div>
   </div>
-  <div class="stake-note" data-i18n="stakeDisclaimer">This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.</div>
 </section>
 <section class="section">
   <div class="books-panel">
     <div class="books-head"><div class="books-title" data-i18n="bookTitle">EXTERNAL SPORTSBOOK WEBSITES</div><div class="books-availability" data-i18n="bookAvailability">Only where legally available</div></div>
     <div class="book-links">
-      <a class="book-link" href="https://sportsbook.draftkings.com/" target="_blank" rel="noopener noreferrer"><span>DraftKings</span><span>↗</span></a>
-      <a class="book-link" href="https://sportsbook.fanduel.com/" target="_blank" rel="noopener noreferrer"><span>FanDuel</span><span>↗</span></a>
-      <a class="book-link" href="https://sports.betmgm.com/" target="_blank" rel="noopener noreferrer"><span>BetMGM</span><span>↗</span></a>
-      <a class="book-link" href="https://www.caesars.com/sportsbook-and-casino" target="_blank" rel="noopener noreferrer"><span>Caesars</span><span>↗</span></a>
+      <a class="book-link draftkings" href="https://sportsbook.draftkings.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit DraftKings">
+        <svg class="book-logo" viewBox="0 0 60 48" role="img" aria-label="DraftKings logo mark"><path d="M8 17 13 7l7 7 7-11 7 11 7-7 5 10-6 5H14z" fill="#f47721"/><path d="M14 21h30l-3 22H17z" fill="#62b52d"/><path d="M25 25h8c6 0 8 3 8 7s-3 7-9 7h-7zm6 10c3 0 4-1 4-3s-1-3-4-3h-1v6z" fill="#fff"/></svg>
+        <span class="book-wordmark"><strong>DRAFT<span>KINGS</span></strong><small>VISIT OFFICIAL SITE</small></span><span class="book-arrow">↗</span>
+      </a>
+      <a class="book-link fanduel" href="https://sportsbook.fanduel.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit FanDuel">
+        <svg class="book-logo" viewBox="0 0 60 48" role="img" aria-label="FanDuel logo mark"><path d="M30 3 51 10v14c0 11-8 18-21 22C17 42 9 35 9 24V10z" fill="#4c91d8"/><path d="M22 14h19v6H29v5h10v6H29v8h-7z" fill="#fff"/></svg>
+        <span class="book-wordmark"><strong>FANDUEL</strong><small>VISIT OFFICIAL SITE</small></span><span class="book-arrow">↗</span>
+      </a>
+      <a class="book-link betmgm" href="https://sports.betmgm.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit BetMGM">
+        <svg class="book-logo" viewBox="0 0 60 48" role="img" aria-label="BetMGM lion emblem"><path d="M8 7h44v34H8z" fill="none" stroke="#c9a65b" stroke-width="2"/><path d="M30 11c-7 0-12 6-12 13 0 7 5 12 12 14 7-2 12-7 12-14 0-7-5-13-12-13z" fill="#c9a65b"/><path d="M22 23l5-5 3 3 3-3 5 5-3 1-2 8-3-3-3 3-2-8z" fill="#090909"/><circle cx="25" cy="24" r="1.5" fill="#f5e5bd"/><circle cx="35" cy="24" r="1.5" fill="#f5e5bd"/></svg>
+        <span class="book-wordmark"><strong>BET<span>MGM</span></strong><small>VISIT OFFICIAL SITE</small></span><span class="book-arrow">↗</span>
+      </a>
+      <a class="book-link caesars" href="https://www.caesars.com/sportsbook-and-casino" target="_blank" rel="noopener noreferrer" aria-label="Visit Caesars Sportsbook">
+        <svg class="book-logo" viewBox="0 0 60 48" role="img" aria-label="Caesars chalice emblem"><rect x="10" y="4" width="40" height="40" rx="8" fill="none" stroke="#c8a45a" stroke-width="2"/><path d="M20 11h20v5c0 7-4 11-8 12v7h7v3H21v-3h7v-7c-4-1-8-5-8-12z" fill="#c8a45a"/><path d="M23 14h14c0 6-3 10-7 10s-7-4-7-10z" fill="#080808"/><path d="M15 17h5m20 0h5" stroke="#e6d19b" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="book-wordmark"><strong>CAESARS</strong><small>SPORTSBOOK · VISIT SITE</small></span><span class="book-arrow">↗</span>
+      </a>
     </div>
     <div class="legal-note" data-i18n="bookDisclaimer">These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.</div>
   </div>
@@ -220,8 +324,8 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published",result:"pending"}]};
 const SPORTS=["NFL","NBA","MLB","NHL"];
 const I18N={
-en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"WHO DO YOU PICK?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
-es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"¿A QUIÉN ELIGES?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
+en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
+es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v2";
 (function initHeroTiles(){
@@ -275,6 +379,7 @@ function renderPicks(){
    return '<article class="pick-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms">'+
     '<div class="pick-card-head"><span class="sport-tag">'+esc(leagueIcon(sport))+' '+esc(sport)+'</span><span class="market-tag">'+esc(marketName)+'</span></div>'+
     '<div class="game-date">'+esc(date)+'</div>'+
+    '<div class="pick-question">'+esc(t("guess"))+'</div>'+
     '<div class="diamond-stage"><div class="pick-diamond"><div class="flip-core">'+
       '<div class="diamond-face diamond-front"><div class="front-content"><div class="front-icon">'+esc(leagueIcon(sport))+'</div><div class="front-league">'+esc(sport)+'</div><div class="front-word">DAN’S DAILY PICKS</div></div></div>'+
       '<div class="diamond-face diamond-back"><div class="back-content">'+
@@ -282,7 +387,7 @@ function renderPicks(){
         '<div class="vs-mark">VS</div>'+
         '<div class="match-side"><div class="match-side-name">'+esc(home)+'</div>'+homeTitle+(homeLine?'<div class="match-side-line">'+esc(homeLine)+'</div>':"")+'</div>'+
       '</div></div></div></div></div>'+
-    '<div class="pick-question">'+esc(t("choose"))+'</div><div class="choice-row">'+
+    '<div class="choice-row">'+
       '<button type="button" class="choice-button'+(chosenAway?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(away)+'" '+awayLock+'><span class="choice-name">'+esc(away)+'</span>'+(awayOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
       '<button type="button" class="choice-button'+(chosenHome?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(home)+'" '+homeLock+'><span class="choice-name">'+esc(home)+'</span>'+(homeOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
     '</div><div class="pick-lock-note">'+lockText+'</div></article>';
