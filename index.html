@@ -127,56 +127,55 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 @media(max-width:520px){.wrap{width:calc(100% - 22px)}header{height:62px}.brand-logo{width:38px;height:33px}.brand-name{font-size:11px;letter-spacing:.12em}.brand-tag{font-size:6px}.round-tag{display:none}.intro-stage{height:295px}.diamond-arrival{width:143px;height:143px}.orbit{width:215px;height:215px}.intro-title{font-size:21px}.section-title{font-size:20px}.pick-card{padding:11px}.pick-diamond{height:167px}.back-content{inset:7px 9%}.match-side{padding-left:9px;padding-right:9px}.match-side-name{font-size:11px}.choice-row{gap:6px}.choice-button{min-height:47px;padding:7px 6px}.choice-name{font-size:8px}.record-panel{padding:13px 12px}.record-row{grid-template-columns:43px 48px 1fr;gap:6px}.meter{gap:3px}.meter-slot{height:8px}.stake-panel{display:block}.stake-field{width:100%;margin-top:12px}.stake-field input{text-align:left}.book-links{grid-template-columns:1fr 1fr}.books-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* The diamond emblem is the opening screen: no headline or intro copy. */
-.intro-stage{height:min(88svh,820px);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:0 -12px;padding:0;background:radial-gradient(ellipse at 50% 52%,#d5ae5d1b 0%,#d5ae5d08 43%,transparent 72%)}
-.diamond-object-wrap{width:min(108vw,900px);height:100%;display:flex;align-items:center;justify-content:center;animation:emblemCloseUp 1.55s cubic-bezier(.16,.82,.22,1) both}
-.diamond-object{display:block;width:min(108vw,850px);height:auto;max-height:88svh;object-fit:contain;transform:scale(1.12);filter:drop-shadow(0 20px 35px #000d);animation:emblemHover 6.5s ease-in-out 1.55s infinite}
+/* Hero rebuilt from the original artwork: the four sport diamonds are real, separate, rotating image layers. */
+.intro-stage{height:min(90svh,820px);min-height:500px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:0 -12px;padding:0;background:radial-gradient(ellipse at 50% 48%,#d5ae5d16 0%,#d5ae5d06 42%,transparent 72%);isolation:isolate}
+.diamond-object-wrap{width:min(96vw,780px,calc(84svh * .9775));aspect-ratio:653/668;display:flex;align-items:center;justify-content:center;animation:emblemCloseUp 1.15s cubic-bezier(.18,.72,.24,1) both}
+.diamond-object{width:100%;height:100%;position:relative;isolation:isolate;filter:drop-shadow(0 18px 30px #000c);animation:emblemFloat 6.2s ease-in-out 1.15s infinite}
+.diamond-base{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;mix-blend-mode:screen;pointer-events:none;user-select:none}
+.hero-tile{position:absolute;display:block;border:0;padding:0;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;perspective:1100px;transform-style:preserve-3d;outline:none;z-index:2}
+.hero-tile:focus-visible{filter:drop-shadow(0 0 10px #ffe5a0)}
+.tile-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.78,.18,1);will-change:transform}
+.hero-tile.is-flipped .tile-inner,.hero-tile.intro-turn .tile-inner{transform:rotateY(180deg)}
+.tile-face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tile-front img{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none}
+.tile-back{transform:rotateY(180deg);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(145deg,#fff0b3 0%,#b58b42 15%,#17130c 18%,#050505 50%,#241b0c 80%,#d8b56a 100%);display:flex;align-items:center;justify-content:center;padding:14% 17%}
+.tile-back:before{content:"";position:absolute;inset:5px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:1px solid #f8dfa0;background:radial-gradient(ellipse at center,#332716 0%,#080705 72%)}
+.tile-back-content{position:relative;z-index:1;width:82%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;text-shadow:0 1px 5px #000}
+.tile-league{font-size:clamp(8px,1.4vw,11px);letter-spacing:.2em;color:#d4b16c;font-weight:900}
+.tile-pick{font-family:Georgia,serif;font-size:clamp(12px,1.8vw,20px);line-height:1.05;color:#fff0c2;font-weight:700;overflow-wrap:anywhere}
+.tile-state{font-size:clamp(7px,1.2vw,9px);color:#c1ad7d;letter-spacing:.12em;margin-top:3px}
+.hero-tile.nfl{left:24.35%;top:6.43%;width:48.55%;height:41.26%}
+.hero-tile.nhl{left:5.82%;top:25.86%;width:42.88%;height:41.40%}
+.hero-tile.nba{left:51.30%;top:25.86%;width:42.88%;height:41.40%}
+.hero-tile.mlb{left:24.05%;top:54.11%;width:48.70%;height:42.90%}
 .after-hero-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 18px;border-bottom:1px solid #d5ae5d2b;margin-bottom:9px}
-@keyframes emblemCloseUp{0%{opacity:0;transform:scale(1.45) translateY(34px);filter:blur(10px)}65%{opacity:1;transform:scale(.98) translateY(-2px);filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
-@keyframes emblemHover{0%,100%{transform:scale(1.12) translateY(0) rotateZ(0)}50%{transform:scale(1.12) translateY(-9px) rotateZ(.35deg)}}
-@media(max-width:520px){.intro-stage{height:80svh;min-height:440px;margin:0 -8px}.diamond-object{width:112vw;max-height:80svh;transform:scale(1.18)}.after-hero-controls{padding:0 2px 14px}}
-@media(prefers-reduced-motion:reduce){.diamond-object-wrap,.diamond-object{animation:none!important;transform:none!important}}
-
-
-/* Complete the original diamond plate with the four sport marks. */
-.diamond-object{position:relative;width:min(96vw,780px);aspect-ratio:653/668;max-height:88svh;filter:drop-shadow(0 20px 35px #000d);animation:emblemHover 6.5s ease-in-out 1.55s infinite}
-.diamond-base{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.emblem-sport{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5%;color:#f2d68f;text-shadow:0 2px 7px #000;filter:drop-shadow(0 2px 3px #000);font-family:Georgia,serif;font-size:clamp(9px,1.45vw,14px);font-weight:900;letter-spacing:.2em}
-.emblem-sport svg{width:76%;height:76%;overflow:visible}
-.emblem-sport.nfl{left:34%;top:9%;width:32%;height:30%}
-.emblem-sport.nhl{left:8%;top:30%;width:31%;height:30%}
-.emblem-sport.nba{left:61%;top:30%;width:31%;height:30%}
-.emblem-sport.mlb{left:34%;top:59%;width:32%;height:30%}
-.emblem-center{position:absolute;z-index:4;left:43.1%;top:45.8%;width:13.8%;height:9.6%;border-radius:50%;display:grid;place-items:center;border:2px solid #e7c678;background:radial-gradient(circle at 36% 28%,#433117,#0c0e0b 74%);box-shadow:0 0 0 3px #080a08,0 0 16px #d5ae5d66;color:#f4dd9b;font:italic 900 clamp(20px,3.5vw,34px) Georgia,serif;text-shadow:0 0 9px #e8c779b5}
-@media(max-width:520px){.diamond-object{width:110vw;max-height:80svh}.emblem-sport{font-size:10px}}
-
+@keyframes emblemCloseUp{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+@keyframes emblemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:760px){.intro-stage{height:82svh;min-height:445px}.diamond-object-wrap{width:min(96vw,780px,calc(78svh * .9775))}}
+@media(max-width:520px){.intro-stage{height:78svh;min-height:420px;margin:0 -8px}.diamond-object-wrap{width:96vw}.tile-pick{font-size:11px}.tile-back-content{gap:3px}.after-hero-controls{padding:0 2px 14px}}
+@media(prefers-reduced-motion:reduce){.diamond-object-wrap,.diamond-object{animation:none!important}.tile-inner{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <main>
-<section class="intro-stage" aria-label="Gold four-sport diamond emblem">
+<section class="intro-stage" aria-label="Original four-sport gold diamond emblem">
   <div class="diamond-object-wrap">
-    <div class="diamond-object" role="img" aria-label="Gold four-sport emblem with NFL, NHL, NBA, and MLB symbols">
-      <img class="diamond-base" src="assets/diamond-emblem.webp" alt="" fetchpriority="high" decoding="async">
-      <div class="emblem-sport nfl">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 88 19v31c0 23-15 38-38 46C27 88 12 73 12 50V19Z" fill="#10130f" stroke="#f3d58d" stroke-width="3"/><path d="M22 29h56v8H22zM22 63h56v8H22z" fill="#caa052"/><ellipse cx="50" cy="50" rx="16" ry="25" transform="rotate(40 50 50)" fill="#c08a3e" stroke="#fff0b5" stroke-width="2"/><path d="m36 39 28 22M43 34l-3 5m11-1-3 5m11 2-3 5m9 1-3 5" stroke="#fff0b5" stroke-width="2" fill="none"/><text x="50" y="17" text-anchor="middle" font-size="8" font-weight="900" fill="#fff1bd">NFL</text></svg>
-        <span>NFL</span>
-      </div>
-      <div class="emblem-sport nhl">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M19 20 73 77M81 20 27 77" stroke="#e8c577" stroke-width="7" stroke-linecap="round"/><path d="M13 14 22 21M87 14 78 21M22 77l-8 10m64-10 8 10" stroke="#fff0b5" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="84" rx="22" ry="6" fill="#111613" stroke="#f1d48c" stroke-width="2"/><path d="M29 84h42" stroke="#fff0b5" stroke-width="2"/><path d="M44 35h12M50 29v12" stroke="#fff2c4" stroke-width="2"/></svg>
-        <span>NHL</span>
-      </div>
-      <div class="emblem-sport nba">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="49" r="34" fill="#bd7130" stroke="#ffe3a0" stroke-width="3"/><path d="M16 49h68M50 15v68M25 25c17 14 17 34 0 48M75 25C58 39 58 59 75 73" fill="none" stroke="#20160e" stroke-width="3"/><path d="M70 80c6-13 9-19 13-19m-10 7 9 1m-12 1 8 4" stroke="#f3d58d" stroke-width="2" fill="none"/></svg>
-        <span>NBA</span>
-      </div>
-      <div class="emblem-sport mlb">
-        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="48" r="33" fill="#eee8d7" stroke="#e6c577" stroke-width="2.5"/><path d="M31 23c-9 15-9 34 0 50m38-50c9 15 9 34 0 50" stroke="#bd4a3f" stroke-width="2.8" fill="none"/><path d="m27 32 8 3m-10 8 9 2m-7 8 8 1m-7 8 8-1m37-29-8 3m10 8-9 2m7 8-8 1m7 8-8-1" stroke="#bd4a3f" stroke-width="1.8" fill="none"/><path d="M68 20 86 12" stroke="#e5c77f" stroke-width="5" stroke-linecap="round"/></svg>
-        <span>MLB</span>
-      </div>
-      <div class="emblem-center">D</div>
+    <div class="diamond-object">
+      <img class="diamond-base" src="assets/diamond-emblem.png" alt="" fetchpriority="high" decoding="async">
+      <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL diamond" aria-pressed="false">
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nfl.png" alt="NFL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO PICK</strong><small class="tile-state">AWAITING DAN</small></span></span></span>
+      </button>
+      <button class="hero-tile nhl" type="button" data-league="NHL" aria-label="Flip the NHL diamond" aria-pressed="false">
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nhl.png" alt="NHL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO PICK</strong><small class="tile-state">AWAITING DAN</small></span></span></span>
+      </button>
+      <button class="hero-tile nba" type="button" data-league="NBA" aria-label="Flip the NBA diamond" aria-pressed="false">
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nba.png" alt="NBA gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">Washington +11.5</strong><small class="tile-state">RESULT PENDING</small></span></span></span>
+      </button>
+      <button class="hero-tile mlb" type="button" data-league="MLB" aria-label="Flip the MLB diamond" aria-pressed="false">
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-mlb.png" alt="MLB gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO PICK</strong><small class="tile-state">AWAITING DAN</small></span></span></span>
+      </button>
     </div>
   </div>
 </section>
@@ -225,6 +224,22 @@ en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",corr
 es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"¿A QUIÉN ELIGES?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v2";
+(function initHeroTiles(){
+ const tiles=Array.from(document.querySelectorAll(".hero-tile"));
+ tiles.forEach(function(tile,index){
+  tile.addEventListener("click",function(){
+   tile.dataset.touched="true";
+   tile.classList.remove("intro-turn");
+   const flipped=tile.classList.toggle("is-flipped");
+   tile.setAttribute("aria-pressed",String(flipped));
+  });
+  window.setTimeout(function(){
+   if(tile.dataset.touched==="true")return;
+   tile.classList.add("intro-turn");
+   window.setTimeout(function(){tile.classList.remove("intro-turn")},1120);
+  },950+index*1375);
+ });
+})();
 let lang=localStorage.getItem(STORE+"_lang")||"en";
 let feed=DEFAULT_FEED;
 let filter="all";
