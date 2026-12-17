@@ -415,6 +415,25 @@ footer{color:#85785e}
 }
 .hero-tile.is-flipped{cursor:pointer}
 
+
+/* Final geometry: align each sport diamond to the original emblem's bright inner borders. */
+.diamond-base{mix-blend-mode:screen!important}
+.hero-tile.nfl{left:27.6%!important;top:2.5%!important;width:44.7%!important;height:45.3%!important}
+.hero-tile.nhl{left:3.4%!important;top:26.5%!important;width:46.2%!important;height:45.5%!important}
+.hero-tile.nba{left:49.9%!important;top:26.5%!important;width:46.2%!important;height:45.5%!important}
+.hero-tile.mlb{left:27%!important;top:49.4%!important;width:46.1%!important;height:45.2%!important}
+.hero-tile .tile-front,.hero-tile .tile-back{
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+  overflow:hidden!important;
+}
+.hero-tile .tile-front img{width:100%!important;height:100%!important;object-fit:fill!important}
+.hero-tile .tile-back:before{
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+}
+.hero-tile.is-flipped{cursor:pointer!important}
+
 </style>
 
 <style id="three-dimensional-diamond-refinement">
