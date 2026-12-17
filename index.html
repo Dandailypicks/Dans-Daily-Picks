@@ -247,6 +247,68 @@ footer{color:#85785e}
 }
 @media(prefers-reduced-motion:reduce){.hero-tile,.tile-inner{transition:none!important}}
 
+
+/* Interaction and vertical matchup refinements */
+.hero-tile{cursor:pointer}
+.hero-tile.is-flipped{cursor:default}
+.hero-tile .tile-front,.hero-tile .tile-back{transition:filter .24s ease}
+.hero-tile:hover .tile-front,.hero-tile:focus-visible .tile-front{
+ filter:drop-shadow(0 0 3px #fff9) drop-shadow(0 0 10px #e4c477b8) drop-shadow(0 0 18px #c49a4c75);
+}
+.hero-tile:hover .tile-back,.hero-tile:focus-visible .tile-back{
+ filter:drop-shadow(0 0 3px #fff8) drop-shadow(0 0 10px #e4c477a6);
+}
+.hero-tile.is-flipped .tile-back{filter:drop-shadow(0 0 5px #d7b56d55)}
+/* Crop masks follow each original image's actual diamond silhouette.
+   The slight inset creates a narrow black seam between the four independent pieces. */
+.hero-tile.nfl .tile-front,.hero-tile.nfl .tile-back{clip-path:polygon(50% .6%,93.4% 50%,50% 99.4%,6.6% 50%)}
+.hero-tile.nhl .tile-front,.hero-tile.nhl .tile-back{clip-path:polygon(50% .6%,99.4% 50%,50% 99.4%,.6% 50%)}
+.hero-tile.nba .tile-front,.hero-tile.nba .tile-back{clip-path:polygon(50% .6%,99.4% 50%,50% 99.4%,.6% 50%)}
+.hero-tile.mlb .tile-front,.hero-tile.mlb .tile-back{clip-path:polygon(50% .6%,84.4% 28.5%,50% 89.4%,15.6% 28.5%)}
+.hero-tile.nfl .tile-back:before,.hero-tile.nhl .tile-back:before,.hero-tile.nba .tile-back:before,.hero-tile.mlb .tile-back:before{clip-path:inherit}
+.hero-tile:focus-visible{outline:1px solid #fff8;outline-offset:2px}
+.game-date{
+ font-family:Georgia,"Times New Roman",serif;
+ font-size:clamp(14px,1.8vw,17px);
+ font-weight:700;
+ letter-spacing:.13em;
+ line-height:1.25;
+ color:#f3d996;
+ text-transform:uppercase;
+ text-align:center;
+ margin:2px auto 12px;
+ padding:0 0 9px;
+ max-width:86%;
+ border-bottom:1px solid #c8a05258;
+ text-shadow:0 1px 10px #c8a05230;
+}
+.pick-card-head{justify-content:center;gap:10px;margin-bottom:5px}
+.pick-question{font-size:11px;letter-spacing:.2em;margin:15px 0 13px}
+.pick-diamond{width:min(100%,430px);height:252px;filter:drop-shadow(0 13px 20px #000)}
+.back-content{inset:10px 10%}
+.match-side{padding:22px 12px 16px;gap:7px}
+.match-side-name{font-size:clamp(12px,1.55vw,16px);line-height:1.18}
+.match-side-line{font-size:13px}
+.dan-label{font-size:8px;padding:5px 8px}
+.vs-mark{width:29px;height:29px;font-size:8px}
+@media(max-width:760px){
+ .pick-diamond{width:min(100%,430px);height:238px}
+ .match-side-name{font-size:14px}
+}
+@media(max-width:520px){
+ .game-date{font-size:14px;margin-bottom:10px;letter-spacing:.1em}
+ .pick-question{margin:12px 0 10px}
+ .pick-diamond{height:222px;width:min(100%,405px)}
+ .back-content{inset:8px 8%}
+ .match-side{padding:18px 8px 13px;gap:6px}
+ .match-side-name{font-size:12px}
+ .match-side-line{font-size:12px}
+ .dan-label{font-size:7px;padding:4px 6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-tile .tile-front,.hero-tile .tile-back{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -328,25 +390,56 @@ en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",corr
 es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v2";
+let heroAudioContext=null;
+function playHeroFlipSound(){
+ try{
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtor)return;
+  heroAudioContext=heroAudioContext||new AudioCtor();
+  if(heroAudioContext.state==="suspended")heroAudioContext.resume();
+  const now=heroAudioContext.currentTime;
+  const osc=heroAudioContext.createOscillator(),gain=heroAudioContext.createGain();
+  osc.type="triangle";
+  osc.frequency.setValueAtTime(670,now);
+  osc.frequency.exponentialRampToValueAtTime(430,now+.085);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.016,now+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.12);
+  osc.connect(gain);gain.connect(heroAudioContext.destination);
+  osc.start(now);osc.stop(now+.125);
+ }catch(e){/* Optional sound; the reveal remains fully functional without audio. */}
+}
+function pointInPolygon(x,y,points){
+ let inside=false;
+ for(let i=0,j=points.length-1;i<points.length;j=i++){
+  const xi=points[i][0],yi=points[i][1],xj=points[j][0],yj=points[j][1];
+  const intersects=((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi);
+  if(intersects)inside=!inside;
+ }
+ return inside;
+}
 (function initHeroTiles(){
- const tiles=Array.from(document.querySelectorAll(".hero-tile"));
- tiles.forEach(function(tile,index){
+ const shapes={
+  nfl:[[.5,.006],[.94,.5],[.5,.994],[.06,.5]],
+  nhl:[[.5,.006],[.994,.5],[.5,.994],[.006,.5]],
+  nba:[[.5,.006],[.994,.5],[.5,.994],[.006,.5]],
+  mlb:[[.5,.006],[.845,.285],[.5,.895],[.155,.285]]
+ };
+ document.querySelectorAll(".hero-tile").forEach(function(tile){
   tile.addEventListener("click",function(event){
+   if(tile.classList.contains("is-flipped"))return;
    const rect=tile.getBoundingClientRect();
-   if(rect.width>0&&rect.height>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)){
-    const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
-    if(Math.abs(x-.5)+Math.abs(y-.5)>.51)return;
-   }
-   tile.dataset.touched="true";
-   tile.classList.remove("intro-turn");
-   const flipped=tile.classList.toggle("is-flipped");
-   tile.setAttribute("aria-pressed",String(flipped));
+   if(!rect.width||!rect.height)return;
+   const x=(event.clientX-rect.left)/rect.width;
+   const y=(event.clientY-rect.top)/rect.height;
+   const shape=shapes[tile.dataset.league.toLowerCase()];
+   if(!shape||!pointInPolygon(x,y,shape))return;
+   tile.classList.add("is-flipped");
+   tile.dataset.locked="true";
+   tile.setAttribute("aria-pressed","true");
+   tile.setAttribute("aria-label",tile.dataset.league+" diamond revealed and locked");
+   playHeroFlipSound();
   });
-  window.setTimeout(function(){
-   if(tile.dataset.touched==="true")return;
-   tile.classList.add("intro-turn");
-   window.setTimeout(function(){tile.classList.remove("intro-turn")},1120);
-  },950+index*1375);
  });
 })();
 let lang=localStorage.getItem(STORE+"_lang")||"en";
@@ -359,7 +452,7 @@ function saveUserState(){try{localStorage.setItem(STORE,JSON.stringify(userState
 function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pickSide(p){const a=p.matchup&&p.matchup.away||"",h=p.matchup&&p.matchup.home||"",s=String(p.selection||"").trim().toLowerCase();return s===a.trim().toLowerCase()?"away":s===h.trim().toLowerCase()?"home":""}
-function dateText(s){if(!s)return "";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"short",day:"numeric"}).format(d)}
+function dateText(s){if(!s)return "";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"long",day:"numeric",year:"numeric"}).format(d)}
 function leagueIcon(s){return ({NBA:"🏀",NFL:"🏈",MLB:"⚾",NHL:"🏒",SOCCER:"⚽"})[String(s||"").toUpperCase()]||"◆"}
 function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase();if(["correct","win","won","hit"].includes(v))return "correct";if(["incorrect","loss","lost","miss"].includes(v))return "incorrect";return "pending"}
 function renderStats(){
@@ -382,8 +475,8 @@ function renderPicks(){
    const awayLock=mine?"disabled":"",homeLock=mine?"disabled":"";
    const lockText=mine?'<strong>'+esc(t("locked"))+': '+esc(mine)+'</strong> · '+esc(t(result==="pending"?"pending":result)):esc(t("choose"));
    return '<article class="pick-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms">'+
-    '<div class="pick-card-head"><span class="sport-tag">'+esc(leagueIcon(sport))+' '+esc(sport)+'</span><span class="market-tag">'+esc(marketName)+'</span></div>'+
     '<div class="game-date">'+esc(date)+'</div>'+
+    '<div class="pick-card-head"><span class="sport-tag">'+esc(leagueIcon(sport))+' '+esc(sport)+'</span><span class="market-tag">'+esc(marketName)+'</span></div>'+
     '<div class="pick-question">'+esc(t("guess"))+'</div>'+
     '<div class="diamond-stage"><div class="pick-diamond"><div class="flip-core">'+
       '<div class="diamond-face diamond-front"><div class="front-content"><div class="front-icon">'+esc(leagueIcon(sport))+'</div><div class="front-league">'+esc(sport)+'</div><div class="front-word">DAN’S DAILY PICKS</div></div></div>'+
