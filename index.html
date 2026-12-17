@@ -627,11 +627,11 @@ function playHeroFlipSound(){
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   tile.addEventListener("click",function(){
-   if(tile.classList.contains("is-flipped"))return;
-   tile.classList.add("is-flipped");
-   tile.dataset.locked="true";
-   tile.setAttribute("aria-pressed","true");
-   tile.setAttribute("aria-label",tile.dataset.league+" diamond revealed and locked");
+   const flipped=tile.classList.toggle("is-flipped");
+   tile.setAttribute("aria-pressed",flipped?"true":"false");
+   tile.setAttribute("aria-label",flipped
+    ?tile.dataset.league+" diamond revealed. Tap to flip back."
+    :"Flip the "+tile.dataset.league+" diamond");
    playHeroFlipSound();
   });
  });
