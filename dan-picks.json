@@ -1,20 +1,19 @@
 {
-  "roundId": "2026-12-16",
-  "updatedAt": "2026-12-16",
+  "roundId": "2026-12-17",
+  "updatedAt": "2026-12-17",
   "picks": [
     {
-      "id": "nba-wizards-plus-11-5-celtics-2026-12-16",
-      "league": "NBA",
+      "id": "nhl-kings-moneyline-penguins-2026-12-17",
+      "league": "NHL",
       "region": "US",
-      "sport": "Basketball",
+      "sport": "Hockey",
       "matchup": {
-        "away": "Washington Wizards",
-        "home": "Boston Celtics"
+        "away": "Los Angeles Kings",
+        "home": "Pittsburgh Penguins"
       },
-      "market": "spread",
-      "selection": "Washington Wizards",
-      "line": "+11.5",
-      "scheduledDate": "2026-12-16",
+      "market": "moneyline",
+      "selection": "Los Angeles Kings",
+      "scheduledDate": "2026-12-17",
       "status": "published"
     }
   ]
