@@ -618,15 +618,49 @@ footer{color:#85785e}
  .diamond-object-wrap{width:96vw!important}
 }
 
-/* Align each panel using its own original artwork dimensions.
-   The four source panels are intentionally different sizes; they are not 256px squares. */
-#guaranteed-panel-visibility .hero-tile{background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
-#guaranteed-panel-visibility .hero-tile.nfl{left:25.7274%!important;top:0!important;width:48.5452%!important;height:48.6527%!important}
-#guaranteed-panel-visibility .hero-tile.nhl{left:0!important;top:24.2515%!important;width:43.0322%!important;height:51.4970%!important}
-#guaranteed-panel-visibility .hero-tile.nba{left:56.9678%!important;top:24.2515%!important;width:43.0322%!important;height:51.4970%!important}
-#guaranteed-panel-visibility .hero-tile.mlb{left:25.5743%!important;top:52.0958%!important;width:48.8515%!important;height:47.9042%!important}
+/* Source-coordinate registration: the four image windows occupy the four 256px diamonds
+   in the 653x668 master emblem. Keep the original image canvases undistorted. */
+#guaranteed-panel-visibility .hero-tile{background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
+#guaranteed-panel-visibility .hero-tile.nfl{left:30.3216%!important;top:1.4970%!important;width:39.2037%!important;height:38.3234%!important}
+#guaranteed-panel-visibility .hero-tile.nhl{left:10.7198%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important}
+#guaranteed-panel-visibility .hero-tile.nba{left:49.9234%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important}
+#guaranteed-panel-visibility .hero-tile.mlb{left:30.3216%!important;top:58.9820%!important;width:39.2037%!important;height:38.3234%!important}
 </style>
 
+<style id="stark-diamond-interface">
+/* Cinematic projection chamber — original D emblem remains the hero. */
+.intro-stage{background:radial-gradient(ellipse at 50% 48%,#c08c3428 0%,#192a3b18 38%,transparent 72%)!important}
+.diamond-object{filter:drop-shadow(0 0 10px #d6a94a55) drop-shadow(0 22px 32px #000e)!important}
+.diamond-object:before{content:"";position:absolute;inset:-8%;z-index:0;pointer-events:none;border:1px solid #d7b35a2b;border-radius:50%;transform:scaleY(.78) rotate(-18deg);box-shadow:0 0 22px #d5ae5d18,inset 0 0 26px #d5ae5d0b;animation:hudOrbit 18s linear infinite}
+.diamond-object:after{content:"";position:absolute;inset:-3%;z-index:8;pointer-events:none;background:linear-gradient(115deg,transparent 0 46%,#70d9ff18 49%,#f7d98c42 50%,#70d9ff18 51%,transparent 54%);mix-blend-mode:screen;opacity:.55;animation:hudSweep 6.5s ease-in-out infinite}
+.stark-hud{position:absolute;inset:-10%;z-index:9;pointer-events:none;overflow:visible}
+.hud-ring{position:absolute;left:50%;top:50%;border:1px solid #7ddcff35;border-radius:50%;transform:translate(-50%,-50%) scaleY(.76) rotate(-18deg);box-shadow:0 0 14px #52c9ff15}
+.hud-ring-a{width:112%;height:112%;border-style:dashed;animation:hudOrbit 34s linear infinite}
+.hud-ring-b{width:121%;height:121%;border-color:#e7c36a30;border-left-color:transparent;border-right-color:transparent;animation:hudOrbitReverse 27s linear infinite}
+.hud-cross{position:absolute;width:9px;height:9px;border:1px solid #8ddfff99;border-radius:50%;box-shadow:0 0 10px #56d5ff77}
+.hud-cross:before,.hud-cross:after{content:"";position:absolute;background:#8ddfff77}
+.hud-cross:before{width:22px;height:1px;left:-7px;top:3px}.hud-cross:after{height:22px;width:1px;top:-7px;left:3px}
+.hud-cross-a{left:5%;top:48%}.hud-cross-b{right:5%;top:48%}
+.hud-scan{position:absolute;left:5%;right:5%;top:0;height:1px;background:linear-gradient(90deg,transparent,#77dfffaa,#f5d68b,transparent);box-shadow:0 0 13px #65d8ff;animation:hudScan 5.4s ease-in-out infinite}
+.hud-beam{position:absolute;left:50%;top:50%;height:1px;width:130%;transform-origin:center;background:linear-gradient(90deg,transparent,#65d5ff44,#f5d68b88,#65d5ff44,transparent);box-shadow:0 0 9px #63d5ff44}
+.hud-beam-a{transform:translate(-50%,-50%) rotate(29deg)}.hud-beam-b{transform:translate(-50%,-50%) rotate(-29deg);opacity:.48}
+.hud-corner{position:absolute;width:22px;height:22px;border-color:#8bdfffaa;border-style:solid;filter:drop-shadow(0 0 4px #60d8ff)}
+.hud-corner-a{left:0;top:0;border-width:1px 0 0 1px}.hud-corner-b{right:0;top:0;border-width:1px 1px 0 0}
+.hud-corner-c{left:0;bottom:0;border-width:0 0 1px 1px}.hud-corner-d{right:0;bottom:0;border-width:0 1px 1px 0}
+.hud-readout{position:absolute;color:#a9eaff;font:700 clamp(6px,1vw,9px)/1.2 ui-monospace,monospace;letter-spacing:.18em;text-shadow:0 0 8px #4bcfff;white-space:nowrap}
+.hud-readout-top{top:3%;left:50%;transform:translateX(-50%)}
+.hud-readout-bottom{bottom:2%;left:50%;transform:translateX(-50%);color:#e8cb82;text-shadow:0 0 8px #d4a94a}
+.hero-tile{filter:drop-shadow(0 0 3px #ffe2a0aa);transition:filter .35s ease}
+.hero-tile:active{filter:drop-shadow(0 0 13px #7bdfff)}
+.hero-tile.is-flipped{filter:drop-shadow(0 0 12px #7bdfff99)}
+.hero-tile .tile-back{box-shadow:inset 0 0 18px #66d8ff22}
+@keyframes hudOrbit{from{transform:translate(-50%,-50%) scaleY(.76) rotate(-18deg)}to{transform:translate(-50%,-50%) scaleY(.76) rotate(342deg)}}
+@keyframes hudOrbitReverse{from{transform:translate(-50%,-50%) scaleY(.76) rotate(0)}to{transform:translate(-50%,-50%) scaleY(.76) rotate(-360deg)}}
+@keyframes hudScan{0%,100%{top:4%;opacity:0}15%,75%{opacity:.9}50%{top:96%;opacity:.6}}
+@keyframes hudSweep{0%,100%{opacity:.08;transform:translateX(-14%)}50%{opacity:.6;transform:translateX(14%)}}
+@media(max-width:520px){.stark-hud{inset:-7%}.hud-readout-top{top:1%}.hud-readout-bottom{bottom:0}.hud-corner{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){.diamond-object:before,.diamond-object:after,.hud-ring-a,.hud-ring-b,.hud-scan{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -635,6 +669,15 @@ footer{color:#85785e}
 <section class="intro-stage" aria-label="Original four-sport gold diamond emblem">
   <div class="diamond-object-wrap">
     <div class="diamond-object">
+      <div class="stark-hud" aria-hidden="true">
+        <span class="hud-ring hud-ring-a"></span><span class="hud-ring hud-ring-b"></span>
+        <span class="hud-cross hud-cross-a"></span><span class="hud-cross hud-cross-b"></span>
+        <span class="hud-scan"></span><span class="hud-beam hud-beam-a"></span><span class="hud-beam hud-beam-b"></span>
+        <span class="hud-corner hud-corner-a"></span><span class="hud-corner hud-corner-b"></span>
+        <span class="hud-corner hud-corner-c"></span><span class="hud-corner hud-corner-d"></span>
+        <span class="hud-readout hud-readout-top">D-DP / SYSTEM ONLINE</span>
+        <span class="hud-readout hud-readout-bottom">FOUR LEAGUES · ONE SIGNAL</span>
+      </div>
       <img class="diamond-base" src="assets/diamond-emblem.webp?v=1" alt="Complete gold D sports emblem" fetchpriority="high" decoding="async">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL diamond" aria-pressed="false">
         <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nfl.png" alt="NFL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
