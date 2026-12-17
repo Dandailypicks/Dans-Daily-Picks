@@ -561,6 +561,23 @@ footer{color:#85785e}
 @media(max-width:760px){.hero-tile.mlb{left:24.05%!important;top:48.4%!important;width:48.70%!important;height:42.90%!important}}
 </style>
 
+
+<!-- Exact original artwork base; transparent tap zones reveal flip cards. -->
+<style id="exact-original-emblem-and-tap-zones">
+/* The complete emblem is now a single, unbroken image. Hide the old mismatched image crops. */
+.hero-tile .tile-front{opacity:0!important;background:transparent!important}
+.hero-tile .tile-front img{opacity:0!important}
+/* Hit areas follow the four actual diamond panels in the original 653 x 668 artwork. */
+.hero-tile.nfl{left:27%!important;top:2.8%!important;width:46%!important;height:45%!important}
+.hero-tile.nhl{left:4%!important;top:27%!important;width:46%!important;height:45%!important}
+.hero-tile.nba{left:50%!important;top:27%!important;width:46%!important;height:45%!important}
+.hero-tile.mlb{left:27%!important;top:50.5%!important;width:46%!important;height:45%!important}
+.hero-tile .tile-back{
+ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
