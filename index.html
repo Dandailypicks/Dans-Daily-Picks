@@ -1072,6 +1072,86 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 }
 </style>
 
+
+<style id="dp-four-square-diamond-v27">
+/* Four equal square panels. The 2×2 square is rotated as one unit to form
+   the outer diamond; each league's lettering stays upright. */
+.diamond-object-wrap{
+  width:min(88vw,560px,62svh)!important;
+  aspect-ratio:1!important;
+  max-width:560px!important;
+}
+.diamond-object{
+  width:100%!important;height:100%!important;
+  overflow:visible!important;
+  clip-path:none!important;-webkit-clip-path:none!important;
+  background:transparent!important;
+  transform:rotate(45deg)!important;
+  animation:dpSquareDiamondFloat 6s ease-in-out infinite!important;
+  filter:drop-shadow(0 4px 0 #f7e1a0) drop-shadow(0 9px 0 #8d6429) drop-shadow(0 19px 25px #000e)!important;
+}
+@keyframes dpSquareDiamondFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -8px}
+}
+#guaranteed-panel-visibility .hero-tile,
+.hero-tile{
+  width:50%!important;height:50%!important;
+  background:linear-gradient(145deg,#123b29 0%,#07170f 62%,#102b1d 100%)!important;
+  border:2px solid #d9b86c!important;
+  border-radius:2px!important;
+  clip-path:none!important;-webkit-clip-path:none!important;
+  overflow:hidden!important;
+  box-shadow:inset 0 0 0 2px #f6df9c35,inset 0 0 24px #0009!important;
+}
+.hero-tile.nfl{left:50%!important;top:0!important}
+.hero-tile.nhl{left:0!important;top:0!important}
+.hero-tile.nba{left:50%!important;top:50%!important}
+.hero-tile.mlb{left:0!important;top:50%!important}
+.hero-tile .tile-inner{inset:0!important}
+.hero-tile .tile-front{
+  display:grid!important;place-items:center!important;
+  clip-path:none!important;-webkit-clip-path:none!important;
+  background:radial-gradient(circle at 50% 42%,#1b5037,#07170f 75%)!important;
+}
+.hero-tile .tile-front img{display:none!important}
+.hero-tile .tile-front:after{
+  content:"";white-space:pre;text-align:center;
+  display:block;color:#f5dfad;font-family:Georgia,serif;
+  font-size:clamp(22px,5.2vw,43px);font-weight:900;
+  letter-spacing:.06em;line-height:1.18;
+  text-shadow:0 3px 9px #000;
+  transform:rotate(-45deg);
+}
+.hero-tile.nfl .tile-front:after{content:"🏈\\A NFL"}
+.hero-tile.nhl .tile-front:after{content:"🏒\\A NHL"}
+.hero-tile.nba .tile-front:after{content:"🏀\\A NBA"}
+.hero-tile.mlb .tile-front:after{content:"⚾\\A MLB"}
+.hero-tile .tile-back{
+  clip-path:none!important;-webkit-clip-path:none!important;
+  background:linear-gradient(145deg,#f2d995 0%,#a77a34 12%,#0c100c 16%,#050705 70%,#b58a43 100%)!important;
+  padding:5%!important;
+}
+.hero-tile .tile-back:before{display:none!important}
+.hero-tile .tile-back-content{
+  width:88%!important;max-width:88%!important;
+  transform:rotate(-45deg)!important;
+  gap:4px!important;
+}
+.hero-tile .tile-league{font-size:clamp(8px,1.6vw,12px)!important}
+.hero-tile .tile-pick{font-size:clamp(10px,2vw,17px)!important}
+.hero-tile .tile-market,.hero-tile .tile-state{font-size:clamp(6px,1.1vw,9px)!important}
+@media(max-width:600px){
+ .diamond-object-wrap{width:min(88vw,62svh)!important}
+ .hero-tile{border-width:1.5px!important}
+ .hero-tile .tile-front:after{font-size:clamp(20px,6vw,32px)}
+ .hero-tile .tile-back-content{gap:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .diamond-object{animation:none!important;translate:0 0!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
