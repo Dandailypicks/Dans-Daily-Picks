@@ -493,6 +493,31 @@ footer{color:#85785e}
  .hero-tile.mlb{left:24.05%!important;top:54.11%!important;width:48.70%!important;height:42.90%!important}
 }
 </style>
+<style id="espn-results-and-win-celebrations">
+.feed-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.sound-toggle{border:1px solid #c8a05266;border-radius:999px;background:#c8a05212;color:#f2d995;padding:7px 10px;font-size:8px;font-weight:950;letter-spacing:.1em;white-space:nowrap}
+.sound-toggle:hover{background:#c8a05225;border-color:#f2d995}
+.official-result{margin:12px auto 0;width:min(100%,490px);padding:12px 13px;border-radius:11px;border:1px solid #c8a05255;background:linear-gradient(145deg,#17130b,#090806);text-align:center;display:grid;gap:6px;box-shadow:inset 0 1px #fff1}
+.official-result.is-correct{border-color:#35d27d99;background:linear-gradient(145deg,#10291d,#080d0a);box-shadow:0 0 22px #35d27d1c,inset 0 1px #fff1}
+.official-result.is-incorrect{border-color:#e76a6a99;background:linear-gradient(145deg,#2a1111,#0d0808);box-shadow:0 0 20px #e76a6a18}
+.official-result.is-push{border-color:#c8a05299}
+.result-winner{font-size:12px;line-height:1.35;font-weight:1000;letter-spacing:.08em;color:#f2d995;text-transform:uppercase}
+.official-result.is-correct .result-winner{color:#83edab}.official-result.is-incorrect .result-winner{color:#ff9b9b}
+.result-score{font-size:12px;font-weight:850;color:#f5f2e9;letter-spacing:.04em}
+.result-pick{font-size:9px;line-height:1.45;font-weight:950;letter-spacing:.09em;text-transform:uppercase}
+.result-pick.is-correct{color:#8be5ac}.result-pick.is-incorrect{color:#f09b9b}.result-pick.is-push{color:#f2d995}
+.result-source{font-size:8px;color:#b5aa8d;letter-spacing:.11em;text-decoration:none}.result-source:hover{color:#fff0c2;text-decoration:underline}
+.celebration-layer{position:fixed;inset:0;z-index:1000;overflow:hidden;pointer-events:none;contain:strict}
+.confetti-piece{position:absolute;top:-18px;width:9px;height:15px;border-radius:2px;opacity:0;animation:confettiFall var(--fall-time,3.6s) cubic-bezier(.18,.62,.35,1) var(--fall-delay,0s) forwards;will-change:transform,opacity}
+.confetti-piece.circle{width:9px;height:9px;border-radius:50%}.confetti-piece.ribbon{width:5px;height:23px;border-radius:99px}
+.celebration-banner{position:fixed;z-index:1001;top:18px;left:50%;width:max-content;max-width:calc(100% - 28px);transform:translate(-50%,-24px) scale(.94);opacity:0;pointer-events:none;padding:13px 21px;border:1px solid #f2d995;border-radius:14px;background:linear-gradient(135deg,#241d0e,#090b09 62%,#12301f);box-shadow:0 14px 55px #000c,0 0 28px #d5ae5d45;color:#fff0c2;text-align:center;font-family:Georgia,serif;font-size:clamp(15px,3vw,21px);font-weight:800;letter-spacing:.1em}
+.celebration-banner.show{animation:bannerCelebrate 4.2s ease both}
+@keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0) scale(.6)}8%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift,30px),110vh,0) rotate(var(--spin,700deg)) scale(1)}}
+@keyframes bannerCelebrate{0%{opacity:0;transform:translate(-50%,-24px) scale(.92)}12%,78%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-12px) scale(.97)}}
+.meter-slot.push{background:linear-gradient(90deg,#8f6b24,#d5ae5d);border-color:#f2d995}
+@media(max-width:520px){.feed-right{gap:6px}.sound-toggle{padding:7px 8px;font-size:7px}.official-result{padding:11px 9px}.result-winner{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.confetti-piece,.celebration-banner.show{animation:none!important;display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -522,7 +547,7 @@ footer{color:#85785e}
   <span class="round-tag" id="roundTag">ROUND 01</span>
 </div>
 <section class="section" id="gameCard">
-  <div class="section-top"><div class="section-kicker" data-i18n="officialCard">THE CARD</div><span class="feed-status" id="feedStatus">PICKS LOADING</span></div>
+  <div class="section-top"><div class="section-kicker" data-i18n="officialCard">THE CARD</div><div class="feed-right"><span class="feed-status" id="feedStatus">PICKS LOADING</span><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">SOUND ON · TAP TO ENABLE</button></div></div>
   <div class="picks-grid" id="picksGrid"><div class="empty-state" data-i18n="loading">Loading…</div></div>
 </section>
 <section class="section dashboard-row" aria-label="Dan's record and your hypothetical amount">
@@ -567,6 +592,7 @@ footer{color:#85785e}
   </div>
 </section>
 </main>
+<div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div><div id="celebrationBanner" class="celebration-banner" role="status" aria-live="polite"></div>
 <footer data-i18n="footer">DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY</footer>
 </div>
 <script>
@@ -621,7 +647,165 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function pickSide(p){const a=p.matchup&&p.matchup.away||"",h=p.matchup&&p.matchup.home||"",s=String(p.selection||"").trim().toLowerCase();return s===a.trim().toLowerCase()?"away":s===h.trim().toLowerCase()?"home":""}
 function dateText(s){if(!s)return "";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"long",day:"numeric",year:"numeric"}).format(d)}
 function leagueIcon(s){return ({NBA:"🏀",NFL:"🏈",MLB:"⚾",NHL:"🏒",SOCCER:"⚽"})[String(s||"").toUpperCase()]||"◆"}
-function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase();if(["correct","win","won","hit"].includes(v))return "correct";if(["incorrect","loss","lost","miss"].includes(v))return "incorrect";return "pending"}
+function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase();if(["correct","win","won","hit"].includes(v))return "correct";if(["incorrect","loss","lost","miss"].includes(v))return "incorrect";if(["push","tie","void"].includes(v))return "push";return "pending"}
+
+const ESPN_PATHS={NBA:"basketball/nba",NFL:"football/nfl",MLB:"baseball/mlb",NHL:"hockey/nhl"};
+const espnResultCache={};
+let soundEnabled=localStorage.getItem(STORE+"_sound")!=="off";
+let soundReady=false;
+let celebrationTimer=null;
+function normalizeTeamName(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
+function espnTeamName(c){const team=c&&c.team||{};return team.displayName||[team.location,team.name].filter(Boolean).join(" ")||team.name||team.abbreviation||""}
+function espnTeamMatches(expected,competitor){
+ const team=competitor&&competitor.team||{};
+ const labels=[team.displayName,team.name,[team.location,team.name].filter(Boolean).join(" "),team.shortDisplayName,team.abbreviation];
+ const target=normalizeTeamName(expected);
+ return !!target&&labels.some(function(label){return normalizeTeamName(label)===target});
+}
+function espnDateKey(value){return String(value||"").replace(/-/g,"").slice(0,8)}
+function espnEventForPick(p,events){
+ const matchup=p.matchup||{};
+ return (events||[]).find(function(event){
+  const competition=(event.competitions||[])[0]||{},competitors=competition.competitors||[];
+  const away=competitors.find(function(c){return c.homeAway==="away"}),home=competitors.find(function(c){return c.homeAway==="home"});
+  return !!(away&&home&&espnTeamMatches(matchup.away,away)&&espnTeamMatches(matchup.home,home));
+ })||null;
+}
+function espnEventLink(event,p){
+ const links=Array.isArray(event.links)?event.links:[];
+ const candidate=links.find(function(link){return Array.isArray(link.rel)&&link.rel.some(function(rel){return /boxscore|summary|recap/.test(rel)})&&link.href});
+ if(candidate)return candidate.href;
+ const league=String(p.league||"").toLowerCase(),date=espnDateKey(p.scheduledDate);
+ return "https://www.espn.com/"+league+"/scoreboard"+(date?"/_/date/"+date:"");
+}
+function espnPickOutcome(p,away,home){
+ const selection=String(p.selection||"").trim();
+ const picked=espnTeamMatches(selection,away)?away:(espnTeamMatches(selection,home)?home:null);
+ if(!picked)return "pending";
+ const other=picked===away?home:away,pickedScore=Number(picked.score),otherScore=Number(other.score);
+ if(!Number.isFinite(pickedScore)||!Number.isFinite(otherScore))return "pending";
+ const market=String(p.market||"moneyline").toLowerCase();
+ if(market.indexOf("spread")>=0){
+  const raw=String(p.line==null?"":p.line).replace(/,/g,"").trim();
+  const line=raw.toLowerCase()==="pk"||raw.toLowerCase()==="pick'em"?0:Number.parseFloat(raw);
+  if(!Number.isFinite(line))return "pending";
+  const adjusted=pickedScore+line;
+  if(Math.abs(adjusted-otherScore)<0.0001)return "push";
+  return adjusted>otherScore?"correct":"incorrect";
+ }
+ if(market.indexOf("moneyline")>=0||market==="ml"||market==="money line"){
+  if(pickedScore===otherScore)return "push";
+  return pickedScore>otherScore?"correct":"incorrect";
+ }
+ return "pending";
+}
+function renderOfficialResultMarkup(p){
+ if(!p.espnScore)return "";
+ const result=resultOf(p),tone=result==="correct"?"is-correct":result==="incorrect"?"is-incorrect":result==="push"?"is-push":"";
+ const headline=p.espnFinal?(p.espnWinner==="TIE"?"ESPN FINAL · GAME TIED":"ESPN FINAL · "+p.espnWinner+(lang==="es"?" GANÓ":" WON")):"ESPN LIVE · "+(p.espnStatus||"GAME IN PROGRESS");
+ let pickLine="";
+ if(p.espnFinal){
+  const label=result==="correct"?(lang==="es"?"PICK DE DAN · GANADOR":"DAN’S PICK · WIN"):result==="incorrect"?(lang==="es"?"PICK DE DAN · PERDIDO":"DAN’S PICK · LOSS"):result==="push"?(lang==="es"?"PICK DE DAN · NULO":"DAN’S PICK · PUSH"):(lang==="es"?"PICK SIN CALIFICAR":"PICK NOT GRADED");
+  pickLine='<div class="result-pick '+tone+'">'+esc(label)+(p.selection?" · "+esc(p.selection):"")+(p.line?" "+esc(p.line):"")+'</div>';
+ }
+ return '<div class="official-result '+tone+'"><div class="result-winner">'+esc(headline)+'</div><div class="result-score">'+esc(p.espnScore.away)+" "+esc(p.espnScore.awayScore)+" — "+esc(p.espnScore.home)+" "+esc(p.espnScore.homeScore)+'</div>'+pickLine+'<a class="result-source" href="'+esc(p.espnSourceUrl||"#")+'" target="_blank" rel="noopener noreferrer">'+(lang==="es"?"FUENTE: ESPN ↗":"SOURCE: ESPN ↗")+'</a></div>';
+}
+function updateSoundButton(){
+ const button=$("soundToggle");if(!button)return;
+ button.textContent=soundEnabled?(soundReady?"SOUND ON":"SOUND ON · TAP TO ENABLE"):"SOUND OFF";
+ button.setAttribute("aria-pressed",String(soundEnabled));
+}
+function maybeCelebrateWin(p){
+ if(!p||resultOf(p)!=="correct")return;
+ let seen={};try{seen=JSON.parse(localStorage.getItem(STORE+"_celebrated")||"{}")||{}}catch(e){}
+ if(seen[p.id])return;
+ seen[p.id]=true;try{localStorage.setItem(STORE+"_celebrated",JSON.stringify(seen))}catch(e){}
+ launchPickCelebration(p);
+}
+function launchPickCelebration(p){
+ const layer=$("celebrationLayer"),banner=$("celebrationBanner");if(!layer||!banner)return;
+ layer.innerHTML="";
+ const colors=["#f2d995","#d5ae5d","#35d27d","#fff0c2","#b58b42","#ffffff"];
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!reduced){
+  for(let i=0;i<92;i++){
+   const piece=document.createElement("span"),shape=i%4===0?"circle":(i%5===0?"ribbon":"");
+   piece.className="confetti-piece"+(shape?" "+shape:"");piece.style.left=(Math.random()*100)+"%";
+   piece.style.background=colors[i%colors.length];piece.style.setProperty("--fall-time",(2.7+Math.random()*2)+"s");
+   piece.style.setProperty("--fall-delay",(Math.random()*.6)+"s");piece.style.setProperty("--drift",((Math.random()-.5)*240)+"px");
+   piece.style.setProperty("--spin",((Math.random()>.5?1:-1)*(360+Math.random()*1080))+"deg");layer.appendChild(piece);
+  }
+ }
+ banner.textContent=(lang==="es"?"¡PICK ACERTADO!":"PICK HIT!")+"  ✦  "+String(p.selection||"").toUpperCase();
+ banner.classList.remove("show");void banner.offsetWidth;banner.classList.add("show");
+ if(celebrationTimer)clearTimeout(celebrationTimer);
+ celebrationTimer=setTimeout(function(){layer.innerHTML="";banner.classList.remove("show")},5200);
+ playCelebrationSound();
+}
+async function playCelebrationSound(){
+ if(!soundEnabled)return;
+ try{
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;
+  heroAudioContext=heroAudioContext||new AudioCtor();const ctx=heroAudioContext;
+  if(ctx.state==="suspended")await ctx.resume();if(ctx.state!=="running")return;
+  const now=ctx.currentTime+.03,master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);
+  function coin(at,frequency,decay){
+   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";
+   osc.frequency.setValueAtTime(frequency,at);osc.frequency.exponentialRampToValueAtTime(frequency*1.65,at+.055);osc.frequency.exponentialRampToValueAtTime(frequency*.72,at+decay);
+   gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.16,at+.008);gain.gain.exponentialRampToValueAtTime(.0001,at+decay);
+   osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+decay+.02);
+  }
+  [0,.13,.27,.44,.66,.82,1.08].forEach(function(offset,i){coin(now+offset,[1046,1318,1568,1175,1760,1397,2093][i],.24)});
+  const length=Math.floor(ctx.sampleRate*1.85),buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)samples[i]=Math.random()*2-1;
+  const noise=ctx.createBufferSource();noise.buffer=buffer;
+  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.value=750;
+  const band=ctx.createBiquadFilter();band.type="peaking";band.frequency.value=2200;band.Q.value=.7;band.gain.value=3;
+  const applause=ctx.createGain();applause.gain.setValueAtTime(.0001,now+.12);applause.gain.linearRampToValueAtTime(.075,now+.30);
+  applause.gain.setValueAtTime(.06,now+.90);applause.gain.linearRampToValueAtTime(.0001,now+1.9);
+  noise.connect(high);high.connect(band);band.connect(applause);applause.connect(master);noise.start(now+.12);noise.stop(now+1.95);
+  master.gain.setValueAtTime(.22,now);master.gain.setValueAtTime(.22,now+1.55);master.gain.linearRampToValueAtTime(.0001,now+2.15);
+  setTimeout(function(){try{master.disconnect()}catch(e){}},2300);
+ }catch(e){/* Audio may require a visitor gesture; the visual celebration still works. */}
+}
+async function refreshOfficialResults(){
+ const picks=(feed.picks||[]).filter(function(p){
+  const state=String(p.status||"published").toLowerCase();
+  return !["draft","inactive","cancelled","canceled","void","unpublished"].includes(state)&&ESPN_PATHS[String(p.league||"").toUpperCase()]&&p.matchup&&p.matchup.away&&p.matchup.home&&p.scheduledDate;
+ });
+ const groups={};
+ picks.forEach(function(p){const key=String(p.league).toUpperCase()+"|"+espnDateKey(p.scheduledDate);if(!groups[key])groups[key]={league:String(p.league).toUpperCase(),date:espnDateKey(p.scheduledDate)}});
+ const scoreboards={};let unavailable=false;
+ await Promise.all(Object.keys(groups).map(async function(key){
+  const group=groups[key];
+  try{
+   const response=await fetch("https://site.api.espn.com/apis/site/v2/sports/"+ESPN_PATHS[group.league]+"/scoreboard?dates="+group.date,{cache:"no-store",headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("ESPN "+response.status);
+   const data=await response.json();scoreboards[key]=Array.isArray(data.events)?data.events:[];
+  }catch(e){scoreboards[key]=null;unavailable=true;}
+ }));
+ picks.forEach(function(p){
+  const key=String(p.league).toUpperCase()+"|"+espnDateKey(p.scheduledDate),event=scoreboards[key]?espnEventForPick(p,scoreboards[key]):null;
+  if(event){
+   const competition=(event.competitions||[])[0]||{},competitors=competition.competitors||[];
+   const away=competitors.find(function(c){return c.homeAway==="away"}),home=competitors.find(function(c){return c.homeAway==="home"});
+   if(!away||!home)return;
+   const awayScore=Number(away.score),homeScore=Number(home.score);if(!Number.isFinite(awayScore)||!Number.isFinite(homeScore))return;
+   const type=(event.status&&event.status.type)||(competition.status&&competition.status.type)||{};
+   const isFinal=type.completed===true||type.state==="post";
+   const winner=awayScore===homeScore?"TIE":(awayScore>homeScore?espnTeamName(away):espnTeamName(home));
+   p.espnScore={away:espnTeamName(away),awayScore:awayScore,home:espnTeamName(home),homeScore:homeScore};
+   p.espnWinner=winner;p.espnStatus=type.shortDetail||type.detail||type.description||"";
+   p.espnSourceUrl=espnEventLink(event,p);p.espnEventId=event.id;p.espnFinal=isFinal;
+   if(isFinal){
+    p.result=espnPickOutcome(p,away,home);p.resultSource="ESPN";p.resultSourceUrl=p.espnSourceUrl;p.resultVerifiedAt=new Date().toISOString();
+    espnResultCache[p.id]=Object.assign({},p);maybeCelebrateWin(p);
+   }else{p.espnResultStatus="pending";if(espnResultCache[p.id])Object.assign(p,espnResultCache[p.id]);}
+  }else if(espnResultCache[p.id])Object.assign(p,espnResultCache[p.id]);
+ });
+ return {unavailable:unavailable,checked:picks.length};
+}
+
 function renderHeroTiles(){
  const picks=Array.isArray(feed.picks)?feed.picks:[];
  const es=lang==="es";
@@ -810,7 +994,8 @@ function renderPicks(){
    const awayTitle=awayOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
    const homeTitle=homeOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
    const awayLock=(mine||result!=="pending")?"disabled":"",homeLock=(mine||result!=="pending")?"disabled":"";
-   const lockText=mine?'<strong>'+esc(t("locked"))+': '+esc(mine)+'</strong> · '+esc(t(result==="pending"?"pending":result)):esc(t("choose"));
+   const lockText=result!=="pending"?'<strong>'+esc(t("danPick"))+': '+esc(result==="correct"?"WIN":result==="incorrect"?"LOSS":"PUSH")+'</strong>':(mine?'<strong>'+esc(t("locked"))+': '+esc(mine)+'</strong> · '+esc(t("pending")):esc(t("choose")));
+   const resultMarkup=renderOfficialResultMarkup(p);
    return '<article class="pick-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms">'+
     '<div class="game-date">'+esc(date)+'</div>'+
     '<div class="pick-card-head"><span class="sport-tag">'+esc(leagueIcon(sport))+' '+esc(sport)+'</span><span class="market-tag">'+esc(marketName)+'</span></div>'+
@@ -825,7 +1010,7 @@ function renderPicks(){
     '<div class="choice-row">'+
       '<button type="button" class="choice-button'+(chosenAway?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(away)+'" '+awayLock+'><span class="choice-name">'+esc(away)+'</span>'+(awayOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
       '<button type="button" class="choice-button'+(chosenHome?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(home)+'" '+homeLock+'><span class="choice-name">'+esc(home)+'</span>'+(homeOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
-    '</div><div class="pick-lock-note">'+lockText+'</div></article>';
+    '</div>'+resultMarkup+'<div class="pick-lock-note">'+lockText+'</div></article>';
  }).join("");
  requestAnimationFrame(function(){grid.querySelectorAll(".pick-card").forEach(function(card,i){setTimeout(function(){card.classList.add("revealed")},450+i*160)})});
  grid.querySelectorAll(".choice-button").forEach(function(button){
@@ -853,7 +1038,7 @@ function applyLanguage(next){
  lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
  $("enBtn").classList.toggle("active",lang==="en");$("esBtn").classList.toggle("active",lang==="es");
- renderStats();renderPicks();renderRecord();renderStake();renderHeroTiles();
+ renderStats();renderPicks();renderRecord();renderStake();renderHeroTiles();updateSoundButton();
 }
 async function loadFeed(){
  try{
@@ -865,9 +1050,14 @@ async function loadFeed(){
  }catch(e){
   if(!feedLoaded){feed=DEFAULT_FEED;$("feedStatus").textContent="SAVED PICK FEED";}
  }
+ const official=await refreshOfficialResults();
  settleHypotheticalBetIfReady();
- renderStats();renderPicks();renderRecord();renderStake();renderHeroTiles();
+ renderStats();renderPicks();renderRecord();renderStake();renderHeroTiles();updateSoundButton();
+ if(official.unavailable&&official.checked>0) $("feedStatus").textContent="ESPN UNAVAILABLE · RETRYING";
+ else if(official.checked>0) $("feedStatus").textContent="PICKS + ESPN SCORES UPDATED";
 }
+$("soundToggle").addEventListener("click",function(){if(!soundReady){soundReady=true;soundEnabled=true;localStorage.setItem(STORE+"_sound","on");const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}}else{soundEnabled=!soundEnabled;localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");if(soundEnabled&&heroAudioContext&&heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();});
+document.addEventListener("pointerdown",function(){if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();}},{once:true});
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
 $("hypotheticalAmount").value=userState.hypothetical||"";
@@ -887,6 +1077,7 @@ async function handleWagerAction(event){
 }
 $("stakeForm").addEventListener("submit",handleWagerAction);
 applyLanguage(lang);
+updateSoundButton();
 renderHeroTiles();
 loadFeed();
 window.addEventListener("focus",function(){loadFeed()});
