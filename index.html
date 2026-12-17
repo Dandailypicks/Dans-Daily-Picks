@@ -873,6 +873,44 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
  .dp-dashboard .book-links{grid-template-columns:1fr 1fr!important}
 }
 @media(prefers-reduced-motion:reduce){.diamond-object{animation:none!important}}
+</style>
+<style id="dp-precise-panel-registration-v24">
+/* Rebuild each panel from its full native PNG canvas.
+   The visible diamond is clipped inside that canvas, so the artwork lines up with the master D. */
+#guaranteed-panel-visibility .hero-tile{
+ position:absolute!important;display:block!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;
+ border:0!important;padding:0!important;margin:0!important;
+ overflow:visible!important;
+}
+#guaranteed-panel-visibility .hero-tile.nfl{
+ left:25.7274%!important;top:1.497%!important;width:48.5452%!important;height:48.6527%!important;
+ clip-path:polygon(50% 0,90.85% 39.38%,50% 78.77%,9.46% 39.38%)!important;
+ -webkit-clip-path:polygon(50% 0,90.85% 39.38%,50% 78.77%,9.46% 39.38%)!important;
+ background-image:url('assets/diamond-nfl.png')!important;
+}
+#guaranteed-panel-visibility .hero-tile.nhl{
+ left:9.6478%!important;top:20.6587%!important;width:43.0322%!important;height:51.497%!important;
+ clip-path:polygon(48.04% 0,93.59% 37.21%,48.04% 74.42%,2.49% 37.21%)!important;
+ -webkit-clip-path:polygon(48.04% 0,93.59% 37.21%,48.04% 74.42%,2.49% 37.21%)!important;
+ background-image:url('assets/diamond-nhl.png')!important;
+}
+#guaranteed-panel-visibility .hero-tile.nba{
+ left:48.0858%!important;top:20.6587%!important;width:43.0322%!important;height:51.497%!important;
+ clip-path:polygon(48.04% 0,93.59% 37.21%,48.04% 74.42%,2.49% 37.21%)!important;
+ -webkit-clip-path:polygon(48.04% 0,93.59% 37.21%,48.04% 74.42%,2.49% 37.21%)!important;
+ background-image:url('assets/diamond-nba.png')!important;
+}
+#guaranteed-panel-visibility .hero-tile.mlb{
+ left:25.5743%!important;top:58.982%!important;width:48.8515%!important;height:47.9042%!important;
+ clip-path:polygon(50% 0,90.28% 40%,50% 80%,9.72% 40%)!important;
+ -webkit-clip-path:polygon(50% 0,90.28% 40%,50% 80%,9.72% 40%)!important;
+ background-image:url('assets/diamond-mlb.png')!important;
+}
+#guaranteed-panel-visibility .hero-tile.is-flipped{background-image:none!important}
+#guaranteed-panel-visibility .hero-tile .tile-inner{position:absolute!important;inset:0!important}
+#guaranteed-panel-visibility .hero-tile .tile-front{opacity:0!important;visibility:hidden!important}
+#guaranteed-panel-visibility .hero-tile .tile-back{opacity:1!important;visibility:visible!important}
 </style></head>
 <body>
 <div class="wrap">
