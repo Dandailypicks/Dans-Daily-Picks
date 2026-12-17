@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="653" height="668" viewBox="0 0 653 668">
-  <title>Dan's Daily Picks complete gold D-shaped framework</title>
-  <image x="0" y="0" width="653" height="668" xlink:href="diamond-emblem.png"/>
+  <title>Dan's Daily Picks transparent gold D-shaped framework</title>
+  <defs>
+    <filter id="remove-black-canvas" x="0" y="0" width="653" height="668" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0.2126 0.7152 0.0722 0 0"/>
+    </filter>
+  </defs>
+  <image x="0" y="0" width="653" height="668" xlink:href="diamond-emblem.png" filter="url(#remove-black-canvas)"/>
 </svg>
