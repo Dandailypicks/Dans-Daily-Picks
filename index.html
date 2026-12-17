@@ -440,6 +440,46 @@ footer{color:#85785e}
  .tile-inner{animation:none!important}
 }
 </style>
+
+<style id="diamond-geometry-final-pass">
+/* The four insets share one exact diamond footprint and one common size. */
+.intro-stage{overflow:visible!important;background:transparent!important}
+.diamond-object-wrap{width:min(96vw,780px,calc(84svh * .9775));aspect-ratio:653/668;perspective:1500px;overflow:visible}
+.diamond-object{filter:none!important;transform-style:preserve-3d;animation:emblemFloatClean 7s ease-in-out 1s infinite}
+.diamond-base{mix-blend-mode:normal!important;transform:translateZ(-3px);filter:drop-shadow(0 2px 0 #f8e2a1) drop-shadow(0 5px 0 #b88735) drop-shadow(0 8px 0 #614015) drop-shadow(0 17px 14px #000d) saturate(1.16) contrast(1.08)}
+.hero-tile{left:auto!important;top:auto!important;width:42.88%!important;height:41.40%!important;perspective:1400px;overflow:visible!important;pointer-events:auto;transform-style:preserve-3d}
+.hero-tile.nfl{left:28.56%!important;top:6.43%!important}
+.hero-tile.nhl{left:5.82%!important;top:25.86%!important}
+.hero-tile.nba{left:51.30%!important;top:25.86%!important}
+.hero-tile.mlb{left:28.56%!important;top:54.11%!important}
+.tile-inner{animation:none!important;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.18,.78,.18,1)!important;will-change:transform}
+.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important}
+.hero-tile.intro-turn .tile-inner{transform:none!important}
+.tile-face{clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;overflow:hidden!important}
+.tile-front{transform:translateZ(7px)}
+.tile-front img{width:100%;height:100%;object-fit:fill;display:block;filter:drop-shadow(0 1px 0 #fff1b5) drop-shadow(0 3px 0 #d5ad59) drop-shadow(0 6px 0 #76501a) drop-shadow(0 10px 8px #000c) saturate(1.17) contrast(1.08);transition:filter .25s ease,transform .25s ease}
+.tile-back{transform:rotateY(180deg) translateZ(7px)!important;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;background:linear-gradient(145deg,#fff0b3 0%,#d5ad59 12%,#75501c 17%,#211809 24%,#090806 54%,#382710 82%,#e1bd70 100%)!important;filter:drop-shadow(0 1px 0 #fff1b5) drop-shadow(0 3px 0 #d5ad59) drop-shadow(0 6px 0 #76501a) drop-shadow(0 10px 8px #000c)}
+.tile-back:before{inset:5px!important;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;border:1px solid #f8dfa0;background:radial-gradient(ellipse at 35% 25%,#58421e 0%,#241a0c 42%,#080705 80%)!important}
+.tile-back:after{content:"";position:absolute;inset:10px;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);border:1px solid #d9b76b88;pointer-events:none}
+.tile-back-content{width:86%;gap:5px;padding:0 2%}
+.hero-tile:hover .tile-front img,.hero-tile:focus-visible .tile-front img{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 3px 0 #fff0b5) drop-shadow(0 7px 0 #e6bd69) drop-shadow(0 0 10px #ffe6a5) drop-shadow(0 0 23px #d4a64c) brightness(1.12) saturate(1.2);transform:translateY(-2px) scale(1.012)}
+.hero-tile:hover .tile-front,.hero-tile:focus-visible .tile-front{filter:none!important}
+.hero-tile:hover .tile-back,.hero-tile:focus-visible .tile-back{filter:drop-shadow(0 0 12px #ffe6a5) drop-shadow(0 0 22px #d4a64c)}
+.hero-tile:focus-visible{outline:none;filter:drop-shadow(0 0 9px #ffe6a5)}
+@keyframes emblemFloatClean{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:760px){
+ .hero-tile{width:42.88%!important;height:41.40%!important}
+ .hero-tile.nfl{left:28.56%!important;top:6.43%!important}
+ .hero-tile.nhl{left:5.82%!important;top:25.86%!important}
+ .hero-tile.nba{left:51.30%!important;top:25.86%!important}
+ .hero-tile.mlb{left:28.56%!important;top:54.11%!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .diamond-object{animation:none!important;transform:none!important}
+ .tile-inner{animation:none!important;transition:none!important}
+ .tile-front img{transition:none!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -523,7 +563,7 @@ const I18N={
 en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter an amount and press WAGER to follow Dan’s published pick, or choose a team above first to use your own pick.",lockMeIn:"WAGER",lockedIn:"WAGER PLACED",chooseBeforeLock:"Choose one of the teams on the pick card above before placing your wager.",readyToLock:"READY TO WAGER",betWaiting:"WAGER PLACED · WAITING FOR RESULT",betWon:"YOU WON! Your amount doubled to",betLost:"YOU LOST IT ALL. Sorry—try next time. Better luck next time.",enterAmount:"Enter an amount greater than zero.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
 es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa una cantidad y presiona APOSTAR para seguir el pick de Dan, o elige primero un equipo arriba para usar tu propio pronóstico.",lockMeIn:"APOSTAR",lockedIn:"APUESTA REGISTRADA",chooseBeforeLock:"Primero elige uno de los equipos de la tarjeta para registrar tu apuesta.",readyToLock:"LISTO PARA APOSTAR",betWaiting:"APUESTA REGISTRADA · ESPERANDO EL RESULTADO",betWon:"¡GANASTE! Tu cantidad se duplicó a",betLost:"LO PERDISTE TODO. Lo siento; inténtalo de nuevo. ¡Mejor suerte la próxima vez!",enterAmount:"Ingresa una cantidad mayor que cero.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
-const STORE="ddp_diamond_v5";
+const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
 function playHeroFlipSound(){
  try{
