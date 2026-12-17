@@ -605,7 +605,7 @@ footer{color:#85785e}
 .diamond-object-wrap{position:relative!important;display:block!important;width:min(96vw,780px,calc(78svh * .9775))!important;aspect-ratio:653/668!important;flex:none!important}
 .diamond-object{position:relative!important;width:100%!important;height:100%!important;overflow:visible!important}
 .diamond-base{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:0!important;opacity:1!important;visibility:visible!important}
-.hero-tile{position:absolute!important;display:block!important;border:0!important;padding:0!important;margin:0!important;z-index:5!important;overflow:visible!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+.hero-tile{position:absolute!important;display:block!important;border:0!important;padding:0!important;margin:0!important;z-index:5!important;overflow:visible!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center center!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
 .hero-tile.nfl{left:30.3216%!important;top:1.497%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nfl.png')!important}
 .hero-tile.nhl{left:10.7198%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nhl.png')!important}
 .hero-tile.nba{left:49.9234%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nba.png')!important}
@@ -617,6 +617,9 @@ footer{color:#85785e}
 @media(max-width:760px){
  .diamond-object-wrap{width:96vw!important}
 }
+
+/* Preserve each original panel image's aspect ratio instead of stretching it. */
+#guaranteed-panel-visibility .hero-tile{background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important}
 </style>
 
 </head>
