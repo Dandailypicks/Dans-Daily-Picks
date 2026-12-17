@@ -562,29 +562,19 @@ footer{color:#85785e}
 </style>
 
 
-<!-- Exact original artwork base; transparent tap zones reveal flip cards. -->
-<style id="exact-original-emblem-and-tap-zones">
-/* The complete emblem is now a single, unbroken image. Hide the old mismatched image crops. */
-.hero-tile .tile-front{opacity:0!important;background:transparent!important}
-.hero-tile .tile-front img{opacity:0!important}
-/* Hit areas follow the four actual diamond panels in the original 653 x 668 artwork. */
-.hero-tile.nfl{left:27%!important;top:2.8%!important;width:46%!important;height:45%!important}
-.hero-tile.nhl{left:4%!important;top:27%!important;width:46%!important;height:45%!important}
-.hero-tile.nba{left:50%!important;top:27%!important;width:46%!important;height:45%!important}
-.hero-tile.mlb{left:27%!important;top:50.5%!important;width:46%!important;height:45%!important}
-.hero-tile .tile-back{
- clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
- -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
-}
+<!-- Exact panel crops from the same full emblem keep edges identical while retaining flips. -->
+<style id="pixel-aligned-flip-panels">
+.hero-tile .tile-front{opacity:1!important;visibility:visible!important;background:transparent!important;clip-path:none!important;-webkit-clip-path:none!important}
+.hero-tile .tile-front img{opacity:1!important;visibility:visible!important;width:100%!important;height:100%!important;object-fit:fill!important;clip-path:none!important;-webkit-clip-path:none!important}
+.hero-tile.nfl{left:30.3216%!important;top:1.497%!important;width:39.2037%!important;height:38.3234%!important}
+.hero-tile.nhl{left:10.7198%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important}
+.hero-tile.nba{left:49.9234%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important}
+.hero-tile.mlb{left:30.3216%!important;top:59.1317%!important;width:39.2037%!important;height:38.3234%!important}
+.hero-tile .tile-back{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
 </style>
 
 
-<!-- Restore direct loading of the full emblem image; keep tap zones transparent. -->
-<style id="restore-full-emblem-image">
-.diamond-base{display:block!important;opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important}
-.hero-tile .tile-front{opacity:0!important}
-.hero-tile .tile-front img{opacity:0!important}
-</style>
+
 
 </head>
 <body>
@@ -596,16 +586,16 @@ footer{color:#85785e}
     <div class="diamond-object">
       <img class="diamond-base" src="assets/diamond-emblem.webp?v=1" alt="Complete gold D sports emblem" fetchpriority="high" decoding="async">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL diamond" aria-pressed="false">
-        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nfl.png" alt="NFL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-panel-nfl.svg" alt="NFL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
       </button>
       <button class="hero-tile nhl" type="button" data-league="NHL" aria-label="Flip the NHL diamond" aria-pressed="false">
-        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nhl.png" alt="NHL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-panel-nhl.svg" alt="NHL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
       </button>
       <button class="hero-tile nba" type="button" data-league="NBA" aria-label="Flip the NBA diamond" aria-pressed="false">
-        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nba.png" alt="NBA gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-panel-nba.svg" alt="NBA gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
       </button>
       <button class="hero-tile mlb" type="button" data-league="MLB" aria-label="Flip the MLB diamond" aria-pressed="false">
-        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-mlb.png" alt="MLB gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
+        <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-panel-mlb.svg" alt="MLB gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
       </button>
     </div>
   </div>
