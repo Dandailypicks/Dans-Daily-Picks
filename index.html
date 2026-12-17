@@ -457,7 +457,7 @@ const I18N={
 en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Choose a team on the card, enter an amount, then lock it in. A correct pick doubles it; a miss takes it to zero.",lockMeIn:"LOCK ME IN",lockedIn:"LOCKED IN",chooseBeforeLock:"Choose a team on the card above before locking in.",readyToLock:"READY TO LOCK",betWaiting:"LOCKED IN · WAITING FOR RESULT",betWon:"YOU WON! Your amount doubled to",betLost:"YOU LOST IT ALL. Sorry—try next time. Better luck next time.",enterAmount:"Enter an amount greater than zero.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
 es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Elige un equipo en la tarjeta, ingresa una cantidad y bloquéala. Si aciertas, se duplica; si fallas, queda en cero.",lockMeIn:"CONFIRMAR",lockedIn:"BLOQUEADO",chooseBeforeLock:"Elige un equipo en la tarjeta antes de confirmar.",readyToLock:"LISTO PARA CONFIRMAR",betWaiting:"CONFIRMADO · ESPERANDO EL RESULTADO",betWon:"¡GANASTE! Tu cantidad se duplicó a",betLost:"LO PERDISTE TODO. Lo siento; inténtalo de nuevo. ¡Mejor suerte la próxima vez!",enterAmount:"Ingresa una cantidad mayor que cero.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
-const STORE="ddp_diamond_v2";
+const STORE="ddp_diamond_v3";
 let heroAudioContext=null;
 function playHeroFlipSound(){
  try{
@@ -575,54 +575,49 @@ function playLockInSound(){
   if(heroAudioContext.state==="suspended")heroAudioContext.resume();
   const ctx=heroAudioContext,now=ctx.currentTime;
 
-  // Soft, low mechanical gear movement: three measured ratchet clicks.
-  [0,.052,.104].forEach(function(offset,index){
-   const tick=ctx.createOscillator(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-   tick.type="triangle";
-   tick.frequency.setValueAtTime(index===1?285:255,now+offset);
-   filter.type="lowpass";
-   filter.frequency.setValueAtTime(820,now+offset);
-   filter.Q.setValueAtTime(.7,now+offset);
-   gain.gain.setValueAtTime(.0001,now+offset);
-   gain.gain.linearRampToValueAtTime(.0065,now+offset+.003);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.034);
-   tick.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-   tick.start(now+offset);tick.stop(now+offset+.037);
-  });
+  // BLACK LABEL RESERVE: restrained metallic click, layered premium tones,
+  // and a precise finishing click. No heavy thud, descending pitch, or alarm.
+  function reserveClick(at,volume,brightness){
+   const length=Math.ceil(ctx.sampleRate*.026);
+   const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+   const samples=buffer.getChannelData(0);
+   for(let i=0;i<length;i++)samples[i]=(Math.random()*2-1)*Math.pow(1-i/length,2.8);
+   const source=ctx.createBufferSource();source.buffer=buffer;
+   const filter=ctx.createBiquadFilter();filter.type="highpass";filter.frequency.value=brightness;
+   const gain=ctx.createGain();
+   gain.gain.setValueAtTime(.0001,at);
+   gain.gain.linearRampToValueAtTime(volume,at+.002);
+   gain.gain.exponentialRampToValueAtTime(.0001,at+.027);
+   source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+   source.start(at);source.stop(at+.03);
 
-  // A short, muted motor engagement underneath the ratchet.
-  const motor=ctx.createOscillator(),motorFilter=ctx.createBiquadFilter(),motorGain=ctx.createGain();
-  motor.type="triangle";
-  motor.frequency.setValueAtTime(118,now);
-  motorFilter.type="lowpass";
-  motorFilter.frequency.setValueAtTime(360,now);
-  motorGain.gain.setValueAtTime(.0001,now);
-  motorGain.gain.linearRampToValueAtTime(.007,now+.035);
-  motorGain.gain.setValueAtTime(.005,now+.115);
-  motorGain.gain.exponentialRampToValueAtTime(.0001,now+.205);
-  motor.connect(motorFilter);motorFilter.connect(motorGain);motorGain.connect(ctx.destination);
-  motor.start(now);motor.stop(now+.21);
+   const body=ctx.createOscillator(),bodyGain=ctx.createGain();
+   body.type="triangle";body.frequency.setValueAtTime(190,at);
+   body.frequency.exponentialRampToValueAtTime(95,at+.035);
+   bodyGain.gain.setValueAtTime(.0001,at);
+   bodyGain.gain.linearRampToValueAtTime(volume*.23,at+.002);
+   bodyGain.gain.exponentialRampToValueAtTime(.0001,at+.04);
+   body.connect(bodyGain);bodyGain.connect(ctx.destination);
+   body.start(at);body.stop(at+.045);
+  }
+  function reserveTone(at,frequency,duration,volume){
+   [[1,1],[2.03,.17],[3.11,.055]].forEach(function(partial){
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type="sine";osc.frequency.setValueAtTime(frequency*partial[0],at);
+    gain.gain.setValueAtTime(.0001,at);
+    gain.gain.linearRampToValueAtTime(volume*partial[1],at+.004);
+    gain.gain.setValueAtTime(volume*partial[1]*.78,at+duration*.4);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.start(at);osc.stop(at+duration+.015);
+   });
+  }
 
-  // Final low, solid latch; fixed pitch avoids the sci-fi / losing sound.
-  const thunk=ctx.createOscillator(),thunkGain=ctx.createGain();
-  thunk.type="sine";
-  thunk.frequency.setValueAtTime(92,now+.145);
-  thunkGain.gain.setValueAtTime(.0001,now+.145);
-  thunkGain.gain.linearRampToValueAtTime(.022,now+.158);
-  thunkGain.gain.exponentialRampToValueAtTime(.0001,now+.285);
-  thunk.connect(thunkGain);thunkGain.connect(ctx.destination);
-  thunk.start(now+.145);thunk.stop(now+.29);
-
-  const latch=ctx.createOscillator(),latchFilter=ctx.createBiquadFilter(),latchGain=ctx.createGain();
-  latch.type="triangle";
-  latch.frequency.setValueAtTime(520,now+.16);
-  latchFilter.type="lowpass";
-  latchFilter.frequency.setValueAtTime(1250,now+.16);
-  latchGain.gain.setValueAtTime(.0001,now+.16);
-  latchGain.gain.linearRampToValueAtTime(.0045,now+.166);
-  latchGain.gain.exponentialRampToValueAtTime(.0001,now+.205);
-  latch.connect(latchFilter);latchFilter.connect(latchGain);latchGain.connect(ctx.destination);
-  latch.start(now+.16);latch.stop(now+.21);
+  reserveClick(now,.038,2150);
+  reserveTone(now,1280,.31,.031);
+  reserveTone(now+.055,1760,.30,.026);
+  reserveTone(now+.12,2360,.22,.018);
+  reserveClick(now+.34,.032,2750);
  }catch(e){/* The lock-in remains functional if the browser blocks audio. */}
 }
 function lockHypotheticalBet(){
