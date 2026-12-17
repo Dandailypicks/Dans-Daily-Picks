@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="326 138 256 256">
+<title>NBA panel cropped from the complete original emblem</title>
+<defs><clipPath id="panel"><polygon points="454,138 582,266 454,394 326,266"/></clipPath></defs>
+<image x="0" y="0" width="653" height="668" xlink:href="diamond-emblem.webp" preserveAspectRatio="none" clip-path="url(#panel)"/>
+</svg>
