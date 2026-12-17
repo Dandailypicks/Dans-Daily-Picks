@@ -162,7 +162,7 @@ body{background:#030303!important;color:var(--white)}
 .wrap{max-width:1040px}
 .intro-stage{background:#030303!important}
 .diamond-object-wrap{aspect-ratio:653/669}
-.hero-tile{-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);overflow:hidden;touch-action:manipulation}
+.hero-tile{touch-action:manipulation}
 .tile-front img{object-fit:fill}
 .after-hero-controls{border-color:#c8a05245}
 .section{padding:13px 0 22px}
@@ -331,7 +331,12 @@ const STORE="ddp_diamond_v2";
 (function initHeroTiles(){
  const tiles=Array.from(document.querySelectorAll(".hero-tile"));
  tiles.forEach(function(tile,index){
-  tile.addEventListener("click",function(){
+  tile.addEventListener("click",function(event){
+   const rect=tile.getBoundingClientRect();
+   if(rect.width>0&&rect.height>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)){
+    const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+    if(Math.abs(x-.5)+Math.abs(y-.5)>.51)return;
+   }
    tile.dataset.touched="true";
    tile.classList.remove("intro-turn");
    const flipped=tile.classList.toggle("is-flipped");
