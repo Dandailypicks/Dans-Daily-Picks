@@ -653,6 +653,7 @@ const ESPN_PATHS={NBA:"basketball/nba",NFL:"football/nfl",MLB:"baseball/mlb",NHL
 const espnResultCache={};
 let soundEnabled=localStorage.getItem(STORE+"_sound")!=="off";
 let soundReady=false;
+let pendingAudioCelebration=false;
 let celebrationTimer=null;
 function normalizeTeamName(value){return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
 function espnTeamName(c){const team=c&&c.team||{};return team.displayName||[team.location,team.name].filter(Boolean).join(" ")||team.name||team.abbreviation||""}
@@ -744,6 +745,7 @@ function launchPickCelebration(p){
 }
 async function playCelebrationSound(){
  if(!soundEnabled)return;
+ if(!soundReady){pendingAudioCelebration=true;return;}
  try{
   const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();const ctx=heroAudioContext;
@@ -1056,8 +1058,8 @@ async function loadFeed(){
  if(official.unavailable&&official.checked>0) $("feedStatus").textContent="ESPN UNAVAILABLE · RETRYING";
  else if(official.checked>0) $("feedStatus").textContent="PICKS + ESPN SCORES UPDATED";
 }
-$("soundToggle").addEventListener("click",function(){if(!soundReady){soundReady=true;soundEnabled=true;localStorage.setItem(STORE+"_sound","on");const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}}else{soundEnabled=!soundEnabled;localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");if(soundEnabled&&heroAudioContext&&heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();});
-document.addEventListener("pointerdown",function(){if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();}},{once:true});
+$("soundToggle").addEventListener("click",function(){if(!soundReady){soundReady=true;soundEnabled=true;localStorage.setItem(STORE+"_sound","on");const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}}else{soundEnabled=!soundEnabled;localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");if(soundEnabled&&heroAudioContext&&heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(soundEnabled&&pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}});
+document.addEventListener("pointerdown",function(){if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
 $("hypotheticalAmount").value=userState.hypothetical||"";
