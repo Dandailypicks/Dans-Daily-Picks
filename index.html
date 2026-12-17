@@ -598,6 +598,27 @@ footer{color:#85785e}
 
 
 
+
+<style id="guaranteed-panel-visibility">
+/* Hard fallback: paint each sport panel on its button itself so iOS Safari
+   cannot lose the artwork inside the nested 3-D face stack. */
+.diamond-object-wrap{position:relative!important;display:block!important;width:min(96vw,780px,calc(78svh * .9775))!important;aspect-ratio:653/668!important;flex:none!important}
+.diamond-object{position:relative!important;width:100%!important;height:100%!important;overflow:visible!important}
+.diamond-base{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:0!important;opacity:1!important;visibility:visible!important}
+.hero-tile{position:absolute!important;display:block!important;border:0!important;padding:0!important;margin:0!important;z-index:5!important;overflow:visible!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:center!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important}
+.hero-tile.nfl{left:30.3216%!important;top:1.497%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nfl.png')!important}
+.hero-tile.nhl{left:10.7198%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nhl.png')!important}
+.hero-tile.nba{left:49.9234%!important;top:20.6587%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-nba.png')!important}
+.hero-tile.mlb{left:30.3216%!important;top:58.982%!important;width:39.2037%!important;height:38.3234%!important;background-image:url('assets/diamond-mlb.png')!important}
+.hero-tile.is-flipped{background-image:none!important}
+.hero-tile .tile-inner{position:absolute!important;inset:0!important;z-index:1!important}
+.hero-tile .tile-front{opacity:0!important;visibility:hidden!important}
+.hero-tile .tile-back{opacity:1!important;visibility:visible!important}
+@media(max-width:760px){
+ .diamond-object-wrap{width:96vw!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
