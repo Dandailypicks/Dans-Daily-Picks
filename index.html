@@ -400,6 +400,21 @@ footer{color:#85785e}
 .stake-status.is-win{font-size:12px;background:#2b8c4b20;border:1px solid #8be5ac66}
 .stake-status.is-loss{background:#8f282820;border:1px solid #f09b9b66}
 .stake-form button:focus-visible{outline:2px solid #fff0c2;outline-offset:3px}
+
+/* Sport panels must occupy only their own bright inner diamond borders. */
+.hero-tile .tile-front{
+  overflow:hidden;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.hero-tile .tile-front img{
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.hero-tile.is-flipped{cursor:pointer}
+
 </style>
 
 <style id="three-dimensional-diamond-refinement">
