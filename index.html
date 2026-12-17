@@ -618,8 +618,13 @@ footer{color:#85785e}
  .diamond-object-wrap{width:96vw!important}
 }
 
-/* Preserve each original panel image's aspect ratio instead of stretching it. */
-#guaranteed-panel-visibility .hero-tile{background-size:contain!important;background-position:center center!important;background-repeat:no-repeat!important}
+/* Align each panel using its own original artwork dimensions.
+   The four source panels are intentionally different sizes; they are not 256px squares. */
+#guaranteed-panel-visibility .hero-tile{background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
+#guaranteed-panel-visibility .hero-tile.nfl{left:25.7274%!important;top:0!important;width:48.5452%!important;height:48.6527%!important}
+#guaranteed-panel-visibility .hero-tile.nhl{left:0!important;top:24.2515%!important;width:43.0322%!important;height:51.4970%!important}
+#guaranteed-panel-visibility .hero-tile.nba{left:56.9678%!important;top:24.2515%!important;width:43.0322%!important;height:51.4970%!important}
+#guaranteed-panel-visibility .hero-tile.mlb{left:25.5743%!important;top:52.0958%!important;width:48.8515%!important;height:47.9042%!important}
 </style>
 
 </head>
