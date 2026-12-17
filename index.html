@@ -726,6 +726,39 @@ footer{color:#85785e}
 .stark-hud{transform:translateZ(20px);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.diamond-object-wrap .diamond-object{animation:none!important}}
 </style>
+
+<style id="dp-clean-floating-render-v21">
+/* Cleaner game-menu treatment: the emblem itself is the hero, not the HUD. */
+.stark-hud{opacity:0!important;visibility:hidden!important}
+.hud-ring,.hud-cross,.hud-scan,.hud-laser,.hud-pulse,.hud-beam,.hud-corner,.hud-readout{display:none!important;animation:none!important}
+.diamond-object:before,.diamond-object:after{display:none!important;animation:none!important}
+.diamond-object-wrap{perspective:1350px!important;transform-style:preserve-3d!important;overflow:visible!important;touch-action:pan-y!important}
+.diamond-object-wrap .diamond-object{
+ transform-style:preserve-3d!important;will-change:transform,filter;
+ animation:dpMarioBob 5.2s ease-in-out infinite!important;
+ transition:filter .4s ease;
+ filter:
+  drop-shadow(0 2px 0 #fff0bd)
+  drop-shadow(0 6px 0 #b68a3e)
+  drop-shadow(0 12px 0 #513a1d)
+  drop-shadow(0 21px 20px #000e)
+  drop-shadow(0 0 13px #e2bd7155)!important;
+}
+.diamond-object-wrap:hover .diamond-object,
+.diamond-object-wrap:focus-within .diamond-object{
+ filter:
+  drop-shadow(0 2px 0 #fff4ce)
+  drop-shadow(0 8px 0 #c69a4a)
+  drop-shadow(0 15px 0 #49351c)
+  drop-shadow(0 27px 24px #000f)
+  drop-shadow(0 0 20px #e8c77a88)!important;
+}
+.diamond-base{transform:translateZ(2px)!important}
+.hero-tile{transform-style:preserve-3d!important;backface-visibility:hidden}
+.hero-tile .tile-inner{transform:translateZ(8px);transform-style:preserve-3d}
+@keyframes dpMarioBob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){.diamond-object-wrap .diamond-object{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
