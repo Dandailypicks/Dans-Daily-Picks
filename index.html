@@ -911,7 +911,57 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 #guaranteed-panel-visibility .hero-tile .tile-inner{position:absolute!important;inset:0!important}
 #guaranteed-panel-visibility .hero-tile .tile-front{opacity:0!important;visibility:hidden!important}
 #guaranteed-panel-visibility .hero-tile .tile-back{opacity:1!important;visibility:visible!important}
-</style></head>
+</style>
+<style id="dp-d-cutout-float-v25">
+/* The emblem is a single floating D silhouette, not a rectangular picture/card.
+   The four sport diamonds remain separate interactive cutouts inside it. */
+.intro-stage{
+ background:radial-gradient(ellipse at 50% 55%,#c8a05218 0%,#090909 52%,#030303 78%)!important;
+}
+.diamond-object-wrap{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ overflow:visible!important;perspective:1400px!important;
+}
+.diamond-object{
+ position:relative!important;isolation:isolate!important;
+ overflow:hidden!important;
+ clip-path:polygon(0 0,55% 0,67% 2%,78% 7%,88% 15%,95% 26%,100% 39%,100% 61%,95% 74%,88% 85%,78% 93%,67% 98%,55% 100%,0 100%)!important;
+ -webkit-clip-path:polygon(0 0,55% 0,67% 2%,78% 7%,88% 15%,95% 26%,100% 39%,100% 61%,95% 74%,88% 85%,78% 93%,67% 98%,55% 100%,0 100%)!important;
+ background:transparent!important;
+ filter:drop-shadow(0 3px 0 #f7e1a0) drop-shadow(0 8px 0 #8d6429)
+        drop-shadow(0 17px 22px #000e) drop-shadow(0 0 18px #c8a05238)!important;
+ transform-style:preserve-3d!important;
+ animation:dpDShapeFloat 6s ease-in-out infinite!important;
+}
+.diamond-object:before,.diamond-object:after{content:none!important;display:none!important}
+.diamond-base{
+ mix-blend-mode:normal!important;background:transparent!important;
+ filter:none!important;transform:translateZ(1px)!important;
+}
+.stark-hud{display:none!important}
+#guaranteed-panel-visibility .hero-tile{
+ z-index:5!important;background-color:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+#guaranteed-panel-visibility .hero-tile .tile-inner{
+ transform-style:preserve-3d!important;
+}
+#guaranteed-panel-visibility .hero-tile .tile-front{
+ opacity:0!important;visibility:hidden!important;
+}
+#guaranteed-panel-visibility .hero-tile .tile-back{
+ opacity:1!important;visibility:visible!important;
+}
+@keyframes dpDShapeFloat{
+ 0%,100%{transform:translate3d(0,0,0) rotateX(2deg) rotateY(-1deg)}
+ 50%{transform:translate3d(0,-9px,12px) rotateX(0deg) rotateY(1deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .diamond-object{animation:none!important;transform:none!important}
+}
+</style>
+
+</head>
 <body>
 <div class="wrap">
 
