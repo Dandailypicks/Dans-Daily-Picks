@@ -578,6 +578,14 @@ footer{color:#85785e}
 }
 </style>
 
+
+<!-- Restore direct loading of the full emblem image; keep tap zones transparent. -->
+<style id="restore-full-emblem-image">
+.diamond-base{display:block!important;opacity:1!important;visibility:visible!important;mix-blend-mode:normal!important}
+.hero-tile .tile-front{opacity:0!important}
+.hero-tile .tile-front img{opacity:0!important}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -586,7 +594,7 @@ footer{color:#85785e}
 <section class="intro-stage" aria-label="Original four-sport gold diamond emblem">
   <div class="diamond-object-wrap">
     <div class="diamond-object">
-      <img class="diamond-base" src="assets/diamond-emblem-cutout.svg" alt="" fetchpriority="high" decoding="async">
+      <img class="diamond-base" src="assets/diamond-emblem.webp?v=1" alt="Complete gold D sports emblem" fetchpriority="high" decoding="async">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL diamond" aria-pressed="false">
         <span class="tile-inner"><span class="tile-face tile-front"><img src="assets/diamond-nfl.png" alt="NFL gold diamond" draggable="false"></span><span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span></span>
       </button>
