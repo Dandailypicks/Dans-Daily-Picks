@@ -515,6 +515,8 @@ footer{color:#85785e}
 @keyframes confettiFall{0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(0) scale(.6)}8%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift,30px),110vh,0) rotate(var(--spin,700deg)) scale(1)}}
 @keyframes bannerCelebrate{0%{opacity:0;transform:translate(-50%,-24px) scale(.92)}12%,78%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-12px) scale(.97)}}
 .meter-slot.push{background:linear-gradient(90deg,#8f6b24,#d5ae5d);border-color:#f2d995}
+.hero-tile.result-correct .tile-back{filter:drop-shadow(0 0 9px #35d27d) drop-shadow(0 0 22px #35d27d88)!important}
+.hero-tile.result-incorrect .tile-back{filter:drop-shadow(0 0 9px #e76a6a) drop-shadow(0 0 20px #e76a6a77)!important}
 @media(max-width:520px){.feed-right{gap:6px}.sound-toggle{padding:7px 8px;font-size:7px}.official-result{padding:11px 9px}.result-winner{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.confetti-piece,.celebration-banner.show{animation:none!important;display:none!important}}
 </style>
@@ -835,14 +837,14 @@ function renderHeroTiles(){
       ?(es?"ACTIVO · RESULTADO PENDIENTE":"ACTIVE · RESULT PENDING")
       :(es?"PUBLICADO · PENDIENTE":"PUBLISHED · PENDING");
    }else{
-    stateText=result==="correct"
-      ?(es?"FINAL · ACIERTO":"FINAL · CORRECT")
-      :(es?"FINAL · ERROR":"FINAL · INCORRECT");
+    stateText=result==="correct"?(es?"FINAL · ACIERTO":"FINAL · CORRECT"):result==="incorrect"?(es?"FINAL · ERROR":"FINAL · INCORRECT"):(es?"FINAL · NULO":"FINAL · PUSH");
    }
   }
   const pickEl=tile.querySelector(".tile-pick");
   const marketEl=tile.querySelector(".tile-market");
   const stateEl=tile.querySelector(".tile-state");
+  tile.classList.toggle("result-correct",!!current&&resultOf(current)==="correct");
+  tile.classList.toggle("result-incorrect",!!current&&resultOf(current)==="incorrect");
   if(pickEl)pickEl.textContent=pickText;
   if(marketEl)marketEl.textContent=marketText;
   if(stateEl)stateEl.textContent=stateText;
@@ -1059,7 +1061,7 @@ async function loadFeed(){
  else if(official.checked>0) $("feedStatus").textContent="PICKS + ESPN SCORES UPDATED";
 }
 $("soundToggle").addEventListener("click",function(){if(!soundReady){soundReady=true;soundEnabled=true;localStorage.setItem(STORE+"_sound","on");const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}}else{soundEnabled=!soundEnabled;localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");if(soundEnabled&&heroAudioContext&&heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(soundEnabled&&pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}});
-document.addEventListener("pointerdown",function(){if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
+document.addEventListener("pointerdown",function(event){if(event.target&&event.target.closest&&event.target.closest("#soundToggle"))return;if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
 $("hypotheticalAmount").value=userState.hypothetical||"";
