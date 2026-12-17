@@ -704,6 +704,28 @@ footer{color:#85785e}
  .hud-laser,.hud-pulse,.diamond-base,.hero-tile:not(.is-flipped){animation:none!important}
 }
 </style>
+
+<style id="dp-interactive-floating-object-v20">
+.diamond-object-wrap{perspective:1250px!important;transform-style:preserve-3d!important;touch-action:pan-y!important;cursor:grab}
+.diamond-object-wrap:active{cursor:grabbing}
+.diamond-object-wrap .diamond-object{
+ transform-style:preserve-3d!important;will-change:transform,filter;
+ animation:dpMarioBob 4.8s ease-in-out infinite!important;transition:filter .35s ease;
+ filter:drop-shadow(0 3px 0 #ffe8a0aa) drop-shadow(0 8px 0 #80551c) drop-shadow(0 15px 0 #182331) drop-shadow(0 25px 22px #000e) drop-shadow(0 0 24px #59d8ff66)!important;
+}
+.diamond-object-wrap.dp-interactive .diamond-object{
+ transform:rotateX(var(--dp-tilt-y,0deg)) rotateY(var(--dp-tilt-x,0deg)) translateZ(18px);
+}
+@keyframes dpMarioBob{0%,100%{translate:0 0}50%{translate:0 -13px}}
+.diamond-object-wrap:focus-within .diamond-object,.diamond-object-wrap:hover .diamond-object{
+ filter:drop-shadow(0 4px 0 #ffe8a0cc) drop-shadow(0 10px 0 #80551c) drop-shadow(0 18px 0 #182331) drop-shadow(0 30px 25px #000e) drop-shadow(0 0 34px #59d8ff99)!important;
+}
+.diamond-base{transform:translateZ(2px)!important}
+.hero-tile{transform-style:preserve-3d!important;backface-visibility:hidden}
+.hero-tile .tile-inner{transform:translateZ(8px);transform-style:preserve-3d}
+.stark-hud{transform:translateZ(20px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.diamond-object-wrap .diamond-object{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1238,7 +1260,30 @@ function applyLanguage(next){
  lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
  $("enBtn").classList.toggle("active",lang==="en");$("esBtn").classList.toggle("active",lang==="es");
- renderStats();renderPicks();renderRecord();renderStake();renderHeroTiles();updateSoundButton();
+ renderStats();renderPicks();renderRecord();renderStake();
+/* Pointer/touch tilt for the floating game-like emblem. */
+(function(){
+ const wrap=document.querySelector(".diamond-object-wrap");
+ if(!wrap)return;
+ wrap.classList.add("dp-interactive");
+ let activePointer=null;
+ function move(e){
+  const r=wrap.getBoundingClientRect();if(!r.width||!r.height)return;
+  const nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+  const ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+  wrap.style.setProperty("--dp-tilt-x",(nx*10).toFixed(2)+"deg");
+  wrap.style.setProperty("--dp-tilt-y",(-ny*8).toFixed(2)+"deg");
+ }
+ function reset(){activePointer=null;wrap.style.setProperty("--dp-tilt-x","0deg");wrap.style.setProperty("--dp-tilt-y","0deg")}
+ wrap.addEventListener("pointermove",function(e){if(e.pointerType==="mouse"||activePointer===e.pointerId)move(e)});
+ wrap.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse"){activePointer=e.pointerId;move(e)}});
+ wrap.addEventListener("pointerup",function(e){if(activePointer===e.pointerId)reset()});
+ wrap.addEventListener("pointercancel",reset);
+ wrap.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse")reset()});
+ wrap.addEventListener("focusin",function(){wrap.style.setProperty("--dp-tilt-x","3deg");wrap.style.setProperty("--dp-tilt-y","-3deg")});
+ wrap.addEventListener("focusout",function(){if(!wrap.matches(":hover"))reset()});
+})();
+renderHeroTiles();updateSoundButton();
 }
 async function loadFeed(){
  try{
