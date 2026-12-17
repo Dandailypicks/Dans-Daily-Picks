@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080908">
-<meta name="description" content="Dan's Daily Picks — Dan's Diamond and your predictions.">
-<title>Dan's Daily Picks | Dan's Diamond</title>
+<meta name="description" content="Dan's Daily Picks — follow Dan's picks and track your record.">
+<title>Dan's Daily Picks</title>
 <style>
 :root{--bg:#070908;--panel:#111511;--panel2:#171d18;--gold:#d5ae5d;--gold2:#f3d990;--white:#f5f4ee;--muted:#a6a79e;--line:#d5ae5d45;--green:#35d27d;--greenDeep:#124b30;--red:#e76a6a;--shadow:0 22px 60px #000b}
 *{box-sizing:border-box}
@@ -126,28 +126,32 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 @media(max-width:760px){.picks-grid{grid-template-columns:1fr}.pick-diamond{height:190px;max-width:495px}.stake-panel{align-items:stretch}.stake-field{width:34%}}
 @media(max-width:520px){.wrap{width:calc(100% - 22px)}header{height:62px}.brand-logo{width:38px;height:33px}.brand-name{font-size:11px;letter-spacing:.12em}.brand-tag{font-size:6px}.round-tag{display:none}.intro-stage{height:295px}.diamond-arrival{width:143px;height:143px}.orbit{width:215px;height:215px}.intro-title{font-size:21px}.section-title{font-size:20px}.pick-card{padding:11px}.pick-diamond{height:167px}.back-content{inset:7px 9%}.match-side{padding-left:9px;padding-right:9px}.match-side-name{font-size:11px}.choice-row{gap:6px}.choice-button{min-height:47px;padding:7px 6px}.choice-name{font-size:8px}.record-panel{padding:13px 12px}.record-row{grid-template-columns:43px 48px 1fr;gap:6px}.meter{gap:3px}.meter-slot{height:8px}.stake-panel{display:block}.stake-field{width:100%;margin-top:12px}.stake-field input{text-align:left}.book-links{grid-template-columns:1fr 1fr}.books-head{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* The diamond emblem is the opening screen: no headline or intro copy. */
+.intro-stage{height:min(88svh,820px);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin:0 -12px;padding:0;background:radial-gradient(ellipse at 50% 52%,#d5ae5d1b 0%,#d5ae5d08 43%,transparent 72%)}
+.diamond-object-wrap{width:min(108vw,900px);height:100%;display:flex;align-items:center;justify-content:center;animation:emblemCloseUp 1.55s cubic-bezier(.16,.82,.22,1) both}
+.diamond-object{display:block;width:min(108vw,850px);height:auto;max-height:88svh;object-fit:contain;transform:scale(1.12);filter:drop-shadow(0 20px 35px #000d);animation:emblemHover 6.5s ease-in-out 1.55s infinite}
+.after-hero-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 18px;border-bottom:1px solid #d5ae5d2b;margin-bottom:9px}
+@keyframes emblemCloseUp{0%{opacity:0;transform:scale(1.45) translateY(34px);filter:blur(10px)}65%{opacity:1;transform:scale(.98) translateY(-2px);filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes emblemHover{0%,100%{transform:scale(1.12) translateY(0) rotateZ(0)}50%{transform:scale(1.12) translateY(-9px) rotateZ(.35deg)}}
+@media(max-width:520px){.intro-stage{height:80svh;min-height:440px;margin:0 -8px}.diamond-object{width:112vw;max-height:80svh;transform:scale(1.18)}.after-hero-controls{padding:0 2px 14px}}
+@media(prefers-reduced-motion:reduce){.diamond-object-wrap,.diamond-object{animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <a class="brand" href="#" aria-label="Dan's Daily Picks home">
-    <svg class="brand-logo" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="goldD" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".42" stop-color="#d3a44c"/><stop offset=".7" stop-color="#ffedaa"/><stop offset="1" stop-color="#96651e"/></linearGradient></defs><text x="8" y="83" font-family="Georgia,serif" font-size="100" font-weight="bold" font-style="italic" fill="url(#goldD)">D</text><path d="M7 82 L112 9" stroke="#6d4515" stroke-width="10" stroke-linecap="round"/><path d="M7 79 L112 6" stroke="url(#goldD)" stroke-width="6" stroke-linecap="round"/></svg>
-    <div><div class="brand-name">DAN'S DAILY PICKS</div><div class="brand-tag" data-i18n="brandTag">DAN'S DIAMOND</div></div>
-  </a>
-  <div class="head-right">
-    <div class="language"><button id="enBtn" class="active" type="button">EN</button><button id="esBtn" type="button">ES</button></div>
-    <span class="round-tag" id="roundTag">ROUND 01</span>
-  </div>
-</header>
+
 <main>
-<section class="intro-stage" aria-label="Dan's Diamond">
-  <div class="stage-glow"></div><div class="stage-lights"></div><div class="orbit"></div>
-  <div class="diamond-arrival"><div class="diamond-float"><div class="intro-diamond">
-    <svg class="intro-logo" viewBox="0 0 120 100" aria-hidden="true"><defs><linearGradient id="goldHero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".4" stop-color="#d3a44c"/><stop offset=".7" stop-color="#ffedaa"/><stop offset="1" stop-color="#96651e"/></linearGradient></defs><text x="8" y="83" font-family="Georgia,serif" font-size="100" font-weight="bold" font-style="italic" fill="url(#goldHero)">D</text><path d="M7 82 L112 9" stroke="#6d4515" stroke-width="10" stroke-linecap="round"/><path d="M7 79 L112 6" stroke="url(#goldHero)" stroke-width="6" stroke-linecap="round"/></svg>
-  </div></div></div>
-  <div class="intro-title" data-i18n="diamondTitle">DAN'S DIAMOND</div><div class="intro-rule"></div>
+<section class="intro-stage" aria-label="Gold four-sport diamond emblem">
+  <div class="diamond-object-wrap">
+    <img class="diamond-object" src="assets/diamond-emblem.webp" alt="" fetchpriority="high" decoding="async">
+  </div>
 </section>
+<div class="after-hero-controls">
+  <div class="language"><button id="enBtn" class="active" type="button">EN</button><button id="esBtn" type="button">ES</button></div>
+  <span class="round-tag" id="roundTag">ROUND 01</span>
+</div>
 <section class="section" id="gameCard">
   <div class="section-top"><div class="section-kicker" data-i18n="officialCard">THE CARD</div><span class="feed-status" id="feedStatus">PICKS LOADING</span></div>
   <div class="picks-grid" id="picksGrid"><div class="empty-state" data-i18n="loading">Loading…</div></div>
@@ -185,8 +189,8 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published",result:"pending"}]};
 const SPORTS=["NFL","NBA","MLB","NHL"];
 const I18N={
-en:{brandTag:"DAN'S DIAMOND",diamondTitle:"DAN'S DIAMOND",officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"WHO DO YOU PICK?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
-es:{brandTag:"EL DIAMANTE DE DAN",diamondTitle:"EL DIAMANTE DE DAN",officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"¿A QUIÉN ELIGES?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
+en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"WHO DO YOU PICK?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
+es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"¿A QUIÉN ELIGES?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v2";
 let lang=localStorage.getItem(STORE+"_lang")||"en";
