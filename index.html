@@ -309,6 +309,21 @@ footer{color:#85785e}
  .hero-tile .tile-front,.hero-tile .tile-back{transition:none!important}
 }
 
+
+/* Hypothetical amount lock-in */
+.stake-form{display:grid;gap:9px;width:100%}
+.stake-form .stake-field{margin:0}
+.stake-field input:disabled{opacity:.72;cursor:not-allowed}
+.lock-button{width:100%;min-height:42px;border:1px solid #f7dfaa;border-radius:8px;background:linear-gradient(135deg,#f2d995 0%,#bd9146 48%,#8c642c 100%);color:#161109;font-size:10px;font-weight:1000;letter-spacing:.2em;box-shadow:inset 0 1px #fff9,0 6px 18px #0009;transition:transform .16s,filter .16s,box-shadow .16s}
+.lock-button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 0 0 1px #f7e4b0,0 0 18px #c8a05255}
+.lock-button:active:not(:disabled){transform:translateY(1px);filter:brightness(.94)}
+.lock-button:disabled{cursor:default;opacity:.78}
+.lock-button.is-locked{background:linear-gradient(135deg,#b7b09a,#686456);border-color:#ddd5bd;color:#161616;box-shadow:inset 0 1px #fff7,0 0 14px #d3c59c23}
+.stake-status{min-height:18px;margin-top:1px;font-size:9px;line-height:1.45;letter-spacing:.025em;color:#c6b996;text-align:center}
+.stake-status.is-pending{color:#f2d995}
+.stake-status.is-win{color:#8be5ac}
+.stake-status.is-loss{color:#f09b9b}
+
 </style>
 </head>
 <body>
@@ -350,7 +365,11 @@ footer{color:#85785e}
   <div class="stake-module">
     <div class="stake-panel">
       <div class="stake-copy"><div class="stake-title"><span data-i18n="stakeQuestion">How much would you wager?</span> <small data-i18n="hypothetical">(Hypothetical)</small></div><div class="stake-sub" data-i18n="stakeSub">Enter a number to track your hypothetical amount. No currency is specified.</div></div>
-      <label class="stake-field"><input id="hypotheticalAmount" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter amount" aria-label="Hypothetical amount"></label>
+      <form class="stake-form" id="stakeForm" novalidate>
+        <label class="stake-field"><input id="hypotheticalAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Enter amount" aria-label="Hypothetical amount" aria-describedby="stakeStatus"></label>
+        <button class="lock-button" id="lockBetButton" type="submit" data-i18n="lockMeIn">LOCK ME IN</button>
+        <div class="stake-status" id="stakeStatus" aria-live="polite"></div>
+      </form>
     </div>
     <div class="stake-note" data-i18n="stakeDisclaimer">This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.</div>
   </div>
@@ -386,8 +405,8 @@ footer{color:#85785e}
 const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published",result:"pending"}]};
 const SPORTS=["NFL","NBA","MLB","NHL"];
 const I18N={
-en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter a number to track your hypothetical amount. No currency is specified.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
-es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa un número para registrar una cantidad hipotética. Sin moneda especificada.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
+en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Choose a team on the card, enter an amount, then lock it in. A correct pick doubles it; a miss takes it to zero.",lockMeIn:"LOCK ME IN",lockedIn:"LOCKED IN",chooseBeforeLock:"Choose a team on the card above before locking in.",readyToLock:"READY TO LOCK",betWaiting:"LOCKED IN · WAITING FOR RESULT",betWon:"YOU WON! Your amount doubled to",betLost:"YOU LOST IT ALL. Sorry—try next time. Better luck next time.",enterAmount:"Enter an amount greater than zero.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
+es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Elige un equipo en la tarjeta, ingresa una cantidad y bloquéala. Si aciertas, se duplica; si fallas, queda en cero.",lockMeIn:"CONFIRMAR",lockedIn:"BLOQUEADO",chooseBeforeLock:"Elige un equipo en la tarjeta antes de confirmar.",readyToLock:"LISTO PARA CONFIRMAR",betWaiting:"CONFIRMADO · ESPERANDO EL RESULTADO",betWon:"¡GANASTE! Tu cantidad se duplicó a",betLost:"LO PERDISTE TODO. Lo siento; inténtalo de nuevo. ¡Mejor suerte la próxima vez!",enterAmount:"Ingresa una cantidad mayor que cero.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v2";
 let heroAudioContext=null;
@@ -444,10 +463,11 @@ function pointInPolygon(x,y,points){
 })();
 let lang=localStorage.getItem(STORE+"_lang")||"en";
 let feed=DEFAULT_FEED;
+let feedLoaded=false;
 let filter="all";
 let userState=loadUserState();
 function $(id){return document.getElementById(id)}
-function loadUserState(){try{return Object.assign({choices:{},hypothetical:""},JSON.parse(localStorage.getItem(STORE)||"{}"))}catch(e){return {choices:{},hypothetical:""}}}
+function loadUserState(){try{return Object.assign({choices:{},hypothetical:"",activePickId:"",hypotheticalBet:null},JSON.parse(localStorage.getItem(STORE)||"{}"))}catch(e){return {choices:{},hypothetical:"",activePickId:"",hypotheticalBet:null}}}
 function saveUserState(){try{localStorage.setItem(STORE,JSON.stringify(userState))}catch(e){}}
 function t(key){return (I18N[lang]&&I18N[lang][key])||I18N.en[key]||key}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -455,6 +475,128 @@ function pickSide(p){const a=p.matchup&&p.matchup.away||"",h=p.matchup&&p.matchu
 function dateText(s){if(!s)return "";const d=new Date(s+"T12:00:00");return Number.isNaN(d.getTime())?s:new Intl.DateTimeFormat(lang==="es"?"es-SV":"en-US",{month:"long",day:"numeric",year:"numeric"}).format(d)}
 function leagueIcon(s){return ({NBA:"🏀",NFL:"🏈",MLB:"⚾",NHL:"🏒",SOCCER:"⚽"})[String(s||"").toUpperCase()]||"◆"}
 function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase();if(["correct","win","won","hit"].includes(v))return "correct";if(["incorrect","loss","lost","miss"].includes(v))return "incorrect";return "pending"}
+function activePendingPick(){
+ const picks=Array.isArray(feed.picks)?feed.picks:[];
+ const active=picks.find(function(p){return p.id===userState.activePickId&&resultOf(p)==="pending"&&userState.choices[p.id]});
+ if(active)return active;
+ const chosen=picks.filter(function(p){return resultOf(p)==="pending"&&userState.choices[p.id]});
+ return chosen.length===1?chosen[0]:null;
+}
+function resultForUserPick(p,team){
+ const danResult=resultOf(p);
+ if(danResult==="pending")return "pending";
+ const official=String(p.selection||"").trim().toLowerCase();
+ const mine=String(team||"").trim().toLowerCase();
+ if(!official||!mine)return "pending";
+ if(mine===official)return danResult;
+ const away=String(p.matchup&&p.matchup.away||"").trim().toLowerCase();
+ const home=String(p.matchup&&p.matchup.home||"").trim().toLowerCase();
+ if((mine===away||mine===home)&&(official===away||official===home))return danResult==="correct"?"incorrect":"correct";
+ return "pending";
+}
+function settleHypotheticalBetIfReady(){
+ const bet=userState.hypotheticalBet;
+ if(!bet||bet.status!=="pending")return;
+ const pick=(feed.picks||[]).find(function(p){return p.id===bet.pickId});
+ if(!pick)return;
+ const outcome=resultForUserPick(pick,bet.team);
+ if(outcome==="pending")return;
+ const won=outcome==="correct";
+ const finalAmount=won?Math.round((Number(bet.amount)*2+Number.EPSILON)*100)/100:0;
+ userState.hypotheticalBet=Object.assign({},bet,{status:won?"won":"lost",finalAmount:finalAmount,settledAt:new Date().toISOString()});
+ userState.hypothetical=String(finalAmount);
+ saveUserState();
+}
+function formatAmount(value){
+ const number=Number(value);
+ return new Intl.NumberFormat(lang==="es"?"es-SV":"en-US",{maximumFractionDigits:2}).format(Number.isFinite(number)?number:0);
+}
+function renderStake(){
+ const input=$("hypotheticalAmount"),button=$("lockBetButton"),status=$("stakeStatus"),bet=userState.hypotheticalBet;
+ if(!input||!button||!status)return;
+ const pending=!!(bet&&bet.status==="pending");
+ input.value=userState.hypothetical==null?"":String(userState.hypothetical);
+ input.disabled=pending;
+ button.disabled=pending;
+ button.classList.toggle("is-locked",pending);
+ button.textContent=pending?t("lockedIn"):t("lockMeIn");
+ status.className="stake-status";
+ let message="";
+ if(pending){
+  const pick=(feed.picks||[]).find(function(p){return p.id===bet.pickId});
+  message=t("betWaiting")+" · "+formatAmount(bet.amount)+" · "+String(bet.team||"");
+  if(pick&&pick.matchup)message+=" · "+String(pick.matchup.away||"")+" vs "+String(pick.matchup.home||"");
+  status.classList.add("is-pending");
+ }else if(bet&&bet.status==="won"){
+  message=t("betWon")+" "+formatAmount(bet.finalAmount);
+  status.classList.add("is-win");
+ }else if(bet&&bet.status==="lost"){
+  message=t("betLost")+" "+formatAmount(bet.finalAmount);
+  status.classList.add("is-loss");
+ }else{
+  const pick=activePendingPick();
+  message=pick?t("readyToLock")+" · "+String(userState.choices[pick.id]||""):t("chooseBeforeLock");
+ }
+ status.textContent=message;
+}
+function playLockInSound(){
+ try{
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtor)return;
+  heroAudioContext=heroAudioContext||new AudioCtor();
+  if(heroAudioContext.state==="suspended")heroAudioContext.resume();
+  const ctx=heroAudioContext,now=ctx.currentTime;
+  const click=ctx.createOscillator(),clickGain=ctx.createGain();
+  click.type="square";
+  click.frequency.setValueAtTime(980,now);
+  click.frequency.exponentialRampToValueAtTime(360,now+.035);
+  clickGain.gain.setValueAtTime(.0001,now);
+  clickGain.gain.exponentialRampToValueAtTime(.022,now+.004);
+  clickGain.gain.exponentialRampToValueAtTime(.0001,now+.052);
+  click.connect(clickGain);clickGain.connect(ctx.destination);click.start(now);click.stop(now+.055);
+  const bolt=ctx.createOscillator(),boltGain=ctx.createGain();
+  bolt.type="triangle";
+  bolt.frequency.setValueAtTime(178,now+.035);
+  bolt.frequency.exponentialRampToValueAtTime(58,now+.17);
+  boltGain.gain.setValueAtTime(.0001,now+.035);
+  boltGain.gain.exponentialRampToValueAtTime(.052,now+.052);
+  boltGain.gain.exponentialRampToValueAtTime(.0001,now+.2);
+  bolt.connect(boltGain);boltGain.connect(ctx.destination);bolt.start(now+.035);bolt.stop(now+.21);
+  const latch=ctx.createOscillator(),latchGain=ctx.createGain();
+  latch.type="sawtooth";
+  latch.frequency.setValueAtTime(430,now+.12);
+  latch.frequency.exponentialRampToValueAtTime(145,now+.22);
+  latchGain.gain.setValueAtTime(.0001,now+.12);
+  latchGain.gain.exponentialRampToValueAtTime(.016,now+.135);
+  latchGain.gain.exponentialRampToValueAtTime(.0001,now+.24);
+  latch.connect(latchGain);latchGain.connect(ctx.destination);latch.start(now+.12);latch.stop(now+.25);
+ }catch(e){/* The lock-in remains functional if the browser blocks audio. */}
+}
+function lockHypotheticalBet(){
+ const existing=userState.hypotheticalBet;
+ if(existing&&existing.status==="pending")return;
+ const raw=$("hypotheticalAmount").value.trim();
+ const entered=Number(raw);
+ const amount=Math.round((entered+Number.EPSILON)*100)/100;
+ if(!raw||!Number.isFinite(entered)||entered<=0||amount<=0){
+  $("stakeStatus").className="stake-status is-loss";
+  $("stakeStatus").textContent=t("enterAmount");
+  $("hypotheticalAmount").focus();
+  return;
+ }
+ const pick=activePendingPick();
+ if(!pick){
+  $("stakeStatus").className="stake-status is-pending";
+  $("stakeStatus").textContent=t("chooseBeforeLock");
+  return;
+ }
+ const team=userState.choices[pick.id];
+ userState.hypothetical=String(amount);
+ userState.hypotheticalBet={pickId:pick.id,team:team,amount:amount,status:"pending",lockedAt:new Date().toISOString()};
+ saveUserState();
+ playLockInSound();
+ renderStake();
+}
 function renderStats(){
  const total=(feed.picks||[]).reduce(function(a,p){const r=resultOf(p);if(r==="correct")a.correct++;if(r==="incorrect")a.incorrect++;return a},{correct:0,incorrect:0});
  $("totalCorrect").textContent=total.correct+" "+t("correctCount");
@@ -472,7 +614,7 @@ function renderPicks(){
    const awayOfficial=side==="away",homeOfficial=side==="home";
    const awayTitle=awayOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
    const homeTitle=homeOfficial?'<span class="dan-label">'+esc(t("danPick"))+'</span>':"";
-   const awayLock=mine?"disabled":"",homeLock=mine?"disabled":"";
+   const awayLock=(mine||result!=="pending")?"disabled":"",homeLock=(mine||result!=="pending")?"disabled":"";
    const lockText=mine?'<strong>'+esc(t("locked"))+': '+esc(mine)+'</strong> · '+esc(t(result==="pending"?"pending":result)):esc(t("choose"));
    return '<article class="pick-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms">'+
     '<div class="game-date">'+esc(date)+'</div>'+
@@ -495,7 +637,9 @@ function renderPicks(){
   button.addEventListener("click",function(){
    const id=button.getAttribute("data-pick"),team=button.getAttribute("data-team");
    if(userState.choices[id])return;
-   userState.choices[id]=team;saveUserState();renderPicks();
+   userState.choices[id]=team;userState.activePickId=id;
+   if(userState.hypotheticalBet&&userState.hypotheticalBet.status!=="pending")userState.hypotheticalBet=null;
+   saveUserState();renderPicks();renderStake();
   });
  });
 }
@@ -514,19 +658,37 @@ function applyLanguage(next){
  lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"))});
  $("enBtn").classList.toggle("active",lang==="en");$("esBtn").classList.toggle("active",lang==="es");
- renderStats();renderPicks();renderRecord();
+ renderStats();renderPicks();renderRecord();renderStake();
 }
 async function loadFeed(){
- try{const r=await fetch("dan-picks.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("feed");const d=await r.json();if(!d||!Array.isArray(d.picks))throw new Error("shape");feed=d;$("feedStatus").textContent="PICKS UPDATED";}
- catch(e){feed=DEFAULT_FEED;$("feedStatus").textContent="SAVED PICK FEED";}
- renderStats();renderPicks();renderRecord();
+ try{
+  const r=await fetch("dan-picks.json?ts="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("feed");
+  const d=await r.json();
+  if(!d||!Array.isArray(d.picks))throw new Error("shape");
+  feed=d;feedLoaded=true;$("feedStatus").textContent="PICKS UPDATED";
+ }catch(e){
+  if(!feedLoaded){feed=DEFAULT_FEED;$("feedStatus").textContent="SAVED PICK FEED";}
+ }
+ settleHypotheticalBetIfReady();
+ renderStats();renderPicks();renderRecord();renderStake();
 }
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
 $("hypotheticalAmount").value=userState.hypothetical||"";
-$("hypotheticalAmount").addEventListener("input",function(){userState.hypothetical=$("hypotheticalAmount").value;saveUserState()});
+$("hypotheticalAmount").addEventListener("input",function(){
+ if(userState.hypotheticalBet&&userState.hypotheticalBet.status==="pending"){
+  $("hypotheticalAmount").value=String(userState.hypotheticalBet.amount);
+  return;
+ }
+ userState.hypothetical=$("hypotheticalAmount").value;saveUserState();
+});
+$("stakeForm").addEventListener("submit",function(event){event.preventDefault();lockHypotheticalBet()});
 applyLanguage(lang);
 loadFeed();
+window.addEventListener("focus",function(){loadFeed()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)loadFeed()});
+setInterval(function(){if(!document.hidden)loadFeed()},60000);
 </script>
 </body>
 </html>
