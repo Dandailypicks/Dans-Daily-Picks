@@ -961,6 +961,84 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 }
 </style>
 
+
+<style id="dp-polished-wager-and-mlb-v26">
+/* Refine the lower sport diamond's visual registration and keep its native panel artwork. */
+#guaranteed-panel-visibility .hero-tile.mlb{
+ top:57.6%!important;
+}
+/* A more deliberate editorial type system: refined serif display, clean modern controls. */
+.stake-title,.books-title,.section-title{
+ font-family:"Avenir Next","Montserrat","Segoe UI",sans-serif!important;
+ letter-spacing:.08em!important;
+}
+.stake-title{
+ font-size:14px!important;font-weight:800!important;
+}
+.stake-sub,.stake-note,.stake-status,.books-availability{
+ font-family:"Avenir Next","Segoe UI",sans-serif!important;
+}
+.stake-field{
+ border-color:#d9b86c!important;
+ background:linear-gradient(145deg,#090909,#15110a)!important;
+ box-shadow:inset 0 1px 7px #000b,0 0 0 1px #d9b86c18!important;
+}
+.stake-field input{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:25px!important;font-weight:700!important;
+ letter-spacing:.035em!important;color:#fff0c4!important;
+ font-variant-numeric:lining-nums tabular-nums!important;
+}
+.stake-field input::placeholder{
+ font-family:"Avenir Next","Segoe UI",sans-serif!important;
+ font-size:12px!important;
+}
+#lockBetButton{
+ min-height:50px!important;
+ border:1px solid #fff0b8!important;
+ border-radius:10px!important;
+ background:linear-gradient(110deg,#fff0b4 0%,#f4d47f 18%,#d7ad50 42%,#f9e6a5 58%,#bd8b32 78%,#f4d88b 100%)!important;
+ color:#171006!important;
+ font-family:"Avenir Next","Montserrat","Segoe UI",sans-serif!important;
+ font-size:15px!important;font-weight:950!important;
+ letter-spacing:.24em!important;
+ text-shadow:0 1px 0 #fff9d7!important;
+ box-shadow:inset 0 2px 1px #fff9d9,inset 0 -3px 7px #80591d66,
+            0 4px 0 #79521e,0 8px 20px #000b,0 0 20px #e6bf6255!important;
+ position:relative!important;overflow:hidden!important;
+}
+#lockBetButton:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(112deg,transparent 0%,#fff9d733 28%,#fffde5a8 42%,#fff9d733 55%,transparent 72%);
+ transform:translateX(-115%);
+ animation:dpGoldSheen 4.2s ease-in-out infinite;
+}
+#lockBetButton:hover:not(:disabled){
+ filter:brightness(1.1)!important;
+ box-shadow:inset 0 2px 1px #fff,inset 0 -3px 7px #80591d55,
+            0 4px 0 #79521e,0 9px 24px #000c,0 0 28px #f1d27a88!important;
+}
+#lockBetButton:active:not(:disabled){transform:translateY(2px)!important}
+#lockBetButton.is-locked:after{display:none!important}
+.stake-status{
+ font-family:"Avenir Next","Segoe UI",sans-serif!important;
+ font-size:12px!important;font-weight:850!important;
+ letter-spacing:.045em!important;line-height:1.45!important;
+}
+.stake-status.is-win{
+ font-family:"Avenir Next","Segoe UI",sans-serif!important;
+ font-size:13px!important;font-weight:900!important;
+ letter-spacing:.035em!important;
+}
+@keyframes dpGoldSheen{
+ 0%,28%{transform:translateX(-115%)}
+ 62%,100%{transform:translateX(115%)}
+}
+@media(prefers-reduced-motion:reduce){
+ #lockBetButton:after{animation:none!important;transform:none!important;opacity:.22}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -1053,8 +1131,8 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 const DEFAULT_FEED={roundId:"2026-12-16",picks:[{id:"nba-wizards-plus-11-5-celtics-2026-12-16",league:"NBA",region:"US",sport:"Basketball",matchup:{away:"Washington Wizards",home:"Boston Celtics"},market:"spread",selection:"Washington Wizards",line:"+11.5",scheduledDate:"2026-12-16",status:"published",result:"pending"}]};
 const SPORTS=["NFL","NBA","MLB","NHL"];
 const I18N={
-en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter an amount and press WAGER to follow Dan’s published pick, or choose a team above first to use your own pick.",lockMeIn:"WAGER",lockedIn:"WAGER PLACED",chooseBeforeLock:"Choose one of the teams on the pick card above before placing your wager.",readyToLock:"READY TO WAGER",betWaiting:"WAGER PLACED · WAITING FOR RESULT",betWon:"YOU WOULD HAVE WON",illustrativeReturn:"WITH THIS PICK · ESTIMATED 2× RETURN",betLost:"NO HYPOTHETICAL RETURN THIS TIME",enterAmount:"Enter an amount greater than zero.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking. Any 2× result is illustrative, not a sportsbook quote; actual odds and payouts vary.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
-es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa una cantidad y presiona APOSTAR para seguir el pick de Dan, o elige primero un equipo arriba para usar tu propio pronóstico.",lockMeIn:"APOSTAR",lockedIn:"APUESTA REGISTRADA",chooseBeforeLock:"Primero elige uno de los equipos de la tarjeta para registrar tu apuesta.",readyToLock:"LISTO PARA APOSTAR",betWaiting:"APUESTA REGISTRADA · ESPERANDO EL RESULTADO",betWon:"HABRÍAS GANADO",illustrativeReturn:"CON ESTE PICK · RETORNO ESTIMADO 2×",betLost:"NO HUBIERA HABIDO GANANCIA HIPOTÉTICA",enterAmount:"Ingresa una cantidad mayor que cero.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal. Cualquier resultado 2× es ilustrativo, no una cotización; las cuotas y pagos reales varían.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
+en:{officialCard:"THE CARD",loading:"Loading…",recordTitle:"DAN'S RECORD",correctLegend:"CORRECT",incorrectLegend:"INCORRECT",pendingLegend:"PENDING",stakeQuestion:"How much would you wager?",hypothetical:"(Hypothetical)",stakeSub:"Enter an amount and press WAGER to follow Dan’s published pick, or choose a team above first to use your own pick.",lockMeIn:"WAGER",lockedIn:"WAGER PLACED",chooseBeforeLock:"Choose one of the teams on the pick card above before placing your wager.",readyToLock:"READY TO WAGER",betWaiting:"WAGER PLACED · WAITING FOR RESULT",betWon:"YOU WOULD HAVE WON",withThisPick:"WITH THIS PICK",betLost:"NO HYPOTHETICAL RETURN THIS TIME",enterAmount:"Enter an amount greater than zero.",stakeDisclaimer:"This is not a real-money wager. No money is collected, held, or transferred. Your number is saved only on this device for personal tracking. Any 2× result is illustrative, not a sportsbook quote; actual odds and payouts vary.",bookTitle:"EXTERNAL SPORTSBOOK WEBSITES",bookAvailability:"Only where legally available",bookDisclaimer:"These are independent third-party websites. Availability, age requirements, and legality depend on your location. Dan's Daily Picks does not accept, place, route, or settle wagers.",footer:"DAN'S DAILY PICKS · PREDICTIONS AND PERSONAL SCOREKEEPING ONLY",danPick:"DAN'S PICK",yourPick:"YOUR PICK",choose:"MAKE YOUR PICK",guess:"WHAT'S YOUR GUESS?",locked:"PICK LOCKED",pending:"RESULT PENDING",noPicks:"No picks have been published yet.",correct:"CORRECT",incorrect:"INCORRECT",waiting:"WAITING",line:"LINE",versus:"VS",correctCount:"CORRECT",incorrectCount:"INCORRECT",empty:"—"},
+es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN",correctLegend:"ACIERTO",incorrectLegend:"ERROR",pendingLegend:"PENDIENTE",stakeQuestion:"¿Cuánto apostarías?",hypothetical:"(Hipotético)",stakeSub:"Ingresa una cantidad y presiona APOSTAR para seguir el pick de Dan, o elige primero un equipo arriba para usar tu propio pronóstico.",lockMeIn:"APOSTAR",lockedIn:"APUESTA REGISTRADA",chooseBeforeLock:"Primero elige uno de los equipos de la tarjeta para registrar tu apuesta.",readyToLock:"LISTO PARA APOSTAR",betWaiting:"APUESTA REGISTRADA · ESPERANDO EL RESULTADO",betWon:"HABRÍAS GANADO",withThisPick:"CON ESTE PICK",betLost:"NO HUBIERA HABIDO GANANCIA HIPOTÉTICA",enterAmount:"Ingresa una cantidad mayor que cero.",stakeDisclaimer:"Esto no es una apuesta con dinero real. No se cobra, guarda ni transfiere dinero. El número se guarda solo en este dispositivo para tu registro personal. Cualquier resultado 2× es ilustrativo, no una cotización; las cuotas y pagos reales varían.",bookTitle:"SITIOS EXTERNOS DE APUESTAS",bookAvailability:"Solo donde sea legal",bookDisclaimer:"Estos son sitios web independientes. La disponibilidad, edad requerida y legalidad dependen de tu ubicación. Dan's Daily Picks no acepta, realiza, dirige ni liquida apuestas.",footer:"DAN'S DAILY PICKS · SOLO PREDICCIONES Y REGISTRO PERSONAL",danPick:"PICK DE DAN",yourPick:"TU PICK",choose:"ELIGE UN EQUIPO",guess:"¿CUÁL ES TU PRONÓSTICO?",locked:"PICK BLOQUEADO",pending:"RESULTADO PENDIENTE",noPicks:"Todavía no se han publicado picks.",correct:"ACIERTO",incorrect:"ERROR",waiting:"ESPERANDO",line:"LÍNEA",versus:"VS",correctCount:"ACIERTOS",incorrectCount:"ERRORES",empty:"—"}
 };
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
@@ -1358,7 +1436,7 @@ function renderStake(){
    if(pick&&pick.matchup)message+=" · "+String(pick.matchup.away||"")+" VS "+String(pick.matchup.home||"");
    status.classList.add("is-pending");
  }else if(bet&&bet.status==="won"){
-  message=t("betWon")+" "+formatAmount(bet.finalAmount)+" · "+t("illustrativeReturn")+" · "+(bet.followsDan?"DAN’S PICK":"YOUR PICK");
+  message=t("betWon")+" "+formatAmount(bet.finalAmount)+" "+t("withThisPick");
   status.classList.add("is-win");
  }else if(bet&&bet.status==="lost"){
   message=t("betLost")+" "+formatAmount(bet.finalAmount);
