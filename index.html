@@ -1774,15 +1774,15 @@ es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN
 };
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
-async function playHeroFlipSound(){
+function playHeroFlipSound(){
  try{
   if(!soundEnabled)return;
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();
   const ctx=heroAudioContext;
-  if(ctx.state==="suspended")await ctx.resume();
-  if(ctx.state!=="running")return;
+  if(ctx.state==="suspended")ctx.resume().catch(function(){});
+  // Schedule immediately in the click gesture; waiting for resume can lose iOS Safari activation.
   const start=ctx.currentTime+.012;
   const master=ctx.createGain();
   master.gain.setValueAtTime(.58,start);
@@ -1835,6 +1835,17 @@ async function playHeroFlipSound(){
   }
   let flipped=tile.classList.contains("is-flipped");
   tile.setAttribute("aria-pressed",flipped?"true":"false");
+  tile.addEventListener("pointerdown",function(){
+   if(!soundEnabled)return;
+   try{
+    const AudioCtor=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtor)return;
+    heroAudioContext=heroAudioContext||new AudioCtor();
+    if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});
+    soundReady=true;
+    updateSoundButton();
+   }catch(e){/* The click handler still attempts playback if audio is available. */}
+  },{passive:true});
   tile.addEventListener("click",function(){
    if(!inner)return;
    flipped=!flipped;
