@@ -2360,6 +2360,86 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-face{
   }
 }
 </style>
+
+<style id="dp-card-flip-and-diamond-registration-v42">
+/* The gold D artwork is the fixed outer reference. Scale only the four-square
+   overlay, centered inside the D's opening; never scale or fade the D itself. */
+html body .wrap main #dp-identity-stage .diamond-object{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;height:100%!important;
+  transform:scale(.92)!important;
+  -webkit-transform:scale(.92)!important;
+  transform-origin:50% 50%!important;
+  -webkit-transform-origin:50% 50%!important;
+}
+/* Four equal panel boxes, registered symmetrically to the original emblem artwork. */
+html body .wrap main #dp-identity-stage .hero-tile.nfl{
+  left:30.3216%!important;top:1.497%!important;
+  width:39.2037%!important;height:38.3234%!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.nhl{
+  left:10.7198%!important;top:20.6587%!important;
+  width:39.2037%!important;height:38.3234%!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.nba{
+  left:49.9234%!important;top:20.6587%!important;
+  width:39.2037%!important;height:38.3234%!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.mlb{
+  left:30.3216%!important;top:58.982%!important;
+  width:39.2037%!important;height:38.3234%!important;
+}
+/* Genuine two-sided playing-card flip: no crossfade, opacity, or face fade.
+   Keep both faces mounted; hide only their reverse sides with 3-D backface culling. */
+html body .wrap main #dp-identity-stage .hero-tile{
+  perspective:1200px!important;-webkit-perspective:1200px!important;
+  perspective-origin:50% 50%!important;
+  overflow:visible!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+  position:absolute!important;inset:0!important;
+  transform:rotateY(0deg) translateZ(0)!important;
+  -webkit-transform:rotateY(0deg) translateZ(0)!important;
+  transform-style:preserve-3d!important;
+  -webkit-transform-style:preserve-3d!important;
+  transition:transform .95s cubic-bezier(.22,.72,.22,1)!important;
+  -webkit-transition:-webkit-transform .95s cubic-bezier(.22,.72,.22,1)!important;
+  will-change:transform!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg) translateZ(0)!important;
+  -webkit-transform:rotateY(180deg) translateZ(0)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face{
+  position:absolute!important;inset:0!important;
+  opacity:1!important;visibility:visible!important;
+  transition:none!important;-webkit-transition:none!important;
+  animation:none!important;-webkit-animation:none!important;
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+  pointer-events:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front{
+  transform:rotateY(0deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(0deg) translateZ(1px)!important;
+  filter:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-back{
+  transform:rotateY(180deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+  filter:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .hero-tile .tile-back{
+  opacity:1!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+  transition:none!important;-webkit-transition:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
