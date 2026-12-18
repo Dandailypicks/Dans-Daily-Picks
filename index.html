@@ -1788,6 +1788,88 @@ html body .wrap main section.intro-stage .diamond-object-wrap>.diamond-object>bu
 }
 </style>
 
+
+<style id="dp-fit-d-frame-and-readable-picks-v36">
+/* Fit the complete gold D within the viewport while giving its inner diamond breathing room. */
+html body .wrap main section.intro-stage{
+  height:min(82svh,760px)!important;
+  min-height:400px!important;
+  overflow:hidden!important;
+  padding:12px 0!important;
+  box-sizing:border-box!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap{
+  width:min(72vw,48svh,500px)!important;
+  max-width:min(72vw,48svh,500px)!important;
+  height:auto!important;
+  aspect-ratio:1/1!important;
+  flex:none!important;
+  margin:auto!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object{
+  width:100%!important;height:100%!important;
+}
+/* Reduce the 2x2 panel group to 80% of the D, centered on the emblem. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile{
+  width:40%!important;height:40%!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile.nfl{
+  left:10%!important;top:10%!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile.nba{
+  left:50%!important;top:10%!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile.nhl{
+  left:10%!important;top:50%!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile.mlb{
+  left:50%!important;top:50%!important;
+}
+/* Larger, clearer pick information on the reverse of each square. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-back-content{
+  width:94%!important;max-width:94%!important;gap:7px!important;padding:0 1%!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-league{
+  font-size:clamp(11px,2.2vw,16px)!important;
+  line-height:1.15!important;letter-spacing:.09em!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-pick{
+  font-size:clamp(15px,3.2vw,25px)!important;
+  line-height:1.12!important;font-weight:800!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-market,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-state{
+  font-size:clamp(9px,1.8vw,13px)!important;
+  line-height:1.2!important;letter-spacing:.045em!important;
+}
+@media(max-width:600px){
+  html body .wrap main section.intro-stage{
+    height:min(78svh,680px)!important;min-height:380px!important;
+  }
+  html body .wrap main section.intro-stage div.diamond-object-wrap{
+    width:min(72vw,46svh,420px)!important;
+    max-width:min(72vw,46svh,420px)!important;
+  }
+  html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-back-content{
+    gap:5px!important;
+  }
+  html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-pick{
+    font-size:clamp(14px,3.8vw,21px)!important;
+  }
+  html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-league{
+    font-size:clamp(10px,2.7vw,14px)!important;
+  }
+  html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-market,
+  html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .tile-state{
+    font-size:clamp(8px,2.2vw,11px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body .wrap main section.intro-stage div.diamond-object-wrap{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
