@@ -434,6 +434,13 @@ footer{color:#85785e}
 }
 .hero-tile.is-flipped{cursor:pointer!important}
 
+
+/* All-time record: full-history W-L-P and transparent win-rate breakdown. */
+.record-row{grid-template-columns:62px 58px minmax(0,1fr)}
+.record-row:first-child{padding-bottom:9px;margin-bottom:2px;border-bottom:1px solid #c8a05245}
+.record-row:first-child .record-league,.record-row:first-child .record-number{color:var(--gold2);font-weight:1000}
+.record-detail{display:flex;justify-content:space-between;gap:8px;color:#bcb6a7;font-size:8px;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.record-row{grid-template-columns:55px 52px minmax(0,1fr)}.record-detail{font-size:7px}}
 </style>
 
 <style id="three-dimensional-diamond-refinement">
@@ -2033,15 +2040,30 @@ function renderPicks(){
  });
 }
 function renderRecord(){
- const rows=SPORTS.map(function(sport){
-  const items=(feed.picks||[]).filter(function(p){return String(p.league||"").toUpperCase()===sport}).slice(-4);
-  const correct=items.filter(p=>resultOf(p)==="correct").length;
-  const incorrect=items.filter(p=>resultOf(p)==="incorrect").length;
-  const slots=items.map(function(p){return '<span class="meter-slot '+resultOf(p)+'" title="'+esc(sport+": "+resultOf(p))+'"></span>'}).join("");
-  const blanks=new Array(Math.max(0,4-items.length)).fill('<span class="meter-slot"></span>').join("");
-  return '<div class="record-row"><div class="record-league">'+sport+'</div><div class="record-number">'+correct+'-'+incorrect+'</div><div class="meter">'+slots+blanks+'</div></div>';
- }).join("");
- $("recordRows").innerHTML=rows;
+ const picks=(feed.picks||[]).filter(function(p){
+  const state=String(p.status||"published").toLowerCase();
+  return !["draft","inactive","cancelled","canceled","void","unpublished"].includes(state);
+ });
+ function tally(items){
+  return items.reduce(function(a,p){
+   const r=resultOf(p);
+   if(r==="correct")a.wins++;
+   else if(r==="incorrect")a.losses++;
+   else if(r==="push")a.pushes++;
+   else a.pending++;
+   return a;
+  },{wins:0,losses:0,pushes:0,pending:0});
+ }
+ function row(label,items){
+  const t=tally(items),graded=t.wins+t.losses;
+  const rate=graded?Math.round(t.wins/graded*100):null;
+  return '<div class="record-row"><div class="record-league">'+esc(label)+'</div><div class="record-number">'+t.wins+'-'+t.losses+'-'+t.pushes+'</div><div class="record-detail"><span>'+t.pending+' '+(lang==="es"?"PEND.":"PENDING")+'</span><span>'+(rate===null?"—":rate+"% "+(lang==="es"?"ACIERTOS":"WIN RATE"))+'</span></div></div>';
+ }
+ const rows=SPORTS.map(function(sport){return row(sport,picks.filter(function(p){return String(p.league||p.sport||"").toUpperCase()===sport}))}).join("");
+ $("recordRows").innerHTML=row(lang==="es"?"TOTAL":"OVERALL",picks)+rows;
+ const total=tally(picks);
+ $("totalCorrect").textContent=total.wins+" "+t("correctCount");
+ $("totalIncorrect").textContent=total.losses+" "+t("incorrectCount");
 }
 function applyLanguage(next){
  lang=next;localStorage.setItem(STORE+"_lang",lang);document.documentElement.lang=lang;
