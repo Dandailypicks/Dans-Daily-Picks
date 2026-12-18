@@ -1595,26 +1595,21 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
 </style>
 
 <style id="dp-final-flip-artwork-and-sound-fix">
-/* Keep the artwork on the rotating front face, not on the stationary button. */
+/* Each league face uses its exact section of the original D emblem artwork. */
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile{
  background-image:none!important;
 }
-html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nfl span.tile-front{
- background-image:url('assets/diamond-nfl.png')!important;
- background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
-}
-html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nhl span.tile-front{
- background-image:url('assets/diamond-nhl.png')!important;
- background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
-}
-html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nba span.tile-front{
- background-image:url('assets/diamond-nba.png')!important;
- background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
-}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nfl span.tile-front,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nba span.tile-front,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nhl span.tile-front,
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.mlb span.tile-front{
- background-image:url('assets/diamond-mlb.png')!important;
+ background-color:#09170f!important;
  background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
 }
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nfl span.tile-front{background-image:url('assets/diamond-panel-nfl.svg')!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nba span.tile-front{background-image:url('assets/diamond-panel-nba.svg')!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nhl span.tile-front{background-image:url('assets/diamond-panel-nhl.svg')!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.mlb span.tile-front{background-image:url('assets/diamond-panel-mlb.svg')!important}
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front{
  opacity:1!important;visibility:visible!important;
  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
@@ -1623,8 +1618,9 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  opacity:1!important;visibility:visible!important;
  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
 }
-html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front img{
- display:none!important;
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front img{display:none!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front:after{
+ content:none!important;display:none!important;
 }
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
  transform:rotateY(0deg) translateZ(8px)!important;
