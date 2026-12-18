@@ -1477,6 +1477,52 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .h
 }
 </style>
 
+
+<style id="dp-full-emblem-3d">
+/* Give the complete original D silhouette a machined, dimensional gold body.
+   The existing center diamond artwork and four interactive league faces remain untouched. */
+.intro-stage{
+ perspective:1800px;
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(202,160,82,.16),transparent 48%),
+  #030303!important;
+}
+.diamond-object-wrap{
+ perspective:1800px;
+ transform-style:preserve-3d;
+}
+.diamond-object{
+ transform-style:preserve-3d;
+ filter:drop-shadow(0 28px 28px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(200,160,82,.13))!important;
+}
+.diamond-base{
+ transform:translateZ(-10px)!important;
+ filter:
+  drop-shadow(0 -1px 0 #fff0bd)
+  drop-shadow(0 2px 0 #f0d18a)
+  drop-shadow(0 4px 0 #bd9147)
+  drop-shadow(0 7px 0 #78521f)
+  drop-shadow(0 10px 0 #3d2a11)
+  drop-shadow(0 15px 12px #000e)
+  drop-shadow(0 0 17px #d5ae5d35)!important;
+}
+.hero-tile .tile-front img{
+ filter:
+  drop-shadow(0 1px 0 #fff0c4)
+  drop-shadow(0 3px 0 #d9b66d)
+  drop-shadow(0 5px 0 #75501d)
+  drop-shadow(0 9px 7px #000d)
+  drop-shadow(0 0 9px #d5ae5d35)!important;
+}
+@keyframes emblemFloat3D{
+ 0%,100%{transform:translate3d(0,0,0) rotateX(1.5deg) rotateY(-2deg) rotateZ(-.2deg)}
+ 50%{transform:translate3d(0,-15px,22px) rotateX(-1.3deg) rotateY(2deg) rotateZ(.2deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .diamond-object{animation:none!important;transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
