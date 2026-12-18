@@ -3575,3 +3575,37 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
 }
 /* Preserve the close four-square registration from the previous adjustment. */
 </style>
+
+
+<style id="dp-cutout-floating-d-v52">
+/* The emblem artwork contains black pixels around the gold D. Screen-blend
+   those pixels away so the D itself floats on the page, without a backing plate. */
+html body .wrap main #dp-identity-stage img.d-frame-art{
+  background:transparent!important;
+  background-color:transparent!important;
+  mix-blend-mode:screen!important;
+  -webkit-mix-blend-mode:screen!important;
+  filter:
+    drop-shadow(0 1px 0 #fff0bd70)
+    drop-shadow(0 3px 2px #c69b4e80)
+    drop-shadow(0 12px 13px #000d)
+    drop-shadow(0 0 16px #d5ae5d42)!important;
+}
+/* Keep the four interactive gold squares centered as one compact diamond. */
+html body .wrap main #dp-identity-stage .diamond-object{
+  background:transparent!important;
+  transform:scale(.92)!important;
+  -webkit-transform:scale(.92)!important;
+  transform-origin:50% 50%!important;
+  -webkit-transform-origin:50% 50%!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  mix-blend-mode:screen!important;
+  -webkit-mix-blend-mode:screen!important;
+}
+</style>
