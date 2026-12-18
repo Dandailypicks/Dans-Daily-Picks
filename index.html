@@ -1841,25 +1841,40 @@ async function playHeroFlipSound(){
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   const inner=tile.querySelector(".tile-inner");
-  if(inner){
-   inner.style.setProperty("transform-style","preserve-3d","important");
-   inner.style.setProperty("animation","none","important");
-  }
+  if(!inner)return;
+
+  /* Use an ever-increasing angle: 0→180→360→540.
+     Both taps therefore rotate in the same physical direction instead of
+     the second tap reversing the first animation. Inline important styles
+     take precedence over the legacy flip overrides elsewhere in this file. */
+  let rotation=0;
   let flipped=tile.classList.contains("is-flipped");
+  if(flipped)rotation=180;
+
+  inner.style.setProperty("transform-style","preserve-3d","important");
+  inner.style.setProperty("-webkit-transform-style","preserve-3d","important");
+  inner.style.setProperty("animation","none","important");
+  inner.style.setProperty("-webkit-animation","none","important");
+  inner.style.setProperty("transition","transform 1.28s cubic-bezier(.2,.72,.18,1)","important");
+  inner.style.setProperty("-webkit-transition","-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)","important");
+  inner.style.setProperty("transform","rotateY("+rotation+"deg) translateZ(8px)","important");
+  inner.style.setProperty("-webkit-transform","rotateY("+rotation+"deg) translateZ(8px)","important");
+
   tile.setAttribute("aria-pressed",flipped?"true":"false");
-tile.addEventListener("click",function(){
-    if(!inner)return;
-    const next=!tile.classList.contains("is-flipped");
-    tile.classList.toggle("is-flipped",next);
-    flipped=next;
-    tile.setAttribute("aria-pressed",next?"true":"false");
-    tile.setAttribute("aria-label",next
-     ?tile.dataset.league+" diamond revealed. Tap to flip back."
-     :"Flip the "+tile.dataset.league+" diamond");
-    playHeroFlipSound();
-   });
+  tile.addEventListener("click",function(){
+   rotation+=180;
+   flipped=!flipped;
+   tile.classList.toggle("is-flipped",flipped);
+   inner.style.setProperty("transform","rotateY("+rotation+"deg) translateZ(8px)","important");
+   inner.style.setProperty("-webkit-transform","rotateY("+rotation+"deg) translateZ(8px)","important");
+   tile.setAttribute("aria-pressed",flipped?"true":"false");
+   tile.setAttribute("aria-label",flipped
+    ?tile.dataset.league+" diamond revealed. Tap to flip back."
+    :"Flip the "+tile.dataset.league+" diamond");
+   playHeroFlipSound();
+  });
  });
-})();
+})();;
 let lang=localStorage.getItem(STORE+"_lang")||"en";
 let feed=DEFAULT_FEED;
 let feedLoaded=false;
