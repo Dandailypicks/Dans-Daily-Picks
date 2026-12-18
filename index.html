@@ -1355,6 +1355,104 @@ html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-obj
 }
 </style>
 
+
+<style id="dp-restore-artwork-and-flips-v32">
+/* Preserve the approved four-panel diamond silhouette; restore the real art and flip faces. */
+html body .wrap main section.intro-stage div.diamond-object-wrap{
+ width:min(88vw,62svh,620px)!important;max-width:620px!important;
+ height:auto!important;aspect-ratio:1/1!important;display:block!important;
+ flex:none!important;overflow:visible!important;animation:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object{
+ position:relative!important;display:block!important;width:100%!important;height:100%!important;
+ aspect-ratio:1/1!important;overflow:visible!important;transform:rotate(45deg)!important;
+ transform-origin:center center!important;animation:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>img.diamond-base{
+ display:block!important;visibility:visible!important;opacity:.62!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;z-index:0!important;transform:translateZ(-2px)!important;
+ mix-blend-mode:screen!important;pointer-events:none!important;
+ filter:drop-shadow(0 3px 7px #000b) saturate(1.08)!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>div.stark-hud{
+ display:block!important;visibility:visible!important;opacity:.5!important;
+ position:absolute!important;inset:-8%!important;z-index:12!important;pointer-events:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>button.hero-tile{
+ position:absolute!important;box-sizing:border-box!important;display:block!important;
+ width:50%!important;height:50%!important;min-width:0!important;min-height:0!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
+ border:1.5px solid #d9b86c!important;border-radius:0!important;
+ clip-path:none!important;-webkit-clip-path:none!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#173b2a,#07140d)!important;
+ transform:none!important;z-index:5!important;perspective:1400px!important;
+ transform-style:preserve-3d!important;pointer-events:auto!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>button.hero-tile.nfl{left:0!important;top:0!important}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>button.hero-tile.nba{left:50%!important;top:0!important}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>button.hero-tile.nhl{left:0!important;top:50%!important}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>button.hero-tile.mlb{left:50%!important;top:50%!important}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-inner{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;transform-style:preserve-3d!important;
+ transition:transform .82s cubic-bezier(.2,.78,.18,1)!important;
+ animation:none!important;will-change:transform!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile.is-flipped span.tile-inner{
+ transform:rotateY(180deg)!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-face{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ clip-path:none!important;-webkit-clip-path:none!important;overflow:hidden!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+ opacity:1!important;visibility:visible!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-front{
+ transform:translateZ(1px)!important;background:#09170f!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-front img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;object-fit:fill!important;
+ clip-path:none!important;-webkit-clip-path:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-back{
+ transform:rotateY(180deg) translateZ(1px)!important;
+ background:radial-gradient(ellipse at 50% 45%,#27321f 0%,#0b120c 70%,#050806 100%)!important;
+ padding:9%!important;clip-path:none!important;-webkit-clip-path:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-back:before{
+ content:""!important;display:block!important;position:absolute!important;inset:5%!important;
+ border:1px solid #d9b86c!important;background:linear-gradient(145deg,#ffffff0c,#0000 55%,#d9b86c12)!important;
+ clip-path:none!important;-webkit-clip-path:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-back-content{
+ position:relative!important;z-index:2!important;width:86%!important;max-width:86%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;text-align:center!important;
+ transform:none!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile:not(.is-flipped) span.tile-back{
+ opacity:0!important;visibility:hidden!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile.is-flipped span.tile-front{
+ opacity:0!important;visibility:hidden!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile.is-flipped span.tile-back{
+ opacity:1!important;visibility:visible!important;
+}
+@media(max-width:600px){
+ html body .wrap main section.intro-stage div.diamond-object-wrap{width:min(88vw,62svh)!important}
+ html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile{border-width:1px!important}
+ html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile .tile-pick{font-size:clamp(10px,2.5vw,15px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-inner{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
