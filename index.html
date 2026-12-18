@@ -3151,3 +3151,30 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-face{
   opacity:1!important;visibility:visible!important;
 }
 </style>
+
+
+<style id="dp-use-original-emblem-artwork-v44">
+/* The fixed emblem image already contains the complete four-square artwork.
+   The separate panel PNGs were introducing opaque black diagonal wedges on
+   iOS Safari. Keep the interactive flip buttons, but let the original emblem
+   supply the front artwork; the reverse faces remain fully functional. */
+html body .wrap main #dp-identity-stage .hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img {
+  background:transparent!important;
+  background-image:none!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  box-shadow:none!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front:before,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front:after {
+  content:none!important;
+  display:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face.tile-back {
+  opacity:1!important;
+  visibility:visible!important;
+}
+</style>
