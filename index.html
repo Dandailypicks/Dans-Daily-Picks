@@ -1556,6 +1556,19 @@ html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-obj
 }
 </style>
 
+
+<style id="dp-clean-cut-smoother-flip-v1">
+/* The approved 7A-1 flip: slow, continuous rotation without changing tile geometry. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ will-change:transform!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+  transition:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1661,64 +1674,73 @@ async function playHeroFlipSound(){
   const ctx=heroAudioContext;
   if(ctx.state==="suspended")await ctx.resume();
   if(ctx.state!=="running")return;
-  const now=ctx.currentTime+.008;
+  const start=ctx.currentTime+.015;
   const master=ctx.createGain();
-  master.gain.setValueAtTime(.58,now);
-  master.gain.exponentialRampToValueAtTime(.0001,now+.42);
+  master.gain.setValueAtTime(.72,start);
+  master.gain.setValueAtTime(.72,start+.78);
+  master.gain.exponentialRampToValueAtTime(.0001,start+1.08);
   master.connect(ctx.destination);
 
-  // PRECISION GOLD FLIP: a quiet mechanical catch, a bright metallic shimmer,
-  // and a warm low note as the diamond settles into place.
+  // 7A-1 CLEAN CUT: a smooth, rising air-cut sweep followed by one crisp lock.
+  const duration=.88;
+  const length=Math.floor(ctx.sampleRate*duration);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+   const x=i/length;
+   const envelope=Math.max(0,Math.min(1,x/.12,(1-x)/.19));
+   data[i]=(Math.random()*2-1)*envelope;
+  }
+  const source=ctx.createBufferSource();
+  const sweepFilter=ctx.createBiquadFilter();
+  const sweepGain=ctx.createGain();
+  source.buffer=buffer;
+  sweepFilter.type="bandpass";
+  sweepFilter.Q.setValueAtTime(1.1,start);
+  sweepFilter.frequency.setValueAtTime(230,start);
+  sweepFilter.frequency.exponentialRampToValueAtTime(4100,start+.62);
+  sweepFilter.frequency.exponentialRampToValueAtTime(500,start+duration);
+  sweepGain.gain.setValueAtTime(.0001,start);
+  sweepGain.gain.linearRampToValueAtTime(.22,start+.25);
+  sweepGain.gain.setValueAtTime(.14,start+.57);
+  sweepGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  source.connect(sweepFilter);
+  sweepFilter.connect(sweepGain);
+  sweepGain.connect(master);
+  source.start(start);
+  source.stop(start+duration);
+
+  const lockAt=start+.82;
+  const body=ctx.createOscillator();
+  const bodyGain=ctx.createGain();
+  body.type="sine";
+  body.frequency.setValueAtTime(105,lockAt);
+  body.frequency.exponentialRampToValueAtTime(42,lockAt+.11);
+  bodyGain.gain.setValueAtTime(.0001,lockAt);
+  bodyGain.gain.exponentialRampToValueAtTime(.19,lockAt+.006);
+  bodyGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.16);
+  body.connect(bodyGain);
+  bodyGain.connect(master);
+  body.start(lockAt);
+  body.stop(lockAt+.17);
+
   const click=ctx.createOscillator();
   const clickFilter=ctx.createBiquadFilter();
   const clickGain=ctx.createGain();
   click.type="triangle";
-  click.frequency.setValueAtTime(1450,now);
-  click.frequency.exponentialRampToValueAtTime(620,now+.045);
+  click.frequency.setValueAtTime(1800,lockAt);
+  click.frequency.exponentialRampToValueAtTime(550,lockAt+.03);
   clickFilter.type="highpass";
-  clickFilter.frequency.setValueAtTime(780,now);
-  clickGain.gain.setValueAtTime(.0001,now);
-  clickGain.gain.exponentialRampToValueAtTime(.12,now+.003);
-  clickGain.gain.exponentialRampToValueAtTime(.0001,now+.055);
-  click.connect(clickFilter);clickFilter.connect(clickGain);clickGain.connect(master);
-  click.start(now);click.stop(now+.06);
-
-  const shimmer=ctx.createOscillator();
-  const shimmerGain=ctx.createGain();
-  shimmer.type="sine";
-  shimmer.frequency.setValueAtTime(1046.5,now+.035);
-  shimmer.frequency.exponentialRampToValueAtTime(1568,now+.105);
-  shimmer.frequency.exponentialRampToValueAtTime(1174.7,now+.29);
-  shimmerGain.gain.setValueAtTime(.0001,now+.03);
-  shimmerGain.gain.exponentialRampToValueAtTime(.095,now+.075);
-  shimmerGain.gain.exponentialRampToValueAtTime(.0001,now+.34);
-  shimmer.connect(shimmerGain);shimmerGain.connect(master);
-  shimmer.start(now+.03);shimmer.stop(now+.35);
-
-  const overtone=ctx.createOscillator();
-  const overtoneGain=ctx.createGain();
-  overtone.type="sine";
-  overtone.frequency.setValueAtTime(2093,now+.045);
-  overtone.frequency.exponentialRampToValueAtTime(2349.3,now+.12);
-  overtoneGain.gain.setValueAtTime(.0001,now+.04);
-  overtoneGain.gain.exponentialRampToValueAtTime(.026,now+.085);
-  overtoneGain.gain.exponentialRampToValueAtTime(.0001,now+.27);
-  overtone.connect(overtoneGain);overtoneGain.connect(master);
-  overtone.start(now+.04);overtone.stop(now+.28);
-
-  const settle=ctx.createOscillator();
-  const settleFilter=ctx.createBiquadFilter();
-  const settleGain=ctx.createGain();
-  settle.type="sine";
-  settle.frequency.setValueAtTime(118,now+.16);
-  settle.frequency.exponentialRampToValueAtTime(72,now+.34);
-  settleFilter.type="lowpass";settleFilter.frequency.setValueAtTime(260,now+.16);
-  settleGain.gain.setValueAtTime(.0001,now+.15);
-  settleGain.gain.exponentialRampToValueAtTime(.10,now+.19);
-  settleGain.gain.exponentialRampToValueAtTime(.0001,now+.39);
-  settle.connect(settleFilter);settleFilter.connect(settleGain);settleGain.connect(master);
-  settle.start(now+.15);settle.stop(now+.40);
- }catch(e){/* Optional sound; the diamond flip remains functional without audio. */}
+  clickFilter.frequency.setValueAtTime(900,lockAt);
+  clickGain.gain.setValueAtTime(.0001,lockAt);
+  clickGain.gain.exponentialRampToValueAtTime(.085,lockAt+.002);
+  clickGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.052);
+  click.connect(clickFilter);
+  clickFilter.connect(clickGain);
+  clickGain.connect(master);
+  click.start(lockAt);
+  click.stop(lockAt+.06);
+ }catch(e){/* Sound is optional; tile flipping remains functional if audio is unavailable. */}
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
