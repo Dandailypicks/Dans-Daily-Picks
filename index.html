@@ -3118,3 +3118,36 @@ setInterval(function(){if(!document.hidden)loadFeed()},60000);
 </script>
 </body>
 </html>
+
+<style id="dp-fill-panel-artwork-v43">
+/* Fill the dark/transparent holes in the four front panels. The D frame remains
+   untouched; each diamond-shaped face gets a continuous deep-green/gold base
+   underneath its original panel artwork. */
+html body .wrap main #dp-identity-stage .diamond-object{
+  background:transparent!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile{
+  background:linear-gradient(145deg,#d7b76e 0%,#8c642d 7%,#123b29 12%,#07170f 76%,#c49a4d 100%)!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front{
+  display:block!important;
+  opacity:1!important;visibility:visible!important;
+  background:linear-gradient(145deg,#173f2c 0%,#0b2619 54%,#07170f 100%)!important;
+  clip-path:inherit!important;-webkit-clip-path:inherit!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front:before,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front:after{
+  content:none!important;display:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:fill!important;opacity:1!important;visibility:visible!important;
+  mix-blend-mode:normal!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face{
+  opacity:1!important;visibility:visible!important;
+}
+</style>
