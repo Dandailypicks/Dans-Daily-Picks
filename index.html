@@ -1184,6 +1184,23 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 }
 </style>
 
+
+<style id="dp-final-mlb-grid-lock-v29">
+/* Keep MLB exactly the same square size and grid alignment as the other panels. */
+.intro-stage .diamond-object{position:relative!important;aspect-ratio:1!important;transform:rotate(45deg)!important;transform-origin:50% 50%!important}
+.intro-stage .diamond-object .hero-tile{
+ box-sizing:border-box!important;width:50%!important;height:50%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;border-radius:0!important;
+}
+.intro-stage .diamond-object .hero-tile.nfl{left:0!important;top:0!important;right:auto!important;bottom:auto!important}
+.intro-stage .diamond-object .hero-tile.nhl{left:0!important;top:50%!important;right:auto!important;bottom:auto!important}
+.intro-stage .diamond-object .hero-tile.nba{left:50%!important;top:0!important;right:auto!important;bottom:auto!important}
+.intro-stage .diamond-object .hero-tile.mlb{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:50%!important;height:50%!important}
+.intro-stage .diamond-object .hero-tile.mlb .tile-inner,
+.intro-stage .diamond-object .hero-tile.mlb .tile-front,
+.intro-stage .diamond-object .hero-tile.mlb .tile-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1758,7 +1775,35 @@ async function loadFeed(){
  if(official.unavailable&&official.checked>0) $("feedStatus").textContent="ESPN UNAVAILABLE · RETRYING";
  else if(official.checked>0) $("feedStatus").textContent="PICKS + ESPN SCORES UPDATED";
 }
-$("soundToggle").addEventListener("click",function(){if(!soundReady){soundReady=true;soundEnabled=true;localStorage.setItem(STORE+"_sound","on");const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}}else{soundEnabled=!soundEnabled;localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");if(soundEnabled&&heroAudioContext&&heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(soundEnabled&&pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}});
+async function playSoundTest(){
+ const AudioCtor=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtor)throw new Error("Web Audio is not supported.");
+ heroAudioContext=heroAudioContext||new AudioCtor();
+ const ctx=heroAudioContext;
+ const resume=ctx.state==="suspended"?ctx.resume():Promise.resolve();
+ const master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);
+ [660,880].forEach(function(frequency,index){
+  const start=ctx.currentTime+.035+index*.19;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(frequency,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.linearRampToValueAtTime(.7,start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
+  osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+.16);
+ });
+ await resume;
+ if(ctx.state!=="running")throw new Error("Audio context did not start.");
+}
+$("soundToggle").addEventListener("click",async function(){
+ if(!soundReady){soundReady=true;soundEnabled=true;}
+ else{soundEnabled=!soundEnabled;}
+ localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");
+ if(soundEnabled){
+  try{await playSoundTest();updateSoundButton();}
+  catch(error){soundReady=false;const button=$("soundToggle");if(button)button.textContent="SOUND BLOCKED · TAP AGAIN";return;}
+  if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}
+ }else{updateSoundButton();}
+});
 document.addEventListener("pointerdown",function(event){if(event.target&&event.target.closest&&event.target.closest("#soundToggle"))return;if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
