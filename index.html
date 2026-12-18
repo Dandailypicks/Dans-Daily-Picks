@@ -1695,6 +1695,20 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  pointer-events:auto!important;
 }
 </style>
+
+<style id="dp-single-source-flip-final">
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile{pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ transform:rotateY(0deg) translateZ(8px)!important;-webkit-transform:rotateY(0deg) translateZ(8px)!important;
+ transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+ transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;-webkit-transition:-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ animation:none!important;-webkit-animation:none!important
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-inner{transform:rotateY(180deg) translateZ(8px)!important;-webkit-transform:rotateY(180deg) translateZ(8px)!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-face{opacity:1!important;visibility:visible!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;pointer-events:none!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front{transform:translateZ(1px)!important;-webkit-transform:translateZ(1px)!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-back{transform:rotateY(180deg) translateZ(1px)!important;-webkit-transform:rotateY(180deg) translateZ(1px)!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1792,57 +1806,40 @@ es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN
 };
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
-function playHeroFlipSound(){
+async function playHeroFlipSound(){
  try{
   if(!soundEnabled)return;
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();
   const ctx=heroAudioContext;
-  if(ctx.state==="suspended")ctx.resume().catch(function(){});
-  // Schedule immediately in the click gesture; waiting for resume can lose iOS Safari activation.
-  const start=ctx.currentTime+.012;
-  const master=ctx.createGain();
-  master.gain.setValueAtTime(.58,start);
-  master.gain.setValueAtTime(.58,start+.34);
-  master.gain.exponentialRampToValueAtTime(.0001,start+.58);
+  if(ctx.state!=="running")await ctx.resume();
+  if(ctx.state!=="running")return;
+  const start=ctx.currentTime+.018,master=ctx.createGain();
+  master.gain.setValueAtTime(.0001,start);
+  master.gain.linearRampToValueAtTime(.46,start+.025);
+  master.gain.setValueAtTime(.46,start+.32);
+  master.gain.exponentialRampToValueAtTime(.0001,start+.56);
   master.connect(ctx.destination);
-  // 7A-1 Clean Cut: one short, smooth rising air sweep and a crisp mechanical catch.
-  const duration=.43,length=Math.floor(ctx.sampleRate*duration);
+  const duration=.40,length=Math.floor(ctx.sampleRate*duration);
   const buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
-  for(let i=0;i<length;i++){
-   const x=i/length;
-   const envelope=Math.max(0,Math.min(1,x/.10,(1-x)/.15));
-   samples[i]=(Math.random()*2-1)*envelope;
-  }
+  for(let i=0;i<length;i++){const x=i/length;samples[i]=(Math.random()*2-1)*Math.max(0,Math.min(1,x/.09,(1-x)/.14));}
   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),noiseGain=ctx.createGain();
-  noise.buffer=buffer;filter.type="bandpass";filter.Q.value=1.15;
-  filter.frequency.setValueAtTime(320,start);
-  filter.frequency.exponentialRampToValueAtTime(3600,start+.29);
-  filter.frequency.exponentialRampToValueAtTime(850,start+duration);
-  noiseGain.gain.setValueAtTime(.0001,start);
-  noiseGain.gain.linearRampToValueAtTime(.17,start+.17);
-  noiseGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);
-  noise.start(start);noise.stop(start+duration);
-  const hit=start+.36;
-  const osc=ctx.createOscillator(),tone=ctx.createGain();
-  osc.type="sine";osc.frequency.setValueAtTime(118,hit);
-  osc.frequency.exponentialRampToValueAtTime(52,hit+.085);
-  tone.gain.setValueAtTime(.0001,hit);
-  tone.gain.linearRampToValueAtTime(.13,hit+.006);
-  tone.gain.exponentialRampToValueAtTime(.0001,hit+.12);
-  osc.connect(tone);tone.connect(master);osc.start(hit);osc.stop(hit+.13);
+  noise.buffer=buffer;filter.type="bandpass";filter.Q.value=1.05;
+  filter.frequency.setValueAtTime(360,start);filter.frequency.exponentialRampToValueAtTime(3100,start+.27);filter.frequency.exponentialRampToValueAtTime(900,start+duration);
+  noiseGain.gain.setValueAtTime(.0001,start);noiseGain.gain.linearRampToValueAtTime(.13,start+.16);noiseGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);noise.start(start);noise.stop(start+duration);
+  const hit=start+.33,osc=ctx.createOscillator(),tone=ctx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(112,hit);osc.frequency.exponentialRampToValueAtTime(58,hit+.085);
+  tone.gain.setValueAtTime(.0001,hit);tone.gain.linearRampToValueAtTime(.095,hit+.006);tone.gain.exponentialRampToValueAtTime(.0001,hit+.11);
+  osc.connect(tone);tone.connect(master);osc.start(hit);osc.stop(hit+.12);
   const tick=ctx.createOscillator(),tickFilter=ctx.createBiquadFilter(),tickGain=ctx.createGain();
-  tick.type="triangle";tick.frequency.setValueAtTime(1650,hit);
-  tick.frequency.exponentialRampToValueAtTime(620,hit+.025);
-  tickFilter.type="highpass";tickFilter.frequency.value=950;
-  tickGain.gain.setValueAtTime(.0001,hit);
-  tickGain.gain.linearRampToValueAtTime(.055,hit+.003);
-  tickGain.gain.exponentialRampToValueAtTime(.0001,hit+.045);
-  tick.connect(tickFilter);tickFilter.connect(tickGain);tickGain.connect(master);
-  tick.start(hit);tick.stop(hit+.05);
- }catch(e){/* Audio is optional; tile flipping remains functional if unavailable. */}
+  tick.type="triangle";tick.frequency.setValueAtTime(1480,hit);tick.frequency.exponentialRampToValueAtTime(680,hit+.03);
+  tickFilter.type="highpass";tickFilter.frequency.value=900;
+  tickGain.gain.setValueAtTime(.0001,hit);tickGain.gain.linearRampToValueAtTime(.038,hit+.004);tickGain.gain.exponentialRampToValueAtTime(.0001,hit+.05);
+  tick.connect(tickFilter);tickFilter.connect(tickGain);tick.start(hit);tick.stop(hit+.055);
+  window.setTimeout(function(){try{master.disconnect()}catch(e){}},700);
+ }catch(e){/* Sound is optional; it must never interrupt the visual flip. */}
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
@@ -1853,27 +1850,17 @@ function playHeroFlipSound(){
   }
   let flipped=tile.classList.contains("is-flipped");
   tile.setAttribute("aria-pressed",flipped?"true":"false");
-  tile.addEventListener("pointerdown",function(){
-   if(!soundEnabled)return;
-   try{
-    const AudioCtor=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtor)return;
-    heroAudioContext=heroAudioContext||new AudioCtor();
-    if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});
-    soundReady=true;
-    updateSoundButton();
-   }catch(e){/* The click handler still attempts playback if audio is available. */}
-  },{passive:true});
-  tile.addEventListener("click",function(){
-   if(!inner)return;
-   flipped=!tile.classList.contains("is-flipped");
-   tile.classList.toggle("is-flipped",flipped);
-   tile.setAttribute("aria-pressed",flipped?"true":"false");
-   tile.setAttribute("aria-label",flipped
-    ?tile.dataset.league+" diamond revealed. Tap to flip back."
-    :"Flip the "+tile.dataset.league+" diamond");
-   playHeroFlipSound();
-  });
+tile.addEventListener("click",function(){
+    if(!inner)return;
+    const next=!tile.classList.contains("is-flipped");
+    tile.classList.toggle("is-flipped",next);
+    flipped=next;
+    tile.setAttribute("aria-pressed",next?"true":"false");
+    tile.setAttribute("aria-label",next
+     ?tile.dataset.league+" diamond revealed. Tap to flip back."
+     :"Flip the "+tile.dataset.league+" diamond");
+    playHeroFlipSound();
+   });
  });
 })();
 let lang=localStorage.getItem(STORE+"_lang")||"en";
