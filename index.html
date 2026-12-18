@@ -1572,18 +1572,61 @@ function playHeroFlipSound(){
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();
-  if(heroAudioContext.state==="suspended")heroAudioContext.resume();
-  const now=heroAudioContext.currentTime;
-  const osc=heroAudioContext.createOscillator(),gain=heroAudioContext.createGain();
-  osc.type="triangle";
-  osc.frequency.setValueAtTime(670,now);
-  osc.frequency.exponentialRampToValueAtTime(430,now+.085);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(.016,now+.009);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.12);
-  osc.connect(gain);gain.connect(heroAudioContext.destination);
-  osc.start(now);osc.stop(now+.125);
- }catch(e){/* Optional sound; the reveal remains fully functional without audio. */}
+  const ctx=heroAudioContext;
+  if(ctx.state==="suspended")ctx.resume();
+  const now=ctx.currentTime+.012;
+  const master=ctx.createGain();
+  master.gain.setValueAtTime(.72,now);
+  master.gain.setValueAtTime(.72,now+.34);
+  master.gain.exponentialRampToValueAtTime(.0001,now+.46);
+  master.connect(ctx.destination);
+
+  // POWER SURGE: rising electronic air-sweep, electrical charge and a crisp zap.
+  const length=Math.floor(ctx.sampleRate*.39);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+  const samples=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+   const fade=1-i/length;
+   samples[i]=(Math.random()*2-1)*fade*fade;
+  }
+  const noise=ctx.createBufferSource();
+  noise.buffer=buffer;
+  const sweep=ctx.createBiquadFilter();
+  sweep.type="bandpass";
+  sweep.Q.setValueAtTime(.72,now);
+  sweep.frequency.setValueAtTime(420,now);
+  sweep.frequency.exponentialRampToValueAtTime(3600,now+.19);
+  sweep.frequency.exponentialRampToValueAtTime(1050,now+.39);
+  const air=ctx.createGain();
+  air.gain.setValueAtTime(.0001,now);
+  air.gain.exponentialRampToValueAtTime(.20,now+.045);
+  air.gain.exponentialRampToValueAtTime(.0001,now+.39);
+  noise.connect(sweep);sweep.connect(air);air.connect(master);
+  noise.start(now);noise.stop(now+.40);
+
+  const bass=ctx.createOscillator(),bassGain=ctx.createGain();
+  bass.type="sawtooth";
+  bass.frequency.setValueAtTime(92,now);
+  bass.frequency.exponentialRampToValueAtTime(205,now+.15);
+  bass.frequency.exponentialRampToValueAtTime(58,now+.36);
+  bassGain.gain.setValueAtTime(.0001,now);
+  bassGain.gain.exponentialRampToValueAtTime(.105,now+.035);
+  bassGain.gain.exponentialRampToValueAtTime(.0001,now+.37);
+  bass.connect(bassGain);bassGain.connect(master);
+  bass.start(now);bass.stop(now+.38);
+
+  const zap=ctx.createOscillator(),zapFilter=ctx.createBiquadFilter(),zapGain=ctx.createGain();
+  zap.type="square";
+  zap.frequency.setValueAtTime(760,now+.19);
+  zap.frequency.exponentialRampToValueAtTime(2180,now+.235);
+  zap.frequency.exponentialRampToValueAtTime(520,now+.34);
+  zapFilter.type="highpass";zapFilter.frequency.setValueAtTime(650,now+.19);
+  zapGain.gain.setValueAtTime(.0001,now+.18);
+  zapGain.gain.exponentialRampToValueAtTime(.075,now+.215);
+  zapGain.gain.exponentialRampToValueAtTime(.0001,now+.36);
+  zap.connect(zapFilter);zapFilter.connect(zapGain);zapGain.connect(master);
+  zap.start(now+.18);zap.stop(now+.37);
+ }catch(e){/* Optional sound; the diamond flip remains functional without audio. */}
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
