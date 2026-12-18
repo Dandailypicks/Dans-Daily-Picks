@@ -1706,6 +1706,30 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front{transform:translateZ(1px)!important;-webkit-transform:translateZ(1px)!important}
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-back{transform:rotateY(180deg) translateZ(1px)!important;-webkit-transform:rotateY(180deg) translateZ(1px)!important}
 </style>
+
+<style id="dp-restore-gold-d-emblem">
+/* Restore the original gold D emblem behind the four interactive league squares.
+   The emblem is a decorative underlay; the four tiles remain the top hit targets. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>img.diamond-base{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ opacity:1!important;
+ visibility:visible!important;
+ z-index:1!important;
+ pointer-events:none!important;
+ user-select:none!important;
+ mix-blend-mode:screen!important;
+ transform:translateZ(-2px)!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>button.hero-tile{
+ z-index:5!important;
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
