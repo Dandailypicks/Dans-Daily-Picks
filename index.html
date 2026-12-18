@@ -1205,13 +1205,13 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 <style id="dp-clean-four-square-diamond-v30">
 /* Rebuild the hero as one exact 2×2 square, rotated once into a clean diamond.
    Hide the old full-emblem canvas: it was showing through behind the four panels. */
-#guaranteed-panel-visibility .diamond-object-wrap{
+.intro-stage .diamond-object-wrap{
  width:min(88vw,76svh,620px)!important;
  max-width:620px!important;aspect-ratio:1!important;
  height:auto!important;flex:none!important;
  display:block!important;overflow:visible!important;
 }
-#guaranteed-panel-visibility .diamond-object{
+.intro-stage .diamond-object{
  position:relative!important;width:100%!important;height:100%!important;
  aspect-ratio:1!important;overflow:visible!important;
  clip-path:none!important;-webkit-clip-path:none!important;
@@ -1219,9 +1219,9 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
  animation:none!important;filter:drop-shadow(0 12px 20px #000c)!important;
  background:transparent!important;
 }
-#guaranteed-panel-visibility .diamond-base,
-#guaranteed-panel-visibility .stark-hud{display:none!important;visibility:hidden!important}
-#guaranteed-panel-visibility .hero-tile{
+.intro-stage .diamond-base,
+.intro-stage .stark-hud{display:none!important;visibility:hidden!important}
+.intro-stage .hero-tile{
  position:absolute!important;display:block!important;
  box-sizing:border-box!important;width:50%!important;height:50%!important;
  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
@@ -1232,58 +1232,58 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
  background:linear-gradient(145deg,#183b2b 0%,#0a1b12 65%,#102b1d 100%)!important;
  box-shadow:inset 0 0 0 1px #f6df9c35,inset 0 0 22px #0009!important;
 }
-#guaranteed-panel-visibility .hero-tile.nfl{left:0!important;top:0!important}
-#guaranteed-panel-visibility .hero-tile.nba{left:50%!important;top:0!important}
-#guaranteed-panel-visibility .hero-tile.nhl{left:0!important;top:50%!important}
-#guaranteed-panel-visibility .hero-tile.mlb{left:50%!important;top:50%!important}
-#guaranteed-panel-visibility .hero-tile .tile-inner{
+.intro-stage .hero-tile.nfl{left:0!important;top:0!important}
+.intro-stage .hero-tile.nba{left:50%!important;top:0!important}
+.intro-stage .hero-tile.nhl{left:0!important;top:50%!important}
+.intro-stage .hero-tile.mlb{left:50%!important;top:50%!important}
+.intro-stage .hero-tile .tile-inner{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  display:block!important;transform-style:preserve-3d!important;
 }
-#guaranteed-panel-visibility .hero-tile .tile-face{
+.intro-stage .hero-tile .tile-face{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  display:grid!important;place-items:center!important;
  clip-path:none!important;-webkit-clip-path:none!important;
  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
 }
-#guaranteed-panel-visibility .hero-tile .tile-front{
+.intro-stage .hero-tile .tile-front{
  transform:translateZ(1px)!important;
  background:radial-gradient(circle at 50% 42%,#1b5037,#07170f 78%)!important;
 }
-#guaranteed-panel-visibility .hero-tile .tile-front img{display:none!important}
-#guaranteed-panel-visibility .hero-tile .tile-front:after{
+.intro-stage .hero-tile .tile-front img{display:none!important}
+.intro-stage .hero-tile .tile-front:after{
  content:"";white-space:pre;text-align:center;display:block;
  color:#f5dfad;font-family:Georgia,serif;font-size:clamp(22px,5.2vw,43px);
  font-weight:900;letter-spacing:.06em;line-height:1.18;text-shadow:0 3px 9px #000;
  transform:rotate(-45deg);
 }
-#guaranteed-panel-visibility .hero-tile.nfl .tile-front:after{content:"🏈\A NFL"}
-#guaranteed-panel-visibility .hero-tile.nhl .tile-front:after{content:"🏒\A NHL"}
-#guaranteed-panel-visibility .hero-tile.nba .tile-front:after{content:"🏀\A NBA"}
-#guaranteed-panel-visibility .hero-tile.mlb .tile-front:after{content:"⚾\A MLB"}
-#guaranteed-panel-visibility .hero-tile .tile-back{
+.intro-stage .hero-tile.nfl .tile-front:after{content:"🏈\A NFL"}
+.intro-stage .hero-tile.nhl .tile-front:after{content:"🏒\A NHL"}
+.intro-stage .hero-tile.nba .tile-front:after{content:"🏀\A NBA"}
+.intro-stage .hero-tile.mlb .tile-front:after{content:"⚾\A MLB"}
+.intro-stage .hero-tile .tile-back{
  transform:rotateY(180deg) translateZ(1px)!important;
  background:linear-gradient(145deg,#e9ce8b 0%,#9b702e 9%,#10170f 14%,#070b08 82%,#b58a43 100%)!important;
 }
-#guaranteed-panel-visibility .hero-tile .tile-back:before,
-#guaranteed-panel-visibility .hero-tile .tile-back:after{display:none!important}
-#guaranteed-panel-visibility .hero-tile .tile-back-content{
+.intro-stage .hero-tile .tile-back:before,
+.intro-stage .hero-tile .tile-back:after{display:none!important}
+.intro-stage .hero-tile .tile-back-content{
  position:relative!important;inset:auto!important;width:88%!important;max-width:88%!important;
  transform:rotate(-45deg)!important;display:flex!important;flex-direction:column!important;
  align-items:center!important;justify-content:center!important;gap:4px!important;text-align:center!important;
 }
-#guaranteed-panel-visibility .hero-tile .tile-league{font-size:clamp(8px,1.6vw,12px)!important}
-#guaranteed-panel-visibility .hero-tile .tile-pick{font-size:clamp(10px,2vw,17px)!important}
-#guaranteed-panel-visibility .hero-tile .tile-market,
-#guaranteed-panel-visibility .hero-tile .tile-state{font-size:clamp(6px,1.1vw,9px)!important}
+.intro-stage .hero-tile .tile-league{font-size:clamp(8px,1.6vw,12px)!important}
+.intro-stage .hero-tile .tile-pick{font-size:clamp(10px,2vw,17px)!important}
+.intro-stage .hero-tile .tile-market,
+.intro-stage .hero-tile .tile-state{font-size:clamp(6px,1.1vw,9px)!important}
 @media(max-width:600px){
- #guaranteed-panel-visibility .diamond-object-wrap{width:min(88vw,62svh)!important}
- #guaranteed-panel-visibility .hero-tile{border-width:1.25px!important}
- #guaranteed-panel-visibility .hero-tile .tile-front:after{font-size:clamp(20px,6vw,32px)}
- #guaranteed-panel-visibility .hero-tile .tile-back-content{gap:2px!important}
+ .intro-stage .diamond-object-wrap{width:min(88vw,62svh)!important}
+ .intro-stage .hero-tile{border-width:1.25px!important}
+ .intro-stage .hero-tile .tile-front:after{font-size:clamp(20px,6vw,32px)}
+ .intro-stage .hero-tile .tile-back-content{gap:2px!important}
 }
 @media(prefers-reduced-motion:reduce){
- #guaranteed-panel-visibility .diamond-object{animation:none!important}
+ .intro-stage .diamond-object{animation:none!important}
 }
 </style>
 
