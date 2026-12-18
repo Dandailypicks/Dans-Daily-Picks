@@ -3199,3 +3199,26 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-front img{display:block
 html body .wrap main #dp-identity-stage .hero-tile .tile-back{transform:rotateY(180deg) translateZ(1px)!important;-webkit-transform:rotateY(180deg) translateZ(1px)!important;background:radial-gradient(ellipse at 50% 45%,#292216 0%,#0b0b09 72%,#050505 100%)!important}
 @media(max-width:600px){html body .wrap main #dp-identity-stage .diamond-object-wrap{width:min(60vw,40svh,340px)!important;max-width:min(60vw,40svh,340px)!important}}
 </style>
+
+
+<style id="dp-floating-gold-d-v46">
+/* Let the page background show through the emblem's black pixels. */
+html body .wrap main #dp-identity-stage img.d-frame-art{
+  mix-blend-mode:screen!important;
+  background:transparent!important;
+}
+/* Restore the large, prominent floating emblem without changing tile geometry. */
+html body .wrap main #dp-identity-stage .diamond-object-wrap{
+  width:min(88vw,66svh,560px)!important;
+  max-width:min(88vw,66svh,560px)!important;
+  aspect-ratio:653/668!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+@media(max-width:600px){
+  html body .wrap main #dp-identity-stage .diamond-object-wrap{
+    width:min(94vw,62svh,500px)!important;
+    max-width:min(94vw,62svh,500px)!important;
+  }
+}
+</style>
