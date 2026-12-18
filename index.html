@@ -2319,6 +2319,47 @@ html body .wrap main #dp-identity-stage .hero-tile:focus-visible{filter:drop-sha
 }
 </style>
 
+
+<style id="dp-symmetry-and-safari-flip-v41">
+/* Slightly reduce the inner four-panel diamond without changing the D frame. */
+html body .wrap main #dp-identity-stage .diamond-object{
+  transform:scale(.96)!important;
+  transform-origin:50% 50%!important;
+}
+/* Make the bottom MLB panel match the top NFL panel's dimensions and diamond crop. */
+html body .wrap main #dp-identity-stage .hero-tile.mlb{
+  left:27.1057%!important;
+  top:50.2994%!important;
+  width:43.3384%!important;
+  height:42.3653%!important;
+  clip-path:polygon(49.82% .71%,98.94% 49.82%,49.82% 98.94%,.71% 49.82%)!important;
+  -webkit-clip-path:polygon(49.82% .71%,98.94% 49.82%,49.82% 98.94%,.71% 49.82%)!important;
+}
+/* A simple two-state transform is reliable on iOS Safari in both directions. */
+html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+  transform:rotateY(0deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(0deg) translateZ(1px)!important;
+  transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+  -webkit-transition:-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+  transform-style:preserve-3d!important;
+  -webkit-transform-style:preserve-3d!important;
+  backface-visibility:visible!important;
+  -webkit-backface-visibility:visible!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face{
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+    transition:none!important;-webkit-transition:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2455,31 +2496,20 @@ async function playHeroFlipSound(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   const inner=tile.querySelector(".tile-inner");
   if(!inner)return;
-
-  /* Use an ever-increasing angle: 0→180→360→540.
-     Both taps therefore rotate in the same physical direction instead of
-     the second tap reversing the first animation. Inline important styles
-     take precedence over the legacy flip overrides elsewhere in this file. */
-  let rotation=0;
   let flipped=tile.classList.contains("is-flipped");
-  if(flipped)rotation=180;
-
-  inner.style.setProperty("transform-style","preserve-3d","important");
-  inner.style.setProperty("-webkit-transform-style","preserve-3d","important");
-  inner.style.setProperty("animation","none","important");
-  inner.style.setProperty("-webkit-animation","none","important");
-  inner.style.setProperty("transition","transform 1.28s cubic-bezier(.2,.72,.18,1)","important");
-  inner.style.setProperty("-webkit-transition","-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)","important");
-  inner.style.setProperty("transform","rotateY("+rotation+"deg) translateZ(8px)","important");
-  inner.style.setProperty("-webkit-transform","rotateY("+rotation+"deg) translateZ(8px)","important");
-
+  inner.style.removeProperty("transform");
+  inner.style.removeProperty("-webkit-transform");
+  inner.style.removeProperty("transition");
+  inner.style.removeProperty("-webkit-transition");
+  inner.style.setProperty("transform-style","preserve-3d");
+  inner.style.setProperty("-webkit-transform-style","preserve-3d");
+  inner.style.setProperty("animation","none");
+  inner.style.setProperty("-webkit-animation","none");
+  tile.classList.toggle("is-flipped",flipped);
   tile.setAttribute("aria-pressed",flipped?"true":"false");
   tile.addEventListener("click",function(){
-   rotation+=180;
    flipped=!flipped;
    tile.classList.toggle("is-flipped",flipped);
-   inner.style.setProperty("transform","rotateY("+rotation+"deg) translateZ(8px)","important");
-   inner.style.setProperty("-webkit-transform","rotateY("+rotation+"deg) translateZ(8px)","important");
    tile.setAttribute("aria-pressed",flipped?"true":"false");
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
