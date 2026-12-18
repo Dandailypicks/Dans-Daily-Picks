@@ -1661,58 +1661,63 @@ async function playHeroFlipSound(){
   const ctx=heroAudioContext;
   if(ctx.state==="suspended")await ctx.resume();
   if(ctx.state!=="running")return;
-  const now=ctx.currentTime+.012;
+  const now=ctx.currentTime+.008;
   const master=ctx.createGain();
-  master.gain.setValueAtTime(.72,now);
-  master.gain.setValueAtTime(.72,now+.34);
-  master.gain.exponentialRampToValueAtTime(.0001,now+.46);
+  master.gain.setValueAtTime(.58,now);
+  master.gain.exponentialRampToValueAtTime(.0001,now+.42);
   master.connect(ctx.destination);
 
-  // POWER SURGE: rising electronic air-sweep, electrical charge and a crisp zap.
-  const length=Math.floor(ctx.sampleRate*.39);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-  const samples=buffer.getChannelData(0);
-  for(let i=0;i<length;i++){
-   const fade=1-i/length;
-   samples[i]=(Math.random()*2-1)*fade*fade;
-  }
-  const noise=ctx.createBufferSource();
-  noise.buffer=buffer;
-  const sweep=ctx.createBiquadFilter();
-  sweep.type="bandpass";
-  sweep.Q.setValueAtTime(.72,now);
-  sweep.frequency.setValueAtTime(420,now);
-  sweep.frequency.exponentialRampToValueAtTime(3600,now+.19);
-  sweep.frequency.exponentialRampToValueAtTime(1050,now+.39);
-  const air=ctx.createGain();
-  air.gain.setValueAtTime(.0001,now);
-  air.gain.exponentialRampToValueAtTime(.20,now+.045);
-  air.gain.exponentialRampToValueAtTime(.0001,now+.39);
-  noise.connect(sweep);sweep.connect(air);air.connect(master);
-  noise.start(now);noise.stop(now+.40);
+  // PRECISION GOLD FLIP: a quiet mechanical catch, a bright metallic shimmer,
+  // and a warm low note as the diamond settles into place.
+  const click=ctx.createOscillator();
+  const clickFilter=ctx.createBiquadFilter();
+  const clickGain=ctx.createGain();
+  click.type="triangle";
+  click.frequency.setValueAtTime(1450,now);
+  click.frequency.exponentialRampToValueAtTime(620,now+.045);
+  clickFilter.type="highpass";
+  clickFilter.frequency.setValueAtTime(780,now);
+  clickGain.gain.setValueAtTime(.0001,now);
+  clickGain.gain.exponentialRampToValueAtTime(.12,now+.003);
+  clickGain.gain.exponentialRampToValueAtTime(.0001,now+.055);
+  click.connect(clickFilter);clickFilter.connect(clickGain);clickGain.connect(master);
+  click.start(now);click.stop(now+.06);
 
-  const bass=ctx.createOscillator(),bassGain=ctx.createGain();
-  bass.type="sawtooth";
-  bass.frequency.setValueAtTime(92,now);
-  bass.frequency.exponentialRampToValueAtTime(205,now+.15);
-  bass.frequency.exponentialRampToValueAtTime(58,now+.36);
-  bassGain.gain.setValueAtTime(.0001,now);
-  bassGain.gain.exponentialRampToValueAtTime(.105,now+.035);
-  bassGain.gain.exponentialRampToValueAtTime(.0001,now+.37);
-  bass.connect(bassGain);bassGain.connect(master);
-  bass.start(now);bass.stop(now+.38);
+  const shimmer=ctx.createOscillator();
+  const shimmerGain=ctx.createGain();
+  shimmer.type="sine";
+  shimmer.frequency.setValueAtTime(1046.5,now+.035);
+  shimmer.frequency.exponentialRampToValueAtTime(1568,now+.105);
+  shimmer.frequency.exponentialRampToValueAtTime(1174.7,now+.29);
+  shimmerGain.gain.setValueAtTime(.0001,now+.03);
+  shimmerGain.gain.exponentialRampToValueAtTime(.095,now+.075);
+  shimmerGain.gain.exponentialRampToValueAtTime(.0001,now+.34);
+  shimmer.connect(shimmerGain);shimmerGain.connect(master);
+  shimmer.start(now+.03);shimmer.stop(now+.35);
 
-  const zap=ctx.createOscillator(),zapFilter=ctx.createBiquadFilter(),zapGain=ctx.createGain();
-  zap.type="square";
-  zap.frequency.setValueAtTime(760,now+.19);
-  zap.frequency.exponentialRampToValueAtTime(2180,now+.235);
-  zap.frequency.exponentialRampToValueAtTime(520,now+.34);
-  zapFilter.type="highpass";zapFilter.frequency.setValueAtTime(650,now+.19);
-  zapGain.gain.setValueAtTime(.0001,now+.18);
-  zapGain.gain.exponentialRampToValueAtTime(.075,now+.215);
-  zapGain.gain.exponentialRampToValueAtTime(.0001,now+.36);
-  zap.connect(zapFilter);zapFilter.connect(zapGain);zapGain.connect(master);
-  zap.start(now+.18);zap.stop(now+.37);
+  const overtone=ctx.createOscillator();
+  const overtoneGain=ctx.createGain();
+  overtone.type="sine";
+  overtone.frequency.setValueAtTime(2093,now+.045);
+  overtone.frequency.exponentialRampToValueAtTime(2349.3,now+.12);
+  overtoneGain.gain.setValueAtTime(.0001,now+.04);
+  overtoneGain.gain.exponentialRampToValueAtTime(.026,now+.085);
+  overtoneGain.gain.exponentialRampToValueAtTime(.0001,now+.27);
+  overtone.connect(overtoneGain);overtoneGain.connect(master);
+  overtone.start(now+.04);overtone.stop(now+.28);
+
+  const settle=ctx.createOscillator();
+  const settleFilter=ctx.createBiquadFilter();
+  const settleGain=ctx.createGain();
+  settle.type="sine";
+  settle.frequency.setValueAtTime(118,now+.16);
+  settle.frequency.exponentialRampToValueAtTime(72,now+.34);
+  settleFilter.type="lowpass";settleFilter.frequency.setValueAtTime(260,now+.16);
+  settleGain.gain.setValueAtTime(.0001,now+.15);
+  settleGain.gain.exponentialRampToValueAtTime(.10,now+.19);
+  settleGain.gain.exponentialRampToValueAtTime(.0001,now+.39);
+  settle.connect(settleFilter);settleFilter.connect(settleGain);settleGain.connect(master);
+  settle.start(now+.15);settle.stop(now+.40);
  }catch(e){/* Optional sound; the diamond flip remains functional without audio. */}
 }
 (function initHeroTiles(){
