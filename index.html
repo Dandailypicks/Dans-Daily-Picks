@@ -1791,8 +1791,15 @@ async function playHeroFlipSound(isReturn=false){
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
+  let turnAngle=tile.classList.contains("is-flipped")?180:0;
+  const inner=tile.querySelector(".tile-inner");
+  if(inner)inner.style.transform="rotateY("+turnAngle+"deg)";
   tile.addEventListener("click",function(){
    const flipped=tile.classList.toggle("is-flipped");
+   // Keep increasing the angle so every click completes a full half-turn.
+   // 0→180 reveals the back; 180→360 returns to the front; then repeats.
+   turnAngle+=180;
+   if(inner)inner.style.transform="rotateY("+turnAngle+"deg)";
    tile.setAttribute("aria-pressed",flipped?"true":"false");
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
