@@ -1666,7 +1666,7 @@ es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN
 };
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
-async function playHeroFlipSound(){
+async function playHeroFlipSound(isReturn=false){
  try{
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtor)return;
@@ -1680,6 +1680,54 @@ async function playHeroFlipSound(){
   master.gain.setValueAtTime(.72,start+.78);
   master.gain.exponentialRampToValueAtTime(.0001,start+1.08);
   master.connect(ctx.destination);
+
+  // Return flip: a close companion to Clean Cut, with a slightly lower,
+  // softer sweep and the same crisp mechanical lock.
+  if(isReturn){
+   const duration=.78;
+   const length=Math.floor(ctx.sampleRate*duration);
+   const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let i=0;i<length;i++){
+    const x=i/length;
+    const envelope=Math.max(0,Math.min(1,x/.13,(1-x)/.2));
+    data[i]=(Math.random()*2-1)*envelope;
+   }
+   const source=ctx.createBufferSource();
+   const filter=ctx.createBiquadFilter();
+   const gain=ctx.createGain();
+   source.buffer=buffer;
+   filter.type="bandpass";
+   filter.Q.setValueAtTime(1.05,start);
+   filter.frequency.setValueAtTime(300,start);
+   filter.frequency.exponentialRampToValueAtTime(3300,start+.54);
+   filter.frequency.exponentialRampToValueAtTime(620,start+duration);
+   gain.gain.setValueAtTime(.0001,start);
+   gain.gain.linearRampToValueAtTime(.19,start+.23);
+   gain.gain.setValueAtTime(.12,start+.5);
+   gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+   source.connect(filter);filter.connect(gain);gain.connect(master);
+   source.start(start);source.stop(start+duration);
+   const lockAt=start+.73;
+   const body=ctx.createOscillator(),bodyGain=ctx.createGain();
+   body.type="sine";body.frequency.setValueAtTime(92,lockAt);
+   body.frequency.exponentialRampToValueAtTime(40,lockAt+.105);
+   bodyGain.gain.setValueAtTime(.0001,lockAt);
+   bodyGain.gain.exponentialRampToValueAtTime(.16,lockAt+.006);
+   bodyGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.15);
+   body.connect(bodyGain);bodyGain.connect(master);
+   body.start(lockAt);body.stop(lockAt+.16);
+   const click=ctx.createOscillator(),clickFilter=ctx.createBiquadFilter(),clickGain=ctx.createGain();
+   click.type="triangle";click.frequency.setValueAtTime(1550,lockAt);
+   click.frequency.exponentialRampToValueAtTime(500,lockAt+.032);
+   clickFilter.type="highpass";clickFilter.frequency.setValueAtTime(820,lockAt);
+   clickGain.gain.setValueAtTime(.0001,lockAt);
+   clickGain.gain.exponentialRampToValueAtTime(.075,lockAt+.002);
+   clickGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.05);
+   click.connect(clickFilter);clickFilter.connect(clickGain);clickGain.connect(master);
+   click.start(lockAt);click.stop(lockAt+.058);
+   return;
+  }
 
   // 7A-1 CLEAN CUT: a smooth, rising air-cut sweep followed by one crisp lock.
   const duration=.88;
@@ -1750,7 +1798,7 @@ async function playHeroFlipSound(){
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
     :"Flip the "+tile.dataset.league+" diamond");
-   playHeroFlipSound();
+   playHeroFlipSound(!flipped);
   });
  });
 })();
