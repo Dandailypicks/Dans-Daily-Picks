@@ -1572,6 +1572,26 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
  transition:none!important;
 }
+/* Stable class-driven flip: CSS owns both directions; no WAAPI/inline transform conflicts. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ transform:rotateY(0deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(0deg) translateZ(8px)!important;
+ transform-style:preserve-3d!important;
+ -webkit-transform-style:preserve-3d!important;
+ transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ -webkit-transition:-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ animation:none!important;
+ -webkit-animation:none!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-inner{
+ transform:rotateY(180deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(180deg) translateZ(8px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+  transition:none!important;-webkit-transition:none!important;
+ }
+}
 </style>
 </head>
 <body>
@@ -1796,33 +1816,15 @@ async function playHeroFlipSound(isReturn=false){
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   const inner=tile.querySelector(".tile-inner");
-  let flipped=false;
-  let activeFlip=null;
   if(inner){
-   inner.style.setProperty("transform-style","preserve-3d");
-   inner.style.animation="none";
-   inner.style.transform="rotateY(0deg) translateZ(8px)";
+   inner.style.setProperty("transform-style","preserve-3d","important");
+   inner.style.setProperty("animation","none","important");
   }
-  tile.setAttribute("aria-pressed","false");
+  let flipped=tile.classList.contains("is-flipped");
+  tile.setAttribute("aria-pressed",flipped?"true":"false");
   tile.addEventListener("click",function(){
    if(!inner)return;
-   const current=getComputedStyle(inner).transform;
    flipped=!flipped;
-   const target="rotateY("+(flipped?180:0)+"deg) translateZ(8px)";
-   if(activeFlip){activeFlip.cancel();activeFlip=null;}
-   inner.style.animation="none";
-   inner.style.transition="none";
-   inner.style.transform=current==="none"?"rotateY("+(flipped?0:180)+"deg) translateZ(8px)":current;
-   void inner.offsetWidth;
-   activeFlip=inner.animate(
-    [{transform:inner.style.transform},{transform:target}],
-    {duration:1280,easing:"cubic-bezier(.2,.72,.18,1)",fill:"forwards"}
-   );
-   activeFlip.onfinish=function(){
-    inner.style.transform=target;
-    activeFlip.cancel();
-    activeFlip=null;
-   };
    tile.classList.toggle("is-flipped",flipped);
    tile.setAttribute("aria-pressed",flipped?"true":"false");
    tile.setAttribute("aria-label",flipped
