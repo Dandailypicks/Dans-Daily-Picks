@@ -1593,6 +1593,57 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  }
 }
 </style>
+
+<style id="dp-final-flip-artwork-and-sound-fix">
+/* Keep the artwork on the rotating front face, not on the stationary button. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile{
+ background-image:none!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nfl span.tile-front{
+ background-image:url('assets/diamond-nfl.png')!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nhl span.tile-front{
+ background-image:url('assets/diamond-nhl.png')!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.nba span.tile-front{
+ background-image:url('assets/diamond-nba.png')!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.mlb span.tile-front{
+ background-image:url('assets/diamond-mlb.png')!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front{
+ opacity:1!important;visibility:visible!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-back{
+ opacity:1!important;visibility:visible!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front img{
+ display:none!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ transform:rotateY(0deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(0deg) translateZ(8px)!important;
+ transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ -webkit-transition:-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+ animation:none!important;-webkit-animation:none!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-inner{
+ transform:rotateY(180deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(180deg) translateZ(8px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+  transition:none!important;-webkit-transition:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1692,6 +1743,7 @@ const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
 async function playHeroFlipSound(isReturn=false){
  try{
+  if(!soundEnabled)return;
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();
@@ -1830,7 +1882,7 @@ async function playHeroFlipSound(isReturn=false){
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
     :"Flip the "+tile.dataset.league+" diamond");
-   playHeroFlipSound(!flipped);
+   playHeroFlipSound(false);
   });
  });
 })();
