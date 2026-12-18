@@ -1677,6 +1677,24 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  }
 }
 </style>
+
+<style id="dp-flip-hit-testing-and-face-visibility-fix">
+/* Restore a live hit target on both sides. Older rules disabled pointer events on
+   the button and hid the front face after flipping, preventing reliable retaps. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile{
+ pointer-events:auto!important;
+ cursor:pointer!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-face,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-front,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-back,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile:not(.is-flipped) span.tile-front,
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile:not(.is-flipped) span.tile-back{
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1848,7 +1866,7 @@ function playHeroFlipSound(){
   },{passive:true});
   tile.addEventListener("click",function(){
    if(!inner)return;
-   flipped=!flipped;
+   flipped=!tile.classList.contains("is-flipped");
    tile.classList.toggle("is-flipped",flipped);
    tile.setAttribute("aria-pressed",flipped?"true":"false");
    tile.setAttribute("aria-label",flipped
