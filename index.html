@@ -1730,6 +1730,63 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>bu
 }
 </style>
 
+
+<style id="dp-d-frame-around-inner-diamond-v31">
+/* Correct hierarchy: upright gold D is the outer frame; the four-square
+   sports diamond is a smaller, centered object inside the D's open counter. */
+html body .wrap main section.intro-stage .diamond-object-wrap{
+ position:relative!important;
+ width:min(88vw,76svh,620px)!important;
+ max-width:620px!important;
+ aspect-ratio:653/668!important;
+ height:auto!important;
+ overflow:visible!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap>img.d-frame-art{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ opacity:1!important;
+ visibility:visible!important;
+ z-index:1!important;
+ pointer-events:none!important;
+ user-select:none!important;
+ transform:none!important;
+ mix-blend-mode:screen!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap>.diamond-object{
+ position:absolute!important;
+ width:36%!important;
+ height:auto!important;
+ aspect-ratio:1!important;
+ left:32%!important;
+ top:32%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:rotate(45deg)!important;
+ transform-origin:50% 50%!important;
+ overflow:visible!important;
+ z-index:2!important;
+ background:transparent!important;
+ filter:drop-shadow(0 4px 8px #000c)!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap>.diamond-object>img.diamond-base,
+html body .wrap main section.intro-stage .diamond-object-wrap>.diamond-object>.stark-hud{
+ display:none!important;
+ visibility:hidden!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile{
+ width:50%!important;
+ height:50%!important;
+}
+@media(max-width:600px){
+ html body .wrap main section.intro-stage .diamond-object-wrap{width:min(92vw,70svh,620px)!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -1737,6 +1794,7 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object>bu
 <main>
 <section class="intro-stage" aria-label="Original four-sport gold diamond emblem">
   <div class="diamond-object-wrap">
+    <img class="d-frame-art" src="assets/diamond-emblem.png?v=d-frame-1" alt="Gold D frame surrounding the four-sport diamond" aria-hidden="true" draggable="false">
     <div class="diamond-object">
       <div class="stark-hud" aria-hidden="true">
         <span class="hud-ring hud-ring-a"></span><span class="hud-ring hud-ring-b"></span>
