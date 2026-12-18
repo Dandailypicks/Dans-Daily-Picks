@@ -3547,3 +3547,31 @@ html body .wrap main #dp-identity-stage .hero-tile.mlb{
  width:40.2%!important;height:39.3%!important;
 }
 </style>
+
+<style id="dp-correct-emblem-scale-and-black-panels-v51">
+/* Keep the D at the compact approved size; do not scale the outer artwork. */
+html body .wrap main #dp-identity-stage .diamond-object-wrap{
+ width:min(60vw,40svh,380px)!important;
+ max-width:min(60vw,40svh,380px)!important;
+ height:auto!important;
+ aspect-ratio:653/668!important;
+}
+@media(max-width:600px){
+ html body .wrap main #dp-identity-stage .diamond-object-wrap{
+  width:min(60vw,40svh,340px)!important;
+  max-width:min(60vw,40svh,340px)!important;
+ }
+}
+/* Remove the black rectangular image backgrounds from the four gold panels. */
+html body .wrap main #dp-identity-stage .hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+ background:transparent!important;
+ background-color:transparent!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+ mix-blend-mode:screen!important;
+ -webkit-mix-blend-mode:screen!important;
+ filter:none!important;
+}
+/* Preserve the close four-square registration from the previous adjustment. */
+</style>
