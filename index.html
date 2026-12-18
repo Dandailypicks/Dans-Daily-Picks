@@ -1454,11 +1454,19 @@ html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-til
 </style>
 
 
-<style id="dp-keep-flip-text-upright-v33">
-/* Counter-rotate the reverse-face copy so it reads level on the diamond. */
-html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile span.tile-back-content{
- transform:rotate(-45deg)!important;
- transform-origin:center center!important;
+<style id="dp-flip-copy-upright-v34">
+/* Correct the back-face text orientation against the diamond's actual rotation. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .hero-tile .tile-back .tile-back-content{
+  transform:rotate(45deg)!important;
+  -webkit-transform:rotate(45deg)!important;
+  transform-origin:50% 50%!important;
+  -webkit-transform-origin:50% 50%!important;
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .hero-tile .tile-back .tile-back-content > *{
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
 }
 </style>
 
