@@ -135,7 +135,7 @@ footer{padding:13px 0 22px;text-align:center;color:#747a71;font-size:7px;line-he
 .hero-tile{position:absolute;display:block;border:0;padding:0;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;perspective:1100px;transform-style:preserve-3d;outline:none;z-index:2}
 .hero-tile:focus-visible{filter:drop-shadow(0 0 10px #ffe5a0)}
 .tile-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.78,.18,1);will-change:transform}
-.hero-tile.is-flipped .tile-inner,.hero-tile.intro-turn .tile-inner{transform:rotateY(180deg)}
+.hero-tile.intro-turn .tile-inner{transform:rotateY(180deg)}
 .tile-face{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .tile-front img{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;user-select:none}
 .tile-back{transform:rotateY(180deg);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(145deg,#fff0b3 0%,#b58b42 15%,#17130c 18%,#050505 50%,#241b0c 80%,#d8b56a 100%);display:flex;align-items:center;justify-content:center;padding:14% 17%}
@@ -455,7 +455,7 @@ footer{color:#85785e}
 .hero-tile.nhl .tile-inner{animation-delay:2.7s}
 .hero-tile.nba .tile-inner{animation-delay:5.4s}
 .hero-tile.mlb .tile-inner{animation-delay:8.1s}
-.hero-tile.is-flipped .tile-inner,.hero-tile.intro-turn .tile-inner{animation:none!important;transform:rotateY(180deg)}
+.hero-tile.intro-turn .tile-inner{animation:none!important;transform:rotateY(180deg)}
 .tile-front{transform:translateZ(8px);overflow:visible!important}
 .tile-front img{transform:translateZ(1px);filter:drop-shadow(0 1px 0 #fff0b0) drop-shadow(0 3px 0 #d5ad59) drop-shadow(0 5px 0 #8d621e) drop-shadow(0 8px 0 #4b320e) drop-shadow(0 13px 13px #000d) saturate(1.2) contrast(1.08)}
 .tile-back{transform:rotateY(180deg) translateZ(8px);overflow:visible!important;filter:drop-shadow(0 1px 0 #fff0b0) drop-shadow(0 3px 0 #d5ad59) drop-shadow(0 5px 0 #8d621e) drop-shadow(0 8px 0 #4b320e) drop-shadow(0 13px 13px #000d)}
@@ -494,7 +494,7 @@ footer{color:#85785e}
 .hero-tile.nba{left:51.30%!important;top:25.86%!important}
 .hero-tile.mlb{left:28.56%!important;top:54.11%!important}
 .tile-inner{animation:none!important;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.18,.78,.18,1)!important;will-change:transform}
-.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important}
+
 .hero-tile.intro-turn .tile-inner{transform:none!important}
 .tile-face{clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;overflow:hidden!important}
 .tile-front{transform:translateZ(7px)}
@@ -1796,23 +1796,38 @@ async function playHeroFlipSound(isReturn=false){
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   const inner=tile.querySelector(".tile-inner");
-  let flipped=tile.classList.contains("is-flipped");
+  let flipped=false;
+  let activeFlip=null;
   if(inner){
-   inner.style.setProperty("transform-style","preserve-3d","important");
-   inner.style.setProperty("transition","transform 1.28s cubic-bezier(.2,.72,.18,1)","important");
-   inner.style.setProperty("transform","rotateY("+(flipped?180:0)+"deg) translateZ(8px)","important");
+   inner.style.setProperty("transform-style","preserve-3d");
+   inner.style.animation="none";
+   inner.style.transform="rotateY(0deg) translateZ(8px)";
   }
-  tile.setAttribute("aria-pressed",flipped?"true":"false");
+  tile.setAttribute("aria-pressed","false");
   tile.addEventListener("click",function(){
+   if(!inner)return;
+   const current=getComputedStyle(inner).transform;
    flipped=!flipped;
+   const target="rotateY("+(flipped?180:0)+"deg) translateZ(8px)";
+   if(activeFlip){activeFlip.cancel();activeFlip=null;}
+   inner.style.animation="none";
+   inner.style.transition="none";
+   inner.style.transform=current==="none"?"rotateY("+(flipped?0:180)+"deg) translateZ(8px)":current;
+   void inner.offsetWidth;
+   activeFlip=inner.animate(
+    [{transform:inner.style.transform},{transform:target}],
+    {duration:1280,easing:"cubic-bezier(.2,.72,.18,1)",fill:"forwards"}
+   );
+   activeFlip.onfinish=function(){
+    inner.style.transform=target;
+    activeFlip.cancel();
+    activeFlip=null;
+   };
    tile.classList.toggle("is-flipped",flipped);
    tile.setAttribute("aria-pressed",flipped?"true":"false");
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
     :"Flip the "+tile.dataset.league+" diamond");
-   if(inner){
-    inner.style.setProperty("transform","rotateY("+(flipped?180:0)+"deg) translateZ(8px)","important");
-   }
    playHeroFlipSound(!flipped);
   });
  });
