@@ -1843,7 +1843,7 @@ async function playHeroFlipSound(){
    tile.setAttribute("aria-label",flipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
     :"Flip the "+tile.dataset.league+" diamond");
-   playHeroFlipSound(false);
+   playHeroFlipSound();
   });
  });
 })();
@@ -2338,7 +2338,7 @@ $("soundToggle").addEventListener("click",async function(){
   if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}
  }else{updateSoundButton();}
 });
-document.addEventListener("pointerdown",function(event){if(event.target&&event.target.closest&&event.target.closest("#soundToggle"))return;if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
+document.addEventListener("pointerdown",function(event){if(event.target&&event.target.closest&&event.target.closest("#soundToggle, .hero-tile"))return;if(soundEnabled&&!soundReady){soundReady=true;const AudioCtor=window.AudioContext||window.webkitAudioContext;if(AudioCtor){heroAudioContext=heroAudioContext||new AudioCtor();if(heroAudioContext.state==="suspended")heroAudioContext.resume().catch(function(){});}updateSoundButton();if(pendingAudioCelebration){pendingAudioCelebration=false;playCelebrationSound();}}},{once:true});
 $("enBtn").addEventListener("click",function(){applyLanguage("en")});
 $("esBtn").addEventListener("click",function(){applyLanguage("es")});
 $("hypotheticalAmount").value=userState.hypothetical||"";
