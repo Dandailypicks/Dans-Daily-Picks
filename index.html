@@ -1523,6 +1523,39 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object .h
 }
 </style>
 
+
+<style id="dp-actual-floating-emblem-fix">
+/* Apply the motion to the outer frame so the inner 45-degree artwork and tile geometry stay untouched. */
+html body .wrap main section.intro-stage div.diamond-object-wrap{
+ perspective:1800px!important;
+ transform-style:preserve-3d!important;
+ animation:dpWholeEmblemFloat 7s ease-in-out infinite!important;
+ will-change:transform;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object{
+ filter:drop-shadow(0 26px 24px rgba(0,0,0,.78)) drop-shadow(0 0 20px rgba(213,174,93,.18))!important;
+ transform-style:preserve-3d!important;
+}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object>img.diamond-base{
+ transform:translateZ(-9px)!important;
+ filter:
+  drop-shadow(0 -1px 0 #fff0c4)
+  drop-shadow(0 2px 0 #f2d58e)
+  drop-shadow(0 5px 0 #c18c37)
+  drop-shadow(0 8px 0 #704719)
+  drop-shadow(0 12px 8px #000d)
+  drop-shadow(0 0 13px #d5ae5d55)
+  saturate(1.18) contrast(1.08)!important;
+}
+@keyframes dpWholeEmblemFloat{
+ 0%,100%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(0deg)}
+ 50%{transform:translate3d(0,-14px,0) rotateX(1.15deg) rotateY(-1.4deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage div.diamond-object-wrap{animation:none!important;transform:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
