@@ -1568,6 +1568,10 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
   transition:none!important;
  }
 }
+/* Flip turns are driven by explicit 180-degree keyframes in initHeroTiles. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ transition:none!important;
+}
 </style>
 </head>
 <body>
@@ -1791,23 +1795,37 @@ async function playHeroFlipSound(isReturn=false){
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
-  let turnAngle=tile.classList.contains("is-flipped")?180:0;
   const inner=tile.querySelector(".tile-inner");
-  if(inner)inner.style.transform="rotateY("+turnAngle+"deg)";
+  let currentAngle=tile.classList.contains("is-flipped")?180:0;
+  let activeTurn=null;
   tile.addEventListener("click",function(){
-   const flipped=tile.classList.toggle("is-flipped");
-   // Keep increasing the angle so every click completes a full half-turn.
-   // 0→180 reveals the back; 180→360 returns to the front; then repeats.
-   turnAngle+=180;
-   if(inner)inner.style.transform="rotateY("+turnAngle+"deg)";
-   tile.setAttribute("aria-pressed",flipped?"true":"false");
-   tile.setAttribute("aria-label",flipped
+   const wasFlipped=tile.classList.contains("is-flipped");
+   const fromAngle=currentAngle;
+   const toAngle=wasFlipped?0:180;
+   tile.classList.toggle("is-flipped",!wasFlipped);
+   tile.setAttribute("aria-pressed",!wasFlipped?"true":"false");
+   tile.setAttribute("aria-label",!wasFlipped
     ?tile.dataset.league+" diamond revealed. Tap to flip back."
     :"Flip the "+tile.dataset.league+" diamond");
-   playHeroFlipSound(!flipped);
+   if(inner&&typeof inner.animate==="function"){
+    if(activeTurn)activeTurn.cancel();
+    // Animate explicit 180-degree paths in both directions. The class sets
+    // the resting face; WAAPI carries the tile through the complete turn.
+    activeTurn=inner.animate(
+     [{transform:"rotateY("+fromAngle+"deg)"},{transform:"rotateY("+toAngle+"deg)"}],
+     {duration:1280,easing:"cubic-bezier(.2,.72,.18,1)",fill:"forwards"}
+    );
+    activeTurn.onfinish=function(){
+     currentAngle=toAngle;
+     if(activeTurn){activeTurn.cancel();activeTurn=null;}
+    };
+   }else{
+    currentAngle=toAngle;
+   }
+   playHeroFlipSound(wasFlipped);
   });
  });
-})();
+})();;
 let lang=localStorage.getItem(STORE+"_lang")||"en";
 let feed=DEFAULT_FEED;
 let feedLoaded=false;
