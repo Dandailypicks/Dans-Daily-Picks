@@ -1640,6 +1640,43 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  }
 }
 </style>
+
+<style id="dp-reliable-flip-and-audio-v2">
+/* Final fix: both faces must remain rendered during the rotation.
+   Earlier legacy rules hid one face immediately on class change, making the flip look like a snap. */
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+ position:absolute!important;inset:0!important;
+ display:block!important;
+ transform:rotateY(0deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(0deg) translateZ(8px)!important;
+ transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+ transition:transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ -webkit-transition:-webkit-transform 1.28s cubic-bezier(.2,.72,.18,1)!important;
+ animation:none!important;-webkit-animation:none!important;
+ will-change:transform;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped span.tile-inner{
+ transform:rotateY(180deg) translateZ(8px)!important;
+ -webkit-transform:rotateY(180deg) translateZ(8px)!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-face{
+ position:absolute!important;inset:0!important;
+ opacity:1!important;visibility:visible!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front{
+ transform:translateZ(1px)!important;-webkit-transform:translateZ(1px)!important;
+}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-back{
+ transform:rotateY(180deg) translateZ(1px)!important;
+ -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-inner{
+  transition:none!important;-webkit-transition:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1737,7 +1774,7 @@ es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN
 };
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
-async function playHeroFlipSound(isReturn=false){
+async function playHeroFlipSound(){
  try{
   if(!soundEnabled)return;
   const AudioCtor=window.AudioContext||window.webkitAudioContext;
@@ -1746,120 +1783,48 @@ async function playHeroFlipSound(isReturn=false){
   const ctx=heroAudioContext;
   if(ctx.state==="suspended")await ctx.resume();
   if(ctx.state!=="running")return;
-  const start=ctx.currentTime+.015;
+  const start=ctx.currentTime+.012;
   const master=ctx.createGain();
-  master.gain.setValueAtTime(.72,start);
-  master.gain.setValueAtTime(.72,start+.78);
-  master.gain.exponentialRampToValueAtTime(.0001,start+1.08);
+  master.gain.setValueAtTime(.58,start);
+  master.gain.setValueAtTime(.58,start+.34);
+  master.gain.exponentialRampToValueAtTime(.0001,start+.58);
   master.connect(ctx.destination);
-
-  // Alternate return flip: a brighter, shorter air sweep and a neat mechanical catch.
-  if(isReturn){
-   const duration=.7;
-   const length=Math.floor(ctx.sampleRate*duration);
-   const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-   const data=buffer.getChannelData(0);
-   for(let i=0;i<length;i++){
-    const x=i/length;
-    const envelope=Math.max(0,Math.min(1,x/.1,(1-x)/.16));
-    data[i]=(Math.random()*2-1)*envelope;
-   }
-   const source=ctx.createBufferSource();
-   const filter=ctx.createBiquadFilter();
-   const gain=ctx.createGain();
-   source.buffer=buffer;
-   filter.type="bandpass";
-   filter.Q.setValueAtTime(1.25,start);
-   filter.frequency.setValueAtTime(260,start);
-   filter.frequency.exponentialRampToValueAtTime(4700,start+.48);
-   filter.frequency.exponentialRampToValueAtTime(720,start+duration);
-   gain.gain.setValueAtTime(.0001,start);
-   gain.gain.linearRampToValueAtTime(.2,start+.2);
-   gain.gain.setValueAtTime(.13,start+.43);
-   gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-   source.connect(filter);filter.connect(gain);gain.connect(master);
-   source.start(start);source.stop(start+duration);
-   const lockAt=start+.66;
-   const body=ctx.createOscillator(),bodyGain=ctx.createGain();
-   body.type="sine";body.frequency.setValueAtTime(112,lockAt);
-   body.frequency.exponentialRampToValueAtTime(48,lockAt+.09);
-   bodyGain.gain.setValueAtTime(.0001,lockAt);
-   bodyGain.gain.exponentialRampToValueAtTime(.15,lockAt+.005);
-   bodyGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.13);
-   body.connect(bodyGain);bodyGain.connect(master);
-   body.start(lockAt);body.stop(lockAt+.14);
-   const click=ctx.createOscillator(),clickFilter=ctx.createBiquadFilter(),clickGain=ctx.createGain();
-   click.type="triangle";click.frequency.setValueAtTime(1950,lockAt);
-   click.frequency.exponentialRampToValueAtTime(610,lockAt+.026);
-   clickFilter.type="highpass";clickFilter.frequency.setValueAtTime(1050,lockAt);
-   clickGain.gain.setValueAtTime(.0001,lockAt);
-   clickGain.gain.exponentialRampToValueAtTime(.08,lockAt+.002);
-   clickGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.046);
-   click.connect(clickFilter);clickFilter.connect(clickGain);clickGain.connect(master);
-   click.start(lockAt);click.stop(lockAt+.052);
-   return;
-  }
-
-  // 7A-1 CLEAN CUT: a smooth, rising air-cut sweep followed by one crisp lock.
-  const duration=.88;
-  const length=Math.floor(ctx.sampleRate*duration);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-  const data=buffer.getChannelData(0);
+  // 7A-1 Clean Cut: one short, smooth rising air sweep and a crisp mechanical catch.
+  const duration=.43,length=Math.floor(ctx.sampleRate*duration);
+  const buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
   for(let i=0;i<length;i++){
    const x=i/length;
-   const envelope=Math.max(0,Math.min(1,x/.12,(1-x)/.19));
-   data[i]=(Math.random()*2-1)*envelope;
+   const envelope=Math.max(0,Math.min(1,x/.10,(1-x)/.15));
+   samples[i]=(Math.random()*2-1)*envelope;
   }
-  const source=ctx.createBufferSource();
-  const sweepFilter=ctx.createBiquadFilter();
-  const sweepGain=ctx.createGain();
-  source.buffer=buffer;
-  sweepFilter.type="bandpass";
-  sweepFilter.Q.setValueAtTime(1.1,start);
-  sweepFilter.frequency.setValueAtTime(230,start);
-  sweepFilter.frequency.exponentialRampToValueAtTime(4100,start+.62);
-  sweepFilter.frequency.exponentialRampToValueAtTime(500,start+duration);
-  sweepGain.gain.setValueAtTime(.0001,start);
-  sweepGain.gain.linearRampToValueAtTime(.22,start+.25);
-  sweepGain.gain.setValueAtTime(.14,start+.57);
-  sweepGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  source.connect(sweepFilter);
-  sweepFilter.connect(sweepGain);
-  sweepGain.connect(master);
-  source.start(start);
-  source.stop(start+duration);
-
-  const lockAt=start+.82;
-  const body=ctx.createOscillator();
-  const bodyGain=ctx.createGain();
-  body.type="sine";
-  body.frequency.setValueAtTime(105,lockAt);
-  body.frequency.exponentialRampToValueAtTime(42,lockAt+.11);
-  bodyGain.gain.setValueAtTime(.0001,lockAt);
-  bodyGain.gain.exponentialRampToValueAtTime(.19,lockAt+.006);
-  bodyGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.16);
-  body.connect(bodyGain);
-  bodyGain.connect(master);
-  body.start(lockAt);
-  body.stop(lockAt+.17);
-
-  const click=ctx.createOscillator();
-  const clickFilter=ctx.createBiquadFilter();
-  const clickGain=ctx.createGain();
-  click.type="triangle";
-  click.frequency.setValueAtTime(1800,lockAt);
-  click.frequency.exponentialRampToValueAtTime(550,lockAt+.03);
-  clickFilter.type="highpass";
-  clickFilter.frequency.setValueAtTime(900,lockAt);
-  clickGain.gain.setValueAtTime(.0001,lockAt);
-  clickGain.gain.exponentialRampToValueAtTime(.085,lockAt+.002);
-  clickGain.gain.exponentialRampToValueAtTime(.0001,lockAt+.052);
-  click.connect(clickFilter);
-  clickFilter.connect(clickGain);
-  clickGain.connect(master);
-  click.start(lockAt);
-  click.stop(lockAt+.06);
- }catch(e){/* Sound is optional; tile flipping remains functional if audio is unavailable. */}
+  const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),noiseGain=ctx.createGain();
+  noise.buffer=buffer;filter.type="bandpass";filter.Q.value=1.15;
+  filter.frequency.setValueAtTime(320,start);
+  filter.frequency.exponentialRampToValueAtTime(3600,start+.29);
+  filter.frequency.exponentialRampToValueAtTime(850,start+duration);
+  noiseGain.gain.setValueAtTime(.0001,start);
+  noiseGain.gain.linearRampToValueAtTime(.17,start+.17);
+  noiseGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);
+  noise.start(start);noise.stop(start+duration);
+  const hit=start+.36;
+  const osc=ctx.createOscillator(),tone=ctx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(118,hit);
+  osc.frequency.exponentialRampToValueAtTime(52,hit+.085);
+  tone.gain.setValueAtTime(.0001,hit);
+  tone.gain.linearRampToValueAtTime(.13,hit+.006);
+  tone.gain.exponentialRampToValueAtTime(.0001,hit+.12);
+  osc.connect(tone);tone.connect(master);osc.start(hit);osc.stop(hit+.13);
+  const tick=ctx.createOscillator(),tickFilter=ctx.createBiquadFilter(),tickGain=ctx.createGain();
+  tick.type="triangle";tick.frequency.setValueAtTime(1650,hit);
+  tick.frequency.exponentialRampToValueAtTime(620,hit+.025);
+  tickFilter.type="highpass";tickFilter.frequency.value=950;
+  tickGain.gain.setValueAtTime(.0001,hit);
+  tickGain.gain.linearRampToValueAtTime(.055,hit+.003);
+  tickGain.gain.exponentialRampToValueAtTime(.0001,hit+.045);
+  tick.connect(tickFilter);tickFilter.connect(tickGain);tickGain.connect(master);
+  tick.start(hit);tick.stop(hit+.05);
+ }catch(e){/* Audio is optional; tile flipping remains functional if unavailable. */}
 }
 (function initHeroTiles(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
