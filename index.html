@@ -1441,13 +1441,10 @@ html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-til
  justify-content:center!important;gap:5px!important;text-align:center!important;
  transform:none!important;
 }
-html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile:not(.is-flipped) span.tile-back{
- opacity:0!important;visibility:hidden!important;
-}
-html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile.is-flipped span.tile-front{
- opacity:0!important;visibility:hidden!important;
-}
-html body .wrap main section.intro-stage div.diamond-object-wrap button.hero-tile.is-flipped span.tile-back{
+/* Keep both sides rendered throughout rotation; hiding either face on state change causes a snap. */
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile:not(.is-flipped) span.tile-back,
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile.is-flipped span.tile-front,
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile.is-flipped span.tile-back{
  opacity:1!important;visibility:visible!important;
 }
 @media(max-width:600px){
