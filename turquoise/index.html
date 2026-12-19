@@ -197,6 +197,43 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
  .hero-copy{max-width:340px;font-size:13px}
 }
 
+
+/* Stone lore editorial section */
+.lore{background:linear-gradient(180deg,#050505 0%,#090b0b 52%,#050505 100%);border-top:1px solid rgba(199,166,107,.22);border-bottom:1px solid rgba(199,166,107,.22)}
+.lore .section-head{max-width:850px;margin:0 auto 54px;text-align:center}
+.lore .section-head>p:last-child{max-width:720px;margin:18px auto 0;color:#bcb9b0}
+.lore-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;margin:0 0 42px}
+.lore-quote{padding:34px;background:linear-gradient(140deg,rgba(18,153,158,.13),rgba(199,166,107,.06));border:1px solid rgba(199,166,107,.35)}
+.lore-mark{font-family:Georgia,serif;font-size:62px;line-height:.7;color:#70d8d8}
+.lore-quote p{font:italic 25px/1.35 Georgia,serif;color:#eee5d7;margin:16px 0}
+.lore-quote small{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#9daba7}
+.lore-copy p{color:#c1c1ba;font-size:14px;line-height:1.9}
+.lore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lore-card{padding:25px 22px;background:linear-gradient(150deg,#111311,#080909);border:1px solid rgba(199,166,107,.25);min-height:300px}
+.lore-number{font-size:9px;letter-spacing:.17em;color:#79d9d9}
+.lore-card h3,.lore-history h3,.lore-birth h3,.lore-gematria h3,.lore-links h3{font:26px/1.2 Georgia,serif;color:#eee6d8;margin:18px 0 12px}
+.lore-card p,.lore-history p,.lore-birth p,.lore-gematria p{font-size:13px;line-height:1.85;color:#b9bdb7}
+.lore-card .lore-prompt{border-top:1px solid rgba(199,166,107,.2);padding-top:14px;color:#86d8d6;font-style:italic}
+.lore-history{display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;margin:78px 0 60px;padding:40px 0;border-top:1px solid rgba(199,166,107,.25);border-bottom:1px solid rgba(199,166,107,.25)}
+.lore-story{padding:0 0 18px 20px;margin-bottom:18px;border-left:2px solid rgba(35,190,194,.6)}
+.lore-story b{color:#e6d7b9;font:18px Georgia,serif}
+.lore-story p{margin:6px 0 0}
+.lore-birth{display:grid;grid-template-columns:1fr .8fr;gap:36px;align-items:center;padding:38px;background:linear-gradient(120deg,rgba(18,153,158,.1),rgba(199,166,107,.07));border:1px solid rgba(199,166,107,.3)}
+.lore-birth-note{display:flex;flex-direction:column;align-items:center;text-align:center;padding:25px;border:1px solid rgba(199,166,107,.35);background:#050606}
+.lore-birth-note span{font-size:10px;letter-spacing:.22em;color:#7cd8d8}
+.lore-birth-note strong{font:42px Georgia,serif;color:#eee2c9;margin:9px 0}
+.lore-birth-note small{color:#aeb4ad;font-size:11px}
+.lore-birth-note .zodiac-pair{margin-top:20px;color:#c5aa79}
+.lore-gematria{max-width:850px;margin:65px auto;padding:36px;border-left:2px solid #21b9bd;background:rgba(255,255,255,.025)}
+.lore-gematria h3{margin-top:8px}
+.lore-gematria em{color:#8de1df}
+.lore-links{padding:30px 0;border-top:1px solid rgba(199,166,107,.25)}
+.lore-links a{display:block;width:fit-content;color:#8cdddc;padding:10px 0;border-bottom:1px solid rgba(199,166,107,.18);font-size:13px}
+.lore-links a:hover{color:#f0d8a8}
+.lore-disclaimer{font-size:10px;line-height:1.7;color:#818b87;max-width:950px;margin:35px auto 0}
+@media(max-width:900px){.lore-grid{grid-template-columns:repeat(2,1fr)}.lore-intro,.lore-history,.lore-birth{grid-template-columns:1fr}}
+@media(max-width:560px){.lore-grid{grid-template-columns:1fr}.lore-card{min-height:0}.lore-birth{padding:22px}.lore-quote p{font-size:21px}.lore-gematria{padding:24px 20px;margin:45px auto}}
+
 </style>
 </head>
 <body>
@@ -212,7 +249,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
     </div>
   </div>
   <nav class="nav-row" id="mainNav" aria-label="Main navigation">
-    <a href="#home">Home</a><a href="#collection">Collection</a><a href="#story">Our point of view</a><a href="#details">Shopping details</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#collection">Collection</a><a href="#story">Our point of view</a><a href="#stone-lore">Stone lore</a><a href="#details">Shopping details</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
 </header>
 <main>
@@ -266,6 +303,53 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
   <div class="story-copy"><p class="eyebrow">The point of view</p><h2>Character in every <em>detail.</em></h2><p class="large-copy">A distinctive palette. A confident silhouette. A style that feels at home in the Southwest.</p><p>Turquoise Jewelry Man brings together bold turquoise color, silver-toned detail, and a dark, refined visual language. The focus here is simple: give every piece room to be seen, and give every customer the information needed to choose with confidence.</p><a class="btn secondary" href="#contact">Start a conversation <span>↗</span></a></div>
  </div>
 </section>
+
+<section class="section lore" id="stone-lore">
+ <div class="section-inner">
+  <div class="section-head">
+   <p class="eyebrow">The meaning behind the stone</p>
+   <h2>More than a color.<br><em>A story carried close.</em></h2>
+   <p>Across centuries and cultures, turquoise has been treasured not only for its unmistakable blue-green beauty, but for the meaning people have placed in it: protection, good fortune, peace, clear expression, and a connection to sky and water.</p>
+  </div>
+  <div class="lore-intro">
+   <div class="lore-quote"><span class="lore-mark">“</span><p>For those who wear it with intention, turquoise can become a reminder to move through the world with courage, clarity, and an open heart.</p><small>A modern reflection inspired by the stone's long history</small></div>
+   <div class="lore-copy"><p>In spiritual and crystal traditions, turquoise is often chosen as a personal talisman: a companion for travel, a symbol of protection, and a reminder to speak honestly and trust one's inner direction. Some wear it when beginning a new chapter; others choose it to mark a meaningful relationship, a journey, or a promise to themselves.</p><p>These are traditions, stories, and personal meanings—not medical claims or guarantees. The value of a talisman is also in the intention its wearer gives it.</p></div>
+  </div>
+  <div class="lore-grid">
+   <article class="lore-card"><span class="lore-number">01 / PROTECTION</span><h3>A traveler's talisman</h3><p>For centuries, people have worn turquoise as a protective charm. The Gemological Institute of America records historical beliefs that it guarded travelers from falls and misfortune. Persian traditions also placed turquoise on horse bridles and personal objects as a sign of protection.</p><p class="lore-prompt">Choose it as a symbol when you are setting out, taking a leap, or entering unfamiliar territory.</p></article>
+   <article class="lore-card"><span class="lore-number">02 / PEACE & BALANCE</span><h3>Sky, water, stillness</h3><p>The Museum of Indian Arts and Culture describes turquoise as a stone associated in Southwestern traditions with sky, water, health, protection, and the hope for security and beauty. Its blue-green color has long invited reflection on renewal, abundance, and life's essential elements.</p><p class="lore-prompt">A meaningful keepsake for moments when you want to return to calm, balance, and perspective.</p></article>
+   <article class="lore-card"><span class="lore-number">03 / VOICE & INSIGHT</span><h3>Speak with clarity</h3><p>In contemporary crystal practice, turquoise is often associated with communication, truth, wisdom, and self-expression. Let it serve as a personal reminder to say what matters, listen closely, and act in alignment with your values.</p><p class="lore-prompt">Consider it when you are preparing for an important conversation or choosing a new direction.</p></article>
+   <article class="lore-card"><span class="lore-number">04 / GOOD FORTUNE</span><h3>A symbol of possibility</h3><p>Turquoise has been linked with good fortune across several traditions. The GIA records Tibetan beliefs connecting the gem with good fortune and protection, as well as a Hindu mystical tradition involving the sight of turquoise after the new moon.</p><p class="lore-prompt">Wear it as an emblem of hope, gratitude, and the opportunities you are ready to meet.</p></article>
+  </div>
+  <div class="lore-history">
+   <div><p class="eyebrow">Stories held in the stone</p><h3>Echoes from across the world</h3><p>Turquoise carries a remarkable human history. These are documented cultural beliefs and practices—not promises that the stone causes an outcome.</p></div>
+   <div class="lore-story-list">
+    <div class="lore-story"><b>Ancient Egypt</b><p>Turquoise was treasured in royal adornment and appears in the funerary mask of Tutankhamun. The GIA notes that Egyptian turquoise was called <i>mefkat</i>, a word associated with joy and delight.</p></div>
+    <div class="lore-story"><b>Persia and the wider Middle East</b><p>For generations, turquoise was set into jewelry and objects associated with protection and victory. Its sky-blue color also became a powerful architectural and spiritual symbol.</p></div>
+    <div class="lore-story"><b>Southwestern Indigenous traditions</b><p>The Museum of Indian Arts and Culture documents turquoise's ceremonial and trading history across the Southwest. It records Pueblo associations with rain and growing seasons, and Navajo connections to protection, health, and important life ceremonies. These traditions are distinct and belong to the communities that carry them.</p></div>
+    <div class="lore-story"><b>Tibet</b><p>The GIA describes turquoise as a national treasure in Tibet, where it has been associated with health, good fortune, peace, and protection from evil.</p></div>
+   </div>
+  </div>
+  <div class="lore-birth">
+   <div><p class="eyebrow">Birthstone & zodiac</p><h3>Born in December?</h3><p>Turquoise is one of the recognized December birthstones, alongside tanzanite and zircon. It makes a meaningful birthday gift for anyone born in December—and is especially often paired in modern zodiac and crystal guides with Sagittarius, the sign of the archer.</p><p>December also includes Capricorn. Zodiac gemstone lists vary by tradition, so choose the stone whose color, story, and symbolism resonate with the person wearing it.</p></div>
+   <div class="lore-birth-note"><span>DECEMBER</span><strong>Turquoise</strong><small>Traditional birthstone · 11th anniversary gemstone</small><span class="zodiac-pair">SAGITTARIUS · CAPRICORN</span></div>
+  </div>
+  <div class="lore-gematria">
+   <p class="eyebrow">For the symbol-minded</p><h3>Intention, language & gematria</h3>
+   <p>Gematria invites us to contemplate the numerical relationships carried by letters and words. The spelling, alphabet, and method matter—there is no single universally accepted gematria value for the English word “turquoise.” Rather than present an invented number as ancient fact, we invite you to bring your own chosen word or intention to the stone: <em>protection, wisdom, courage, peace, truth, or renewal.</em></p>
+   <p>Let the piece become a physical reminder of the meaning you choose to carry.</p>
+  </div>
+  <div class="lore-links">
+   <p class="eyebrow">Read the history for yourself</p><h3>Explore the sources</h3>
+   <a href="https://www.gia.edu/birthstones/december-birthstones" target="_blank" rel="noopener noreferrer">GIA — December birthstones, history & folklore ↗</a>
+   <a href="https://www.gia.edu/turquoise" target="_blank" rel="noopener noreferrer">GIA — Turquoise: gem encyclopedia ↗</a>
+   <a href="https://media.newmexicoculture.org/press_releases.php?action=detail&releaseID=292" target="_blank" rel="noopener noreferrer">Museum of Indian Arts and Culture — Turquoise, Water, Sky ↗</a>
+   <a href="https://www.americangemsociety.org/legends-and-folklore-of-turquoise/" target="_blank" rel="noopener noreferrer">American Gem Society — Turquoise folklore & history ↗</a>
+  </div>
+  <p class="lore-disclaimer">The spiritual meanings described here reflect historical beliefs, cultural traditions, and contemporary personal practices. They are offered for inspiration and are not scientific or medical claims. Turquoise is not a treatment for illness and does not guarantee protection, healing, or good fortune. We honor the distinct Indigenous cultures whose histories with turquoise should not be reduced to a single universal belief.</p>
+ </div>
+</section>
+
 <section class="section detail-band" id="details">
  <div class="section-inner">
   <div class="section-head"><p class="eyebrow">The details matter</p><h2>A thoughtful way to <em>choose.</em></h2><p>Great presentation is only the beginning. The details of each individual piece should be clear before purchase.</p></div>
