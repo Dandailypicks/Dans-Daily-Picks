@@ -3116,6 +3116,36 @@ window.addEventListener("focus",function(){loadFeed()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)loadFeed()});
 setInterval(function(){if(!document.hidden)loadFeed()},60000);
 </script>
+
+<style id="dp-final-cutout-d-registration-v53">
+/* Final logo cleanup: reveal the D itself, not the black rectangular source-image canvas. */
+html body #dp-identity-stage .diamond-object-wrap{
+  background:transparent!important;
+  isolation:isolate!important;
+}
+html body #dp-identity-stage img.d-frame-art{
+  display:block!important;background:transparent!important;
+  mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+  filter:none!important;opacity:1!important;visibility:visible!important;
+}
+/* Remove filters that cast a rectangular shadow around opaque source artwork. */
+html body #dp-identity-stage .hero-tile .tile-front img{
+  background:transparent!important;
+  mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+  filter:none!important;
+}
+/* Undo the inward .92 shrink so the four panels meet in the D's center. */
+html body #dp-identity-stage .diamond-object{
+  transform:none!important;-webkit-transform:none!important;
+  transform-origin:50% 50%!important;-webkit-transform-origin:50% 50%!important;
+  background:transparent!important;
+}
+html body #dp-identity-stage .hero-tile.nfl{left:29.82%!important;top:1.01%!important;width:40.2%!important;height:39.3%!important}
+html body #dp-identity-stage .hero-tile.nhl{left:10.22%!important;top:20.17%!important;width:40.2%!important;height:39.3%!important}
+html body #dp-identity-stage .hero-tile.nba{left:49.82%!important;top:20.17%!important;width:40.2%!important;height:39.3%!important}
+html body #dp-identity-stage .hero-tile.mlb{left:29.82%!important;top:58.49%!important;width:40.2%!important;height:39.3%!important}
+</style>
+
 </body>
 </html>
 
