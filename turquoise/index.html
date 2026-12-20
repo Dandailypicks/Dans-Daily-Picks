@@ -267,6 +267,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 .gematria-pendant-preview svg{display:block;width:min(100%,230px);height:auto;margin:0 auto;filter:drop-shadow(0 13px 17px rgba(0,0,0,.65))}
 .gematria-pendant-preview .preview-label{display:block;margin-top:5px;color:#c9b98f;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
 .gematria-card .gematria-pendant-preview{margin:13px -4px 14px;padding:9px 7px 8px}
+.gematria-card .symbol-mark{font-size:10px;letter-spacing:.16em;text-transform:uppercase;min-height:18px;color:#8fe8e6}
 .gematria-card .gematria-pendant-preview svg{width:min(100%,170px)}
 .gematria-card .gematria-pendant-preview .preview-label{font-size:7px}
 .gematria-order>div .gematria-pendant-preview{max-width:330px}
@@ -727,7 +728,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
     const kind=document.createElement('span');kind.className='kind';kind.textContent=item.kind;
     const num=document.createElement('div');num.className='number';num.textContent=item.number;
     const total=document.createElement('small');total.style.cssText='color:#8b9991;font-size:9px';total.textContent='LETTER / DATE TOTAL: '+item.raw;
-    const mark=document.createElement('div');mark.className='symbol-mark';mark.textContent=symbol.mark;
+    const mark=document.createElement('div');mark.className='symbol-mark';mark.textContent=symbol.name;
     const productPreview=document.createElement('div');productPreview.className='gematria-pendant-preview';productPreview.innerHTML='<span class="preview-label">Pendant concept</span>'+pendantMarkup(symbol);
     const title=document.createElement('h4');title.textContent=symbol.name;
     const meaning=document.createElement('p');meaning.textContent=symbol.meaning;
