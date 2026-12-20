@@ -255,6 +255,17 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 @media(max-width:620px){.himatria-shell{grid-template-columns:1fr;padding:18px}.himatria-intro-art{min-height:240px}.himatria-result-heading{align-items:flex-start;flex-direction:column}.himatria-total{text-align:left}.himatria-cards{grid-template-columns:1fr 1fr;gap:9px}.himatria-card{padding:15px 12px}.himatria-card h4{font-size:20px}.himatria-card p{min-height:105px}.himatria-card .number{font-size:43px}}
 @media(max-width:390px){.himatria-cards{grid-template-columns:1fr}.himatria-card p{min-height:0}}
 
+
+/* Himatria made-to-order pendant visualizer */
+.himatria-pendant-preview{margin:15px 0 18px;padding:18px 14px 13px;background:radial-gradient(ellipse at 50% 38%,rgba(33,164,166,.16),rgba(3,6,6,.92) 68%);border:1px solid rgba(199,166,107,.28);text-align:center;overflow:hidden}
+.himatria-pendant-preview svg{display:block;width:min(100%,230px);height:auto;margin:0 auto;filter:drop-shadow(0 13px 17px rgba(0,0,0,.65))}
+.himatria-pendant-preview .preview-label{display:block;margin-top:5px;color:#c9b98f;font-size:8px;letter-spacing:.2em;text-transform:uppercase}
+.himatria-card .himatria-pendant-preview{margin:13px -4px 14px;padding:9px 7px 8px}
+.himatria-card .himatria-pendant-preview svg{width:min(100%,170px)}
+.himatria-card .himatria-pendant-preview .preview-label{font-size:7px}
+.himatria-order>div .himatria-pendant-preview{max-width:330px}
+.himatria-pendant-preview .pendant-caption{color:#9caaa2;font:italic 12px Georgia,serif;margin-top:3px}
+
 </style>
 </head>
 <body>
@@ -300,7 +311,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    <div class="himatria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="himatriaGreeting">Your four symbolic pathways</h3><p id="himatriaSummary"></p></div><div class="himatria-total"><span>FOUR PATHWAYS</span><strong id="himatriaDateLabel">—</strong></div></div>
    <div class="himatria-cards" id="himatriaCards"></div>
    <div class="himatria-order" id="himatriaOrder">
-    <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p></div>
+    <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p><div class="himatria-pendant-preview" id="himatriaChosenPreview" aria-live="polite"><span class="preview-label">Your turquoise & silver design preview</span><div class="pendant-caption">North Star · custom pendant concept</div></div></div>
     <form id="himatriaOrderForm" class="himatria-order-form">
      <label for="himatriaSelected">Your chosen symbol</label><select id="himatriaSelected" required></select>
      <label for="himatriaFinish">Metal and stone finish</label><select id="himatriaFinish"><option>Sterling silver with turquoise accent</option><option>Turquoise inlay with sterling silver</option><option>Sterling silver only</option><option>Premium natural turquoise (subject to availability)</option></select>
@@ -560,6 +571,32 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
   8:{name:'Sun Emblem',mark:'☼',meaning:'Confidence, ambition, and abundance as an aspiration.'},
   9:{name:'Ankh',mark:'☥',meaning:'Life, compassion, and enduring spirit.'}
  };
+ const pendantMarkup = symbol => {
+   const safeMark = symbol.mark;
+   return '<svg viewBox="0 0 240 280" role="img" aria-label="'+symbol.name+' turquoise and silver pendant concept">' +
+    '<defs><radialGradient id="stoneGlow" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#a5f2e8"/><stop offset=".28" stop-color="#35b9b5"/><stop offset=".7" stop-color="#087b82"/><stop offset="1" stop-color="#03434a"/></radialGradient>' +
+    '<linearGradient id="silverMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf0"/><stop offset=".22" stop-color="#9c9b98"/><stop offset=".48" stop-color="#f8f5e9"/><stop offset=".72" stop-color="#777d7d"/><stop offset="1" stop-color="#e8e2d5"/></linearGradient>' +
+    '<linearGradient id="chainMetal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#777"/><stop offset=".5" stop-color="#f7f2e6"/><stop offset="1" stop-color="#777"/></linearGradient>' +
+    '<filter id="stoneShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
+    '<path d="M83 10 C86 58 102 73 120 88 C138 73 154 58 157 10" fill="none" stroke="url(#chainMetal)" stroke-width="3.2"/>' +
+    '<path d="M89 10 C93 50 105 66 120 78 C135 66 147 50 151 10" fill="none" stroke="#d7d4ca" stroke-width=".7" opacity=".75"/>' +
+    '<ellipse cx="120" cy="148" rx="69" ry="82" fill="#000" opacity=".55" filter="url(#stoneShadow)"/>' +
+    '<path d="M120 72 C131 72 138 82 139 91 L145 101 C176 109 194 134 194 162 C194 202 162 235 120 244 C78 235 46 202 46 162 C46 134 64 109 95 101 L101 91 C102 82 109 72 120 72Z" fill="url(#silverMetal)" stroke="#f5f0e3" stroke-width="2"/>' +
+    '<path d="M120 86 C130 86 134 95 135 104 C165 111 181 133 181 162 C181 194 155 221 120 230 C85 221 59 194 59 162 C59 133 75 111 105 104 C106 95 110 86 120 86Z" fill="#303b3a" stroke="#6e7775" stroke-width="2"/>' +
+    '<path d="M120 94 C129 94 132 102 133 110 C159 116 173 136 173 162 C173 189 151 212 120 221 C89 212 67 189 67 162 C67 136 81 116 107 110 C108 102 111 94 120 94Z" fill="url(#stoneGlow)" stroke="#d8d3c6" stroke-width="2"/>' +
+    '<path d="M80 133 C94 125 99 137 109 132 S128 121 138 130 S154 140 163 133 M76 165 C90 155 99 171 110 163 S131 151 141 161 S155 173 166 165 M88 192 C99 184 108 197 119 190 S139 181 151 190" fill="none" stroke="#b8e8dc" stroke-width="2" opacity=".48"/>' +
+    '<path d="M82 116 C95 109 107 110 116 114" fill="none" stroke="#fff" stroke-width="2" opacity=".36" stroke-linecap="round"/>' +
+    '<text x="120" y="171" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="'+(safeMark.length>1?37:49)+'" fill="#f5f0df" stroke="#315d5b" stroke-width="1.4" paint-order="stroke" filter="url(#stoneShadow)">'+safeMark+'</text>' +
+    '<text x="120" y="171" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="'+(safeMark.length>1?37:49)+'" fill="#fff8e7">'+safeMark+'</text>' +
+    '<path d="M120 73 L120 86 M106 103 Q120 96 134 103" fill="none" stroke="#fff" stroke-width="1.3" opacity=".7"/>' +
+    '<circle cx="120" cy="78" r="5" fill="url(#silverMetal)" stroke="#fff" stroke-width="1"/>' +
+    '</svg>';
+ };
+ const updatePendantPreview = symbol => {
+   const root=$('#himatriaChosenPreview');
+   if(!root || !symbol) return;
+   root.innerHTML='<span class="preview-label">Your turquoise & silver design preview</span>'+pendantMarkup(symbol)+'<div class="pendant-caption">'+symbol.name+' · custom pendant concept</div>';
+ };
  const reduceNumber = n => { while(n>9 && n!==11 && n!==22 && n!==33) n=String(n).split('').reduce((a,d)=>a+Number(d),0); return n; };
  const letterTotal = value => [...value.toUpperCase()].reduce((sum,ch)=>sum+(ch>='A'&&ch<='Z'?ch.charCodeAt(0)-64:0),0);
  const nameValue = (name,test) => [...name.toUpperCase()].reduce((sum,ch)=>sum+(ch>='A'&&ch<='Z'&&test(ch)?ch.charCodeAt(0)-64:0),0);
@@ -595,15 +632,18 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
     const num=document.createElement('div');num.className='number';num.textContent=item.number;
     const total=document.createElement('small');total.style.cssText='color:#8b9991;font-size:9px';total.textContent='LETTER / DATE TOTAL: '+item.raw;
     const mark=document.createElement('div');mark.className='symbol-mark';mark.textContent=symbol.mark;
+    const productPreview=document.createElement('div');productPreview.className='himatria-pendant-preview';productPreview.innerHTML='<span class="preview-label">Pendant concept</span>'+pendantMarkup(symbol);
     const title=document.createElement('h4');title.textContent=symbol.name;
     const meaning=document.createElement('p');meaning.textContent=symbol.meaning;
-    const choose=document.createElement('button');choose.type='button';choose.textContent='Choose this symbol';choose.addEventListener('click',()=>{select.value=String(index);cardsRoot.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.textContent='Choose this symbol'});choose.classList.add('selected');choose.textContent='Selected for your design';$('#himatriaOrder').scrollIntoView({behavior:'smooth',block:'center'});});
-    card.append(kind,num,total,mark,title,meaning,choose);cardsRoot.append(card);
+    const choose=document.createElement('button');choose.type='button';choose.textContent='Choose this symbol';choose.addEventListener('click',()=>{select.value=String(index);cardsRoot.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.textContent='Choose this symbol'});choose.classList.add('selected');choose.textContent='Selected for your design';updatePendantPreview(symbol);$('#himatriaOrder').scrollIntoView({behavior:'smooth',block:'center'});});
+    card.append(kind,num,total,mark,productPreview,title,meaning,choose);cardsRoot.append(card);
     const option=document.createElement('option');option.value=String(index);option.textContent=symbol.name+' — '+item.kind+' ('+item.number+')';select.append(option);
    });
+   if(values[0]) updatePendantPreview(values[0].symbol);
    $('#himatriaResults').hidden=false;
    $('#himatriaResults').scrollIntoView({behavior:'smooth',block:'start'});
  });
+ $('#himatriaSelected').addEventListener('change',()=>{if(himatriaProfile){const item=himatriaProfile.values[Number($('#himatriaSelected').value)];if(item)updatePendantPreview(item.symbol);}});
  $('#himatriaOrderForm').addEventListener('submit',e=>{
    e.preventDefault();
    if(!himatriaProfile)return;
