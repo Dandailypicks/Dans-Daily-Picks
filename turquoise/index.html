@@ -491,11 +491,11 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    </form>
    <div class="gematria-intro-art">
     <div class="gematria-orbit"><span>✧</span><b>NAME</b><i>✦</i><b>NUMBER</b><span>✧</span></div>
-    <p>Four pathways. Four symbols. One that may feel meaningful to you.</p>
+    <p>Three personal numbers. Three symbols. One custom piece designed around your choice.</p>
    </div>
   </div>
   <div id="gematriaResults" class="gematria-results" hidden aria-live="polite">
-   <div class="gematria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="gematriaGreeting">Your four symbolic pathways</h3><p id="gematriaSummary"></p></div><div class="gematria-total"><span>FOUR PATHWAYS</span><strong id="gematriaDateLabel">—</strong></div></div>
+   <div class="gematria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="gematriaGreeting">Your three personal numbers</h3><p id="gematriaSummary"></p></div><div class="gematria-total"><span>THREE NUMBERS</span><strong id="gematriaDateLabel">—</strong></div></div>
    <div class="gematria-cards" id="gematriaCards"></div>
    <div class="gematria-order" id="gematriaOrder">
     <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p><div class="gematria-pendant-preview" id="gematriaChosenPreview" aria-live="polite"><span class="preview-label">Your turquoise & silver design preview</span><div class="pendant-caption">North Star · custom pendant concept</div></div></div>
@@ -743,20 +743,16 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
     const option=document.createElement('option');option.value=String(index);option.textContent=symbol.name+' — '+item.kind+' ('+item.number+')';select.append(option);
    });
    if(values[0]) updatePendantPreview(values[0].symbol);
-   // Make the fourth tile the customization and quote panel.
-   const orderPanel=$('#gematriaOrder');
-   const previewColumn=orderPanel.firstElementChild;
-   const preview=previewColumn.querySelector('#gematriaChosenPreview');
-   const orderForm=$('#gematriaOrderForm');
+   // Keep the full custom-design section in its original place below the result cards.
    const customCard=document.createElement('article');
    customCard.className='gematria-card gematria-custom-card';
    const customKicker=document.createElement('span');customKicker.className='kind';customKicker.textContent='MAKE IT YOURS';
    const customTitle=document.createElement('h4');customTitle.textContent='Customize your piece';
-   const customCopy=document.createElement('p');customCopy.textContent='Choose the finish, pendant size, and chain. Request a final price before anything is made.';
-   const priceBox=orderForm.querySelector('.gematria-price');
-   customCard.append(customKicker,customTitle,customCopy,preview,orderForm);
+   const customCopy=document.createElement('p');customCopy.textContent='Explore finishes, pendant sizes, chain options, and request your made-to-order quote below.';
+   const customAction=document.createElement('button');customAction.type='button';customAction.textContent='View customization options';
+   customAction.addEventListener('click',()=>$('#gematriaOrder').scrollIntoView({behavior:'smooth',block:'center'}));
+   customCard.append(customKicker,customTitle,customCopy,customAction);
    cardsRoot.append(customCard);
-   orderPanel.remove();
    $('#gematriaResults').hidden=false;
    $('#gematriaResults').scrollIntoView({behavior:'smooth',block:'start'});
  });
