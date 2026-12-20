@@ -662,31 +662,38 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
  };
  const pendantMarkup = symbol => {
    const shapes = {
-    star:'<path d="M120 77 L139 112 L179 119 L151 148 L157 189 L120 170 L83 189 L89 148 L61 119 L101 112 Z"/>',
-    infinity:'<path d="M120 133 C91 91 58 102 58 137 C58 171 92 180 120 141 C148 102 182 103 182 137 C182 171 149 181 120 141" />',
-    leaf:'<path d="M120 75 C168 83 184 117 167 153 C151 188 112 204 79 194 C74 154 82 111 120 75 Z"/><path d="M85 184 C111 153 137 127 163 103"/>',
-    cross:'<path d="M104 72 H136 V111 H175 V143 H136 V192 H104 V143 H65 V111 H104 Z"/>',
-    arrow:'<path d="M66 135 L145 135 L145 102 L184 146 L145 190 L145 157 L66 157 Z"/>',
-    flower:'<path d="M120 112 C99 69 62 91 85 125 C43 139 62 180 103 164 C99 208 141 208 137 164 C178 180 197 139 155 125 C178 91 141 69 120 112 Z"/><circle cx="120" cy="139" r="17"/>',
-    circle:'<circle cx="120" cy="137" r="58"/>',
-    sun:'<circle cx="120" cy="137" r="39"/><path d="M120 65 V86 M120 188 V209 M48 137 H69 M171 137 H192 M69 86 L84 101 M156 173 L171 188 M171 86 L156 101 M84 173 L69 188"/>',
-    heart:'<path d="M120 190 C103 174 61 143 61 111 C61 78 102 69 120 101 C138 69 179 78 179 111 C179 143 137 174 120 190 Z"/>'
+    star:'<path d="M120 70 L141 111 L187 119 L154 151 L162 198 L120 176 L78 198 L86 151 L53 119 L99 111 Z"/>',
+    infinity:'<path d="M120 132 C91 91 52 99 52 137 C52 176 94 181 120 142 C146 103 188 98 188 137 C188 176 149 181 120 142" fill="none" stroke-width="27"/>',
+    leaf:'<path d="M120 69 C171 82 190 120 168 161 C147 199 104 207 70 192 C72 145 81 99 120 69 Z"/>',
+    cross:'<path d="M103 65 H137 V108 H180 V142 H137 V201 H103 V142 H60 V108 H103 Z"/>',
+    arrow:'<path d="M54 119 H139 V88 L192 137 L139 186 V155 H54 Z"/>',
+    flower:'<path d="M120 108 C101 60 59 83 81 123 C35 139 57 184 103 165 C99 211 141 211 137 165 C183 184 205 139 159 123 C181 83 139 60 120 108 Z"/><circle cx="120" cy="137" r="18"/>',
+    circle:'<circle cx="120" cy="137" r="61"/>',
+    sun:'<circle cx="120" cy="137" r="39"/><path d="M120 59 V79 M120 195 V215 M42 137 H62 M178 137 H198 M65 82 L80 97 M160 177 L175 192 M175 82 L160 97 M80 177 L65 192" fill="none" stroke-width="13"/>',
+    heart:'<path d="M120 197 C102 179 52 144 52 108 C52 69 101 62 120 99 C139 62 188 69 188 108 C188 144 138 179 120 197 Z"/>'
    };
    const shape=shapes[symbol.shape]||shapes.circle;
+   const strokeShape=shape.replace(/<path /g,'<path ').replace(/<circle /g,'<circle ');
    const infinity=symbol.shape==='infinity';
-   return '<svg viewBox="0 0 240 260" role="img" aria-label="'+symbol.name+' turquoise and silver pendant concept">' +
-    '<defs><linearGradient id="silverFrame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf2"/><stop offset=".25" stop-color="#8d9391"/><stop offset=".5" stop-color="#f7f4e9"/><stop offset=".76" stop-color="#777e7d"/><stop offset="1" stop-color="#eee8da"/></linearGradient>' +
-    '<radialGradient id="turquoiseStone" cx="32%" cy="24%" r="82%"><stop stop-color="#b6f4e8"/><stop offset=".28" stop-color="#48c5bf"/><stop offset=".68" stop-color="#087f86"/><stop offset="1" stop-color="#03434a"/></radialGradient>' +
-    '<filter id="pendantShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
-    '<path d="M91 12 C94 49 105 64 120 77 C135 64 146 49 149 12" fill="none" stroke="url(#silverFrame)" stroke-width="3"/>' +
-    '<path d="M105 75 C105 58 135 58 135 75 C135 91 105 91 105 75Z" fill="url(#silverFrame)" stroke="#f8f5eb" stroke-width="1.5"/>' +
-    '<ellipse cx="120" cy="151" rx="76" ry="69" fill="#000" opacity=".55" filter="url(#pendantShadow)"/>' +
-    '<g transform="translate(0 0)" stroke-linejoin="round" stroke-linecap="round">' +
-    '<g fill="url(#silverFrame)" stroke="#f7f1e4" stroke-width="7">'+shape+'</g>' +
-    '<g fill="url(#turquoiseStone)" stroke="#747f7d" stroke-width="1.7">'+shape+'</g>' +
-    (infinity ? '<path d="M120 133 C91 91 58 102 58 137 C58 171 92 180 120 141 C148 102 182 103 182 137 C182 171 149 181 120 141" fill="none" stroke="#c9f5e9" stroke-width="2.2" opacity=".55"/>' : '<path d="M91 119 Q120 99 149 119" fill="none" stroke="#d6fff3" stroke-width="2" opacity=".32"/>')+
+   const stone=symbol.shape==='sun' ? strokeShape : strokeShape;
+   return '<svg viewBox="0 0 240 260" role="img" aria-label="'+symbol.name+' turquoise and sterling silver pendant concept">' +
+    '<defs>' +
+    '<linearGradient id="silverOuter" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef7"/><stop offset=".18" stop-color="#858d8d"/><stop offset=".36" stop-color="#f7f5ec"/><stop offset=".62" stop-color="#737b7a"/><stop offset=".82" stop-color="#f4f0e4"/><stop offset="1" stop-color="#777e7c"/></linearGradient>' +
+    '<linearGradient id="silverInner" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#dfe3dd"/><stop offset=".45" stop-color="#626c6b"/><stop offset=".72" stop-color="#fffdf1"/><stop offset="1" stop-color="#7b8582"/></linearGradient>' +
+    '<radialGradient id="turquoiseStone" cx="28%" cy="18%" r="90%"><stop stop-color="#d0fff1"/><stop offset=".16" stop-color="#79e0d5"/><stop offset=".42" stop-color="#27b9b5"/><stop offset=".72" stop-color="#087d84"/><stop offset="1" stop-color="#03434b"/></radialGradient>' +
+    '<pattern id="turquoiseMatrix" width="42" height="36" patternUnits="userSpaceOnUse"><path d="M-5 8 Q8 2 18 13 T45 9 M-4 29 Q10 18 22 30 T46 25" fill="none" stroke="#d4c7a6" stroke-width="2.1" opacity=".48"/><path d="M9 -4 L17 9 M31 18 L39 31" fill="none" stroke="#f4e9cf" stroke-width="1" opacity=".3"/></pattern>' +
+    '<filter id="pendantShadow" x="-45%" y="-45%" width="190%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>' +
+    '</defs>' +
+    '<ellipse cx="120" cy="213" rx="66" ry="9" fill="#000" opacity=".48" filter="url(#pendantShadow)"/>' +
+    '<path d="M94 10 C96 43 106 57 120 72 C134 57 144 43 146 10" fill="none" stroke="url(#silverOuter)" stroke-width="5"/>' +
+    '<path d="M105 71 C105 51 135 51 135 71 C135 91 105 91 105 71Z" fill="url(#silverOuter)" stroke="#f7f2e6" stroke-width="2"/>' +
+    '<g stroke-linejoin="round" stroke-linecap="round">' +
+    (infinity
+      ? '<path d="M120 132 C91 91 52 99 52 137 C52 176 94 181 120 142 C146 103 188 98 188 137 C188 176 149 181 120 142" fill="none" stroke="url(#silverOuter)" stroke-width="39"/><path d="M120 132 C91 91 52 99 52 137 C52 176 94 181 120 142 C146 103 188 98 188 137 C188 176 149 181 120 142" fill="none" stroke="url(#turquoiseStone)" stroke-width="27"/><path d="M120 132 C91 91 52 99 52 137 C52 176 94 181 120 142 C146 103 188 98 188 137 C188 176 149 181 120 142" fill="none" stroke="url(#turquoiseMatrix)" stroke-width="25"/>'
+      : '<g fill="url(#silverOuter)" stroke="#f7f1e5" stroke-width="2">'+stone+'</g><g fill="url(#turquoiseStone)" stroke="url(#silverInner)" stroke-width="2.2">'+stone+'</g><g fill="url(#turquoiseMatrix)" stroke="none">'+stone+'</g>') +
     '</g>' +
-    '<path d="M87 208 Q120 220 153 208" fill="none" stroke="#fff" stroke-width="1" opacity=".22"/>' +
+    '<path d="M83 103 Q105 83 127 96" fill="none" stroke="#fff" stroke-width="3" opacity=".24"/>' +
+    '<path d="M91 211 Q120 222 149 211" fill="none" stroke="#fff" stroke-width="1.4" opacity=".2"/>' +
     '</svg>';
  };
  const updatePendantPreview = symbol => {
