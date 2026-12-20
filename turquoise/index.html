@@ -378,7 +378,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
   <div><p class="eyebrow">Prefer shopping on eBay?</p><h2>Find the right listing.<br><em>Buy with confidence.</em></h2>
    <p>Prefer to buy through eBay? Ask us whether this exact piece has an active listing. We'll confirm the listing and availability before you check out.</p>
   </div>
-  <div class="marketplace-action"><div class="marketplace-mark">eBay</div><p>If there is a live listing for your chosen piece, we'll point you to the exact one. If not, we'll tell you plainly.</p><a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=turquoise+jewelry" target="_blank" rel="noopener" id="ebayQuestionLink">Ask about eBay availability <span>↗</span></a><small>No unverified listing links or duplicate checkout paths.</small></div>
+  <div class="marketplace-action"><div class="marketplace-mark">eBay</div><p>Robert can connect the store's eBay seller account here. Once the account and approved eBay integration are connected, this section can show real listings and send customers to the exact item.</p><a class="btn" href="https://www.ebay.com/sh/ovw" target="_blank" rel="noopener" id="ebayQuestionLink">Open eBay Seller Hub <span>↗</span></a><small>Seller account connection is the next setup step. This preview does not yet read live inventory or publish listings.</small></div>
  </div>
 </section>
 
@@ -633,7 +633,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    cards.forEach(card => { card.hidden = !(`${card.dataset.name} ${card.dataset.description} ${card.dataset.category}`).toLowerCase().includes(q); });
    $('#collection').scrollIntoView({behavior:'smooth',block:'start'});
  });
- // The eBay call-to-action now opens a live eBay search; no unverified listing is implied.
+ // Product-level eBay links open style searches until Robert supplies exact listing URLs.
  cards.forEach(card => { const link=document.createElement('a'); link.className='text-btn ebay-product-link'; link.target='_blank'; link.rel='noopener'; link.textContent='Find on eBay ↗'; link.href='https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent('turquoise jewelry '+card.dataset.name); $('.product-actions',card).appendChild(link); });
  // FAQ accordion
  $$('.faq-q').forEach(btn => btn.addEventListener('click',() => {
@@ -649,35 +649,43 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 
  // Gematria: transparent English ordinal name values + birth-date digit sum.
  const symbolByNumber = {
-  1:{name:'North Star',mark:'✦',meaning:'Direction, initiative, and the courage to begin.'},
-  2:{name:'Infinity Knot',mark:'∞',meaning:'Connection, partnership, and continuity.'},
-  3:{name:'Tree of Life',mark:'♧',meaning:'Growth, creativity, and rootedness.'},
-  4:{name:'Compass Rose',mark:'✥',meaning:'Stability, structure, and a steady path.'},
-  5:{name:'Spiral',mark:'〰',meaning:'Change, curiosity, and exploration.'},
-  6:{name:'Lotus',mark:'❀',meaning:'Care, harmony, and renewal.'},
-  7:{name:'Eye of Wisdom',mark:'◉',meaning:'Reflection, insight, and awareness.'},
-  8:{name:'Sun Emblem',mark:'☼',meaning:'Confidence, ambition, and abundance as an aspiration.'},
-  9:{name:'Ankh',mark:'☥',meaning:'Life, compassion, and enduring spirit.'}
+  1:{name:'North Star',mark:'✦',shape:'star',meaning:'Direction, initiative, and the courage to begin.'},
+  2:{name:'Infinity',mark:'∞',shape:'infinity',meaning:'Connection, partnership, and continuity.'},
+  3:{name:'Tree of Life',mark:'♧',shape:'leaf',meaning:'Growth, creativity, and rootedness.'},
+  4:{name:'Cross',mark:'✚',shape:'cross',meaning:'Faith, balance, and a steady path.'},
+  5:{name:'Arrow',mark:'➤',shape:'arrow',meaning:'Change, curiosity, and moving forward.'},
+  6:{name:'Flower',mark:'✿',shape:'flower',meaning:'Care, harmony, and renewal.'},
+  7:{name:'Circle',mark:'●',shape:'circle',meaning:'Reflection, wholeness, and awareness.'},
+  8:{name:'Sun',mark:'☼',shape:'sun',meaning:'Confidence, warmth, and abundance as an aspiration.'},
+  9:{name:'Heart',mark:'♥',shape:'heart',meaning:'Love, compassion, and enduring connection.'}
  };
  const pendantMarkup = symbol => {
-   const safeMark = symbol.mark;
-   return '<svg viewBox="0 0 240 280" role="img" aria-label="'+symbol.name+' turquoise and silver pendant concept">' +
-    '<defs><radialGradient id="stoneGlow" cx="34%" cy="25%" r="78%"><stop offset="0" stop-color="#a5f2e8"/><stop offset=".28" stop-color="#35b9b5"/><stop offset=".7" stop-color="#087b82"/><stop offset="1" stop-color="#03434a"/></radialGradient>' +
-    '<linearGradient id="silverMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf0"/><stop offset=".22" stop-color="#9c9b98"/><stop offset=".48" stop-color="#f8f5e9"/><stop offset=".72" stop-color="#777d7d"/><stop offset="1" stop-color="#e8e2d5"/></linearGradient>' +
-    '<linearGradient id="chainMetal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#777"/><stop offset=".5" stop-color="#f7f2e6"/><stop offset="1" stop-color="#777"/></linearGradient>' +
-    '<filter id="stoneShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>' +
-    '<path d="M83 10 C86 58 102 73 120 88 C138 73 154 58 157 10" fill="none" stroke="url(#chainMetal)" stroke-width="3.2"/>' +
-    '<path d="M89 10 C93 50 105 66 120 78 C135 66 147 50 151 10" fill="none" stroke="#d7d4ca" stroke-width=".7" opacity=".75"/>' +
-    '<ellipse cx="120" cy="148" rx="69" ry="82" fill="#000" opacity=".55" filter="url(#stoneShadow)"/>' +
-    '<path d="M120 72 C131 72 138 82 139 91 L145 101 C176 109 194 134 194 162 C194 202 162 235 120 244 C78 235 46 202 46 162 C46 134 64 109 95 101 L101 91 C102 82 109 72 120 72Z" fill="url(#silverMetal)" stroke="#f5f0e3" stroke-width="2"/>' +
-    '<path d="M120 86 C130 86 134 95 135 104 C165 111 181 133 181 162 C181 194 155 221 120 230 C85 221 59 194 59 162 C59 133 75 111 105 104 C106 95 110 86 120 86Z" fill="#303b3a" stroke="#6e7775" stroke-width="2"/>' +
-    '<path d="M120 94 C129 94 132 102 133 110 C159 116 173 136 173 162 C173 189 151 212 120 221 C89 212 67 189 67 162 C67 136 81 116 107 110 C108 102 111 94 120 94Z" fill="url(#stoneGlow)" stroke="#d8d3c6" stroke-width="2"/>' +
-    '<path d="M80 133 C94 125 99 137 109 132 S128 121 138 130 S154 140 163 133 M76 165 C90 155 99 171 110 163 S131 151 141 161 S155 173 166 165 M88 192 C99 184 108 197 119 190 S139 181 151 190" fill="none" stroke="#b8e8dc" stroke-width="2" opacity=".48"/>' +
-    '<path d="M82 116 C95 109 107 110 116 114" fill="none" stroke="#fff" stroke-width="2" opacity=".36" stroke-linecap="round"/>' +
-    '<text x="120" y="171" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="'+(safeMark.length>1?37:49)+'" fill="#f5f0df" stroke="#315d5b" stroke-width="1.4" paint-order="stroke" filter="url(#stoneShadow)">'+safeMark+'</text>' +
-    '<text x="120" y="171" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="'+(safeMark.length>1?37:49)+'" fill="#fff8e7">'+safeMark+'</text>' +
-    '<path d="M120 73 L120 86 M106 103 Q120 96 134 103" fill="none" stroke="#fff" stroke-width="1.3" opacity=".7"/>' +
-    '<circle cx="120" cy="78" r="5" fill="url(#silverMetal)" stroke="#fff" stroke-width="1"/>' +
+   const shapes = {
+    star:'<path d="M120 77 L139 112 L179 119 L151 148 L157 189 L120 170 L83 189 L89 148 L61 119 L101 112 Z"/>',
+    infinity:'<path d="M120 133 C91 91 58 102 58 137 C58 171 92 180 120 141 C148 102 182 103 182 137 C182 171 149 181 120 141" />',
+    leaf:'<path d="M120 75 C168 83 184 117 167 153 C151 188 112 204 79 194 C74 154 82 111 120 75 Z"/><path d="M85 184 C111 153 137 127 163 103"/>',
+    cross:'<path d="M104 72 H136 V111 H175 V143 H136 V192 H104 V143 H65 V111 H104 Z"/>',
+    arrow:'<path d="M66 135 L145 135 L145 102 L184 146 L145 190 L145 157 L66 157 Z"/>',
+    flower:'<path d="M120 112 C99 69 62 91 85 125 C43 139 62 180 103 164 C99 208 141 208 137 164 C178 180 197 139 155 125 C178 91 141 69 120 112 Z"/><circle cx="120" cy="139" r="17"/>',
+    circle:'<circle cx="120" cy="137" r="58"/>',
+    sun:'<circle cx="120" cy="137" r="39"/><path d="M120 65 V86 M120 188 V209 M48 137 H69 M171 137 H192 M69 86 L84 101 M156 173 L171 188 M171 86 L156 101 M84 173 L69 188"/>',
+    heart:'<path d="M120 190 C103 174 61 143 61 111 C61 78 102 69 120 101 C138 69 179 78 179 111 C179 143 137 174 120 190 Z"/>'
+   };
+   const shape=shapes[symbol.shape]||shapes.circle;
+   const infinity=symbol.shape==='infinity';
+   return '<svg viewBox="0 0 240 260" role="img" aria-label="'+symbol.name+' turquoise and silver pendant concept">' +
+    '<defs><linearGradient id="silverFrame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf2"/><stop offset=".25" stop-color="#8d9391"/><stop offset=".5" stop-color="#f7f4e9"/><stop offset=".76" stop-color="#777e7d"/><stop offset="1" stop-color="#eee8da"/></linearGradient>' +
+    '<radialGradient id="turquoiseStone" cx="32%" cy="24%" r="82%"><stop stop-color="#b6f4e8"/><stop offset=".28" stop-color="#48c5bf"/><stop offset=".68" stop-color="#087f86"/><stop offset="1" stop-color="#03434a"/></radialGradient>' +
+    '<filter id="pendantShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="5"/></filter></defs>' +
+    '<path d="M91 12 C94 49 105 64 120 77 C135 64 146 49 149 12" fill="none" stroke="url(#silverFrame)" stroke-width="3"/>' +
+    '<path d="M105 75 C105 58 135 58 135 75 C135 91 105 91 105 75Z" fill="url(#silverFrame)" stroke="#f8f5eb" stroke-width="1.5"/>' +
+    '<ellipse cx="120" cy="151" rx="76" ry="69" fill="#000" opacity=".55" filter="url(#pendantShadow)"/>' +
+    '<g transform="translate(0 0)" stroke-linejoin="round" stroke-linecap="round">' +
+    '<g fill="url(#silverFrame)" stroke="#f7f1e4" stroke-width="7">'+shape+'</g>' +
+    '<g fill="url(#turquoiseStone)" stroke="#747f7d" stroke-width="1.7">'+shape+'</g>' +
+    (infinity ? '<path d="M120 133 C91 91 58 102 58 137 C58 171 92 180 120 141 C148 102 182 103 182 137 C182 171 149 181 120 141" fill="none" stroke="#c9f5e9" stroke-width="2.2" opacity=".55"/>' : '<path d="M91 119 Q120 99 149 119" fill="none" stroke="#d6fff3" stroke-width="2" opacity=".32"/>')+
+    '</g>' +
+    '<path d="M87 208 Q120 220 153 208" fill="none" stroke="#fff" stroke-width="1" opacity=".22"/>' +
     '</svg>';
  };
  const updatePendantPreview = symbol => {
