@@ -1,7 +1,37 @@
 {
-  "roundId": "2026-12-17",
-  "updatedAt": "2026-12-17",
+  "roundId": "2026-12-20",
+  "updatedAt": "2026-12-20",
   "picks": [
+    {
+      "id": "pistons-spread-plus-9-5-celtics-2026-12-20",
+      "league": "NBA",
+      "region": "US",
+      "sport": "Basketball",
+      "matchup": {
+        "away": "Detroit Pistons",
+        "home": "Boston Celtics"
+      },
+      "market": "spread",
+      "selection": "Detroit Pistons",
+      "line": "+9.5",
+      "scheduledDate": "2026-12-20",
+      "status": "published"
+    },
+    {
+      "id": "thunder-spread-plus-1-5-hawks-2026-12-20",
+      "league": "NBA",
+      "region": "US",
+      "sport": "Basketball",
+      "matchup": {
+        "away": "Oklahoma City Thunder",
+        "home": "Atlanta Hawks"
+      },
+      "market": "spread",
+      "selection": "Oklahoma City Thunder",
+      "line": "+1.5",
+      "scheduledDate": "2026-12-20",
+      "status": "published"
+    },
     {
       "id": "nhl-kings-moneyline-penguins-2026-12-17",
       "league": "NHL",
