@@ -2440,6 +2440,89 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-back{
  }
 }
 </style>
+<style id="dp-final-diamond-alignment-v55">
+/* Restore the original upright gold D and register each league panel in its
+   own diamond position. Do not rotate the whole 2x2 grid. */
+html body .wrap main #dp-identity-stage.intro-stage{
+  display:grid!important;place-items:center!important;overflow:visible!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object-wrap{
+  position:relative!important;display:block!important;flex:none!important;
+  width:min(92vw,62svh,560px)!important;max-width:560px!important;
+  height:auto!important;aspect-ratio:653/668!important;
+  margin:0 auto!important;overflow:visible!important;
+  background:transparent!important;isolation:isolate!important;
+}
+html body .wrap main #dp-identity-stage img.d-frame-art{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;object-fit:fill!important;
+  z-index:1!important;opacity:1!important;visibility:visible!important;
+  mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+  filter:drop-shadow(0 2px 2px #0009) drop-shadow(0 0 13px #d5ae5d30)!important;
+  pointer-events:none!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  aspect-ratio:653/668!important;transform:none!important;-webkit-transform:none!important;
+  transform-origin:50% 50%!important;animation:dpDiamondFloat55 6.5s ease-in-out infinite!important;
+  overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;
+  background:transparent!important;filter:none!important;z-index:2!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile{
+  position:absolute!important;display:block!important;box-sizing:border-box!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+  transform:none!important;clip-path:none!important;-webkit-clip-path:none!important;
+  z-index:3!important;perspective:1200px!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.nfl{left:27.1057%!important;top:8.6826%!important;width:43.3384%!important;height:42.3653%!important}
+html body .wrap main #dp-identity-stage .hero-tile.nhl{left:6.2787%!important;top:29.3413%!important;width:43.0322%!important;height:42.3653%!important}
+html body .wrap main #dp-identity-stage .hero-tile.nba{left:48.2389%!important;top:29.3413%!important;width:45.6355%!important;height:42.3653%!important}
+html body .wrap main #dp-identity-stage .hero-tile.mlb{left:27.1057%!important;top:50.2994%!important;width:43.3384%!important;height:42.3653%!important}
+html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+  transition:transform .82s cubic-bezier(.18,.78,.18,1)!important;
+  -webkit-transition:-webkit-transform .82s cubic-bezier(.18,.78,.18,1)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  display:block!important;overflow:hidden!important;backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;clip-path:none!important;-webkit-clip-path:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front{
+  transform:rotateY(0deg) translateZ(.8px)!important;
+  -webkit-transform:rotateY(0deg) translateZ(.8px)!important;
+  background:transparent!important;opacity:1!important;visibility:visible!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:fill!important;opacity:1!important;visibility:visible!important;
+  mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+}
+html body main #dp-identity-stage .hero-tile .tile-front:before,
+html body main #dp-identity-stage .hero-tile .tile-front:after{content:none!important;display:none!important}
+html body .wrap main #dp-identity-stage .hero-tile .tile-back{
+  transform:rotateY(180deg) translateZ(.8px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(.8px)!important;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-back-content{
+  transform:none!important;width:84%!important;max-width:84%!important;
+}
+@keyframes dpDiamondFloat55{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:600px){
+ html body .wrap main #dp-identity-stage .diamond-object-wrap{width:min(94vw,58svh,470px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main #dp-identity-stage .diamond-object{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
