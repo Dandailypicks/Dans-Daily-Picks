@@ -266,6 +266,31 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 .gematria-order>div .gematria-pendant-preview{max-width:330px}
 .gematria-pendant-preview .pendant-caption{color:#9caaa2;font:italic 12px Georgia,serif;margin-top:3px}
 
+
+/* Floating 3D-inspired product inspection */
+.product-image{perspective:1100px;overflow:hidden;isolation:isolate}
+.product-image img{transform-origin:50% 55%;animation:productFloat 6.5s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.42)) contrast(1.06) saturate(1.1)}
+.product-card:nth-child(2) .product-image img{animation-delay:-1.7s}.product-card:nth-child(3) .product-image img{animation-delay:-3.1s}.product-card:nth-child(4) .product-image img{animation-delay:-4.4s}
+@keyframes productFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.018)}}
+.product-card:hover .product-image img{transform:translateY(-4px) scale(1.045)}
+.modal-card{width:min(980px,100%);grid-template-columns:1.08fr .92fr;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.modal-image{min-height:480px;display:grid;place-items:center;perspective:1400px;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,rgba(27,160,164,.2),transparent 54%),radial-gradient(ellipse at 50% 100%,rgba(199,166,107,.13),transparent 48%),#050606}
+.inspect-stage{width:min(84%,440px);height:390px;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.2,1);animation:inspectFloat 5.8s ease-in-out infinite;filter:drop-shadow(0 28px 26px rgba(0,0,0,.55))}
+.inspect-stage.is-back{transform:rotateY(180deg)}
+.inspect-face{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;border:1px solid rgba(199,166,107,.26);background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.07),transparent 58%),linear-gradient(145deg,#151817,#070909 65%,#111513);overflow:hidden}
+.inspect-face:after{content:"";position:absolute;inset:12px;border:1px solid rgba(199,166,107,.18);pointer-events:none}
+.inspect-face.front img{width:100%;height:100%;object-fit:contain;padding:10px;filter:drop-shadow(0 15px 18px rgba(0,0,0,.6));}
+.inspect-face.back{transform:rotateY(180deg);padding:32px;text-align:center;align-content:center;gap:13px;background:radial-gradient(circle at 50% 45%,rgba(25,200,207,.13),transparent 58%),linear-gradient(145deg,#242725,#090b0b 70%)}
+.reverse-emblem{width:108px;height:108px;border-radius:50%;border:1px solid rgba(199,166,107,.6);display:grid;place-items:center;color:#c7a66b;font:36px Georgia,serif;box-shadow:inset 0 0 28px rgba(199,166,107,.1),0 0 35px rgba(25,200,207,.08)}
+.inspect-face.back strong{font:23px Georgia,serif;color:#eee6d8;font-weight:400}.inspect-face.back p{max-width:250px;margin:0;color:#aab5ad;font-size:10px;line-height:1.8}
+.inspect-controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;padding:7px 9px;background:rgba(0,0,0,.72);border:1px solid rgba(199,166,107,.35);white-space:nowrap}
+.inspect-controls button{background:transparent;border:0;color:#d8e5df;font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:7px 10px}.inspect-controls button.active{color:#85e4e1}
+.inspect-hint{position:absolute;top:17px;left:0;right:0;text-align:center;color:#bda879;font-size:8px;letter-spacing:.22em;text-transform:uppercase}
+.modal-copy{padding:48px 38px}.modal-copy .eyebrow{margin-bottom:15px}
+@keyframes inspectFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:680px){.modal-card{grid-template-columns:1fr}.modal-image{min-height:330px;max-height:380px}.inspect-stage{height:275px;width:min(78%,330px)}.modal-copy{padding:28px 24px}.inspect-controls{bottom:10px}}
+@media(prefers-reduced-motion:reduce){.product-image img,.inspect-stage{animation:none!important}.inspect-stage{transition:none}}
+
 </style>
 </head>
 <body>
@@ -486,7 +511,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
  <div class="drawer-actions"><button class="btn" id="inquireShortlist">Ask about these pieces <span>↗</span></button><button class="btn secondary" id="clearShortlist">Clear shortlist</button><div class="drawer-note">This is an inquiry shortlist, not a shopping cart. No item is reserved and no payment is taken.</div></div>
 </aside>
 <div class="search-panel" id="searchPanel" aria-hidden="true"><div class="search-inner"><input type="search" id="searchInput" placeholder="Search rings, cuffs, pendants…" aria-label="Search collection"><button class="search-close" id="searchClose">Close</button></div></div>
-<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close-btn modal-close" id="modalClose" aria-label="Close product details">×</button><div class="modal-image"><img id="modalImage" src="" alt=""></div><div class="modal-copy"><p class="eyebrow">Collection reference</p><h2 id="modalTitle">Piece details</h2><p id="modalDescription"></p><div class="preview-note">Visual reference only. Exact inventory, material, stone identity, size, and price must be confirmed with the store.</div><button class="btn" id="modalAdd">Add to shortlist <span>+</span></button></div></div></div>
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close-btn modal-close" id="modalClose" aria-label="Close product details">×</button><div class="modal-image"><div class="inspect-hint">3D-inspired piece inspection</div><div class="inspect-stage" id="inspectStage"><div class="inspect-face front"><img id="modalImage" src="" alt=""></div><div class="inspect-face back"><div class="reverse-emblem">✧</div><strong>Reverse-side view</strong><p>An actual reverse photograph has not yet been supplied for this piece. Ask the store for a close-up of the back, setting, and maker’s marks.</p></div></div><div class="inspect-controls"><button type="button" id="inspectFront" class="active">Front</button><button type="button" id="inspectBack">Reverse</button></div></div><div class="modal-copy"><p class="eyebrow">Collection reference</p><h2 id="modalTitle">Piece details</h2><p id="modalDescription"></p><div class="preview-note">Visual reference only. Exact inventory, material, stone identity, size, and price must be confirmed with the store.</div><button class="btn" id="modalAdd">Add to shortlist <span>+</span></button></div></div></div>
 <script>
 (() => {
  const $ = (s,root=document) => root.querySelector(s);
@@ -499,12 +524,19 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
  const setBodyLock = () => document.body.classList.toggle('locked', drawer.classList.contains('show') || $('#productModal').classList.contains('show'));
  const openDrawer = () => { drawer.classList.add('show'); overlay.classList.add('show'); drawer.setAttribute('aria-hidden','false'); setBodyLock(); };
  const closeDrawer = () => { drawer.classList.remove('show'); if (!$('#productModal').classList.contains('show')) overlay.classList.remove('show'); drawer.setAttribute('aria-hidden','true'); setBodyLock(); };
+ const setInspectSide = side => {
+   const back = side === 'back';
+   $('#inspectStage').classList.toggle('is-back',back);
+   $('#inspectFront').classList.toggle('active',!back);
+   $('#inspectBack').classList.toggle('active',back);
+ };
  const openModal = card => {
    activeModalCard = card;
    $('#modalImage').src = $('img',card).src;
    $('#modalImage').alt = $('img',card).alt;
    $('#modalTitle').textContent = card.dataset.name;
    $('#modalDescription').textContent = card.dataset.description;
+   setInspectSide('front');
    $('#productModal').classList.add('show'); overlay.classList.add('show'); setBodyLock();
  };
  const closeModal = () => { $('#productModal').classList.remove('show'); if (!drawer.classList.contains('show')) overlay.classList.remove('show'); setBodyLock(); };
@@ -530,6 +562,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    $('.add-btn',card).addEventListener('click',() => addCard(card));
    card.addEventListener('dblclick',() => openModal(card));
  });
+ $('#inspectFront').addEventListener('click',() => setInspectSide('front'));
+ $('#inspectBack').addEventListener('click',() => setInspectSide('back'));
  $('#modalAdd').addEventListener('click',() => { if(activeModalCard) addCard(activeModalCard); closeModal(); openDrawer(); });
  $('#shortlistOpen').addEventListener('click',openDrawer);
  $('#drawerClose').addEventListener('click',closeDrawer);
