@@ -234,6 +234,27 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 @media(max-width:900px){.lore-grid{grid-template-columns:repeat(2,1fr)}.lore-intro,.lore-history,.lore-birth{grid-template-columns:1fr}}
 @media(max-width:560px){.lore-grid{grid-template-columns:1fr}.lore-card{min-height:0}.lore-birth{padding:22px}.lore-quote p{font-size:21px}.lore-gematria{padding:24px 20px;margin:45px auto}}
 
+
+/* Himatria personalized jewelry experience */
+.himatria{background:radial-gradient(ellipse at 50% 0%,rgba(16,125,128,.16),transparent 48%),linear-gradient(180deg,#050606,#0b0d0d 50%,#050606);border-top:1px solid rgba(199,166,107,.3);border-bottom:1px solid rgba(199,166,107,.3)}
+.himatria-shell{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;max-width:980px;margin:auto;background:linear-gradient(145deg,#101515,#070909);border:1px solid rgba(199,166,107,.35);padding:clamp(22px,4vw,42px)}
+.himatria-form{display:grid;gap:12px}.himatria-form-title{margin-bottom:8px}.himatria-form-title span,.himatria-total span,.himatria-price span{font-size:9px;letter-spacing:.2em;color:#83dedd}.himatria-form-title h3,.himatria-result-heading h3,.himatria-order h3{font:clamp(25px,3vw,35px)/1.15 Georgia,serif;color:#eee6d8;margin:12px 0}
+.himatria-form label,.himatria-order-form label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#b8c3bc;display:flex;justify-content:space-between;gap:10px}
+.himatria-form label small{font-size:9px;letter-spacing:0;text-transform:none;color:#82928b}
+.himatria-form input,.himatria-order-form select{width:100%;padding:13px 14px;border:1px solid rgba(157,197,190,.25);background:#050808;color:#f0eee6;border-radius:0;min-height:46px}
+.himatria-form .btn{margin-top:8px;width:100%}.himatria-privacy{font-size:10px;line-height:1.7;color:#84918b;margin:0}
+.himatria-intro-art{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(199,166,107,.22);background:radial-gradient(circle,rgba(25,200,207,.14),transparent 56%),#050707;padding:25px}
+.himatria-orbit{width:min(230px,70vw);aspect-ratio:1;border:1px solid rgba(199,166,107,.5);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 50px rgba(25,200,207,.08),inset 0 0 45px rgba(25,200,207,.08);color:#d9c59e}
+.himatria-orbit b{font:22px Georgia,serif;letter-spacing:.16em;color:#eee6d8}.himatria-orbit span{color:#80e1df;font-size:24px}.himatria-orbit i{font-style:normal;color:#80e1df}
+.himatria-intro-art p{font:italic 18px Georgia,serif;color:#c5bda9;margin:22px 0 0}
+.himatria-results{max-width:1100px;margin:55px auto 0}.himatria-result-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.himatria-result-heading h3{margin:8px 0}.himatria-result-heading p:not(.eyebrow){font-size:12px;color:#aab5ae;line-height:1.7;margin:0}.himatria-total{text-align:right;flex-shrink:0}.himatria-total strong{display:block;font:25px Georgia,serif;color:#e9dfca;margin-top:8px}
+.himatria-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.himatria-card{padding:20px 17px;background:linear-gradient(150deg,#131817,#070909);border:1px solid rgba(199,166,107,.3);display:flex;flex-direction:column;min-width:0}.himatria-card .kind{font-size:8px;letter-spacing:.16em;color:#81dddc;text-transform:uppercase}.himatria-card .number{font:52px/1 Georgia,serif;color:#e6d6b4;margin:15px 0 5px}.himatria-card h4{font:23px Georgia,serif;color:#eee7da;margin:8px 0}.himatria-card p{font-size:11px;line-height:1.7;color:#aeb8b0;min-height:76px}.himatria-card .symbol-mark{font-size:30px;color:#7fe0df;min-height:42px}.himatria-card button{margin-top:auto;background:transparent;border:1px solid rgba(25,200,207,.5);color:#91e4e2;padding:10px 8px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.himatria-card button.selected,.himatria-card button:hover{background:#19aeb4;color:#031011}
+.himatria-order{display:grid;grid-template-columns:1fr .9fr;gap:35px;margin-top:32px;padding:clamp(22px,4vw,38px);background:linear-gradient(120deg,rgba(18,153,158,.1),rgba(199,166,107,.06));border:1px solid rgba(199,166,107,.35)}.himatria-order>div>p:not(.eyebrow){font-size:12px;line-height:1.8;color:#b7c0b8}.himatria-order-form{display:grid;gap:10px}.himatria-price{padding:15px;border:1px solid rgba(199,166,107,.3);background:#050707;display:grid;gap:5px}.himatria-price strong{font:25px Georgia,serif;color:#eee2c9}.himatria-price small{font-size:10px;line-height:1.6;color:#94a19a}.himatria-order-form .btn{width:100%;margin-top:5px}
+.himatria-disclaimer{max-width:980px;margin:25px auto 0;color:#7f8d86;font-size:9px;line-height:1.8}
+@media(max-width:850px){.himatria-cards{grid-template-columns:repeat(2,1fr)}.himatria-order{grid-template-columns:1fr}}
+@media(max-width:620px){.himatria-shell{grid-template-columns:1fr;padding:18px}.himatria-intro-art{min-height:240px}.himatria-result-heading{align-items:flex-start;flex-direction:column}.himatria-total{text-align:left}.himatria-cards{grid-template-columns:1fr 1fr;gap:9px}.himatria-card{padding:15px 12px}.himatria-card h4{font-size:20px}.himatria-card p{min-height:105px}.himatria-card .number{font-size:43px}}
+@media(max-width:390px){.himatria-cards{grid-template-columns:1fr}.himatria-card p{min-height:0}}
+
 </style>
 </head>
 <body>
@@ -347,6 +368,48 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    <a href="https://www.americangemsociety.org/legends-and-folklore-of-turquoise/" target="_blank" rel="noopener noreferrer">American Gem Society — Turquoise folklore & history ↗</a>
   </div>
   <p class="lore-disclaimer">The spiritual meanings described here reflect historical beliefs, cultural traditions, and contemporary personal practices. They are offered for inspiration and are not scientific or medical claims. Turquoise is not a treatment for illness and does not guarantee protection, healing, or good fortune. We honor the distinct Indigenous cultures whose histories with turquoise should not be reduced to a single universal belief.</p>
+ </div>
+</section>
+
+
+<section class="section himatria" id="himatria">
+ <div class="section-inner">
+  <div class="section-head">
+   <p class="eyebrow">A personal jewelry experience</p>
+   <h2>Discover Your <em>Himatria.</em></h2>
+   <p>Enter your full name and birth date to explore four symbolic pathways. Each number is calculated transparently and paired with a symbol you can make your own in turquoise and silver.</p>
+  </div>
+  <div class="himatria-shell">
+   <form class="himatria-form" id="himatriaForm">
+    <div class="himatria-form-title"><span>01 / YOUR DETAILS</span><h3>Begin with your name and date of birth.</h3></div>
+    <label for="himatriaName">Full name <small>Use the name you want calculated</small></label>
+    <input id="himatriaName" name="fullName" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
+    <label for="himatriaBirth">Date of birth</label>
+    <input id="himatriaBirth" name="birthDate" type="date" required>
+    <button class="btn" type="submit">Reveal my four symbols <span>↗</span></button>
+    <p class="himatria-privacy">Your details are calculated in this browser only. They are not saved or sent to the store.</p>
+   </form>
+   <div class="himatria-intro-art">
+    <div class="himatria-orbit"><span>✧</span><b>NAME</b><i>✦</i><b>NUMBER</b><span>✧</span></div>
+    <p>Your story, expressed through meaningful forms.</p>
+   </div>
+  </div>
+  <div id="himatriaResults" class="himatria-results" hidden aria-live="polite">
+   <div class="himatria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="himatriaGreeting">Your four symbolic pathways</h3><p id="himatriaSummary"></p></div><div class="himatria-total"><span>FOUR PATHWAYS</span><strong id="himatriaDateLabel">—</strong></div></div>
+   <div class="himatria-cards" id="himatriaCards"></div>
+   <div class="himatria-order" id="himatriaOrder">
+    <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p></div>
+    <form id="himatriaOrderForm" class="himatria-order-form">
+     <label for="himatriaSelected">Your chosen symbol</label><select id="himatriaSelected" required></select>
+     <label for="himatriaFinish">Metal and stone finish</label><select id="himatriaFinish"><option>Sterling silver with turquoise accent</option><option>Turquoise inlay with sterling silver</option><option>Sterling silver only</option><option>Premium natural turquoise (subject to availability)</option></select>
+     <label for="himatriaSize">Pendant size</label><select id="himatriaSize"><option>Small / understated</option><option>Medium / classic</option><option>Large / statement</option><option>Help me choose</option></select>
+     <label for="himatriaChain">Chain preference</label><select id="himatriaChain"><option>18-inch chain</option><option>20-inch chain</option><option>22-inch chain</option><option>24-inch chain</option><option>Pendant only</option><option>Help me choose</option></select>
+     <div class="himatria-price"><span>MADE-TO-ORDER PRICE</span><strong>Custom quote</strong><small>Final price depends on the stone, silver weight, size, and craftsmanship. No payment is taken here.</small></div>
+     <button class="btn" type="submit">Request my custom necklace <span>↗</span></button>
+    </form>
+   </div>
+  </div>
+  <p class="himatria-disclaimer">Himatria is a contemporary interpretive experience combining English ordinal letter values (A=1 through Z=26) with a birth-date digit-sum method. It is not a traditional Hebrew gematria calculation, a scientific assessment, or a promise of spiritual or physical effects. Symbol meanings vary across cultures and traditions; the interpretations here are offered for personal reflection.</p>
  </div>
 </section>
 
@@ -482,6 +545,87 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    $('#menuToggle').setAttribute('aria-expanded',String(open)); $('#menuToggle').textContent=open?'Close':'Menu';
  });
  $$('#mainNav a').forEach(a=>a.addEventListener('click',() => { $('#mainNav').classList.remove('open'); $('#menuToggle').setAttribute('aria-expanded','false'); $('#menuToggle').textContent='Menu'; }));
+
+ // Himatria: transparent English ordinal name values + birth-date digit sum.
+ const symbolByNumber = {
+  1:{name:'North Star',mark:'✦',meaning:'Direction, initiative, and the courage to begin.'},
+  2:{name:'Infinity Knot',mark:'∞',meaning:'Connection, partnership, and continuity.'},
+  3:{name:'Tree of Life',mark:'♧',meaning:'Growth, creativity, and rootedness.'},
+  4:{name:'Compass Rose',mark:'✥',meaning:'Stability, structure, and a steady path.'},
+  5:{name:'Spiral',mark:'〰',meaning:'Change, curiosity, and exploration.'},
+  6:{name:'Lotus',mark:'❀',meaning:'Care, harmony, and renewal.'},
+  7:{name:'Eye of Wisdom',mark:'◉',meaning:'Reflection, insight, and awareness.'},
+  8:{name:'Sun Emblem',mark:'☼',meaning:'Confidence, ambition, and abundance as an aspiration.'},
+  9:{name:'Ankh',mark:'☥',meaning:'Life, compassion, and enduring spirit.'}
+ };
+ const reduceNumber = n => { while(n>9 && n!==11 && n!==22 && n!==33) n=String(n).split('').reduce((a,d)=>a+Number(d),0); return n; };
+ const letterTotal = value => [...value.toUpperCase()].reduce((sum,ch)=>sum+(ch>='A'&&ch<='Z'?ch.charCodeAt(0)-64:0),0);
+ const nameValue = (name,test) => [...name.toUpperCase()].reduce((sum,ch)=>sum+(ch>='A'&&ch<='Z'&&test(ch)?ch.charCodeAt(0)-64:0),0);
+ const numberFor = n => reduceNumber(n);
+ const dateValue = date => date.replace(/-/g,'').split('').reduce((sum,d)=>sum+Number(d),0);
+ let himatriaProfile = null;
+ $('#himatriaForm').addEventListener('submit',e=>{
+   e.preventDefault();
+   const fullName=$('#himatriaName').value.trim();
+   const birth=$('#himatriaBirth').value;
+   if(!fullName || !birth || new Date(birth+'T00:00:00')>new Date()) return;
+   const expression=letterTotal(fullName);
+   const soul=nameValue(fullName,ch=>'AEIOU'.includes(ch));
+   const personality=nameValue(fullName,ch=>/[A-Z]/.test(ch)&&!'AEIOU'.includes(ch));
+   const life=dateValue(birth);
+   const values=[
+    {kind:'Expression / full name',raw:expression,number:numberFor(expression)},
+    {kind:'Soul / vowels',raw:soul,number:numberFor(soul)},
+    {kind:'Personality / consonants',raw:personality,number:numberFor(personality)},
+    {kind:'Life path / birth date',raw:life,number:numberFor(life)}
+   ];
+   himatriaProfile={fullName,birth,values};
+   $('#himatriaGreeting').textContent='Your four symbolic pathways';
+   $('#himatriaSummary').textContent='A personal reading for '+fullName+'. Each result shows the unreduced total and its reduced number.';
+   $('#himatriaDateLabel').textContent=birth;
+   const cardsRoot=$('#himatriaCards');cardsRoot.textContent='';
+   const select=$('#himatriaSelected');select.textContent='';
+   values.forEach((item,index)=>{
+    const symbol=symbolByNumber[((item.number-1)%9)+1];
+    item.symbol=symbol;
+    const card=document.createElement('article');card.className='himatria-card';
+    const kind=document.createElement('span');kind.className='kind';kind.textContent=item.kind;
+    const num=document.createElement('div');num.className='number';num.textContent=item.number;
+    const total=document.createElement('small');total.style.cssText='color:#8b9991;font-size:9px';total.textContent='LETTER / DATE TOTAL: '+item.raw;
+    const mark=document.createElement('div');mark.className='symbol-mark';mark.textContent=symbol.mark;
+    const title=document.createElement('h4');title.textContent=symbol.name;
+    const meaning=document.createElement('p');meaning.textContent=symbol.meaning;
+    const choose=document.createElement('button');choose.type='button';choose.textContent='Choose this symbol';choose.addEventListener('click',()=>{select.value=String(index);cardsRoot.querySelectorAll('button').forEach(b=>{b.classList.remove('selected');b.textContent='Choose this symbol'});choose.classList.add('selected');choose.textContent='Selected for your design';$('#himatriaOrder').scrollIntoView({behavior:'smooth',block:'center'});});
+    card.append(kind,num,total,mark,title,meaning,choose);cardsRoot.append(card);
+    const option=document.createElement('option');option.value=String(index);option.textContent=symbol.name+' — '+item.kind+' ('+item.number+')';select.append(option);
+   });
+   $('#himatriaResults').hidden=false;
+   $('#himatriaResults').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ $('#himatriaOrderForm').addEventListener('submit',e=>{
+   e.preventDefault();
+   if(!himatriaProfile)return;
+   const chosen=himatriaProfile.values[Number($('#himatriaSelected').value)];
+   const details=[
+    'CUSTOM HIMATRIA NECKLACE REQUEST',
+    'Customer name for calculation: '+himatriaProfile.fullName,
+    'Birth date used for calculation: '+himatriaProfile.birth,
+    'Calculation: English ordinal A=1–Z=26; birth-date digit sum.',
+    'Selected symbol: '+chosen.symbol.name,
+    'Pathway: '+chosen.kind+'; unreduced total '+chosen.raw+'; reduced number '+chosen.number,
+    'Symbol meaning: '+chosen.symbol.meaning,
+    'Finish: '+$('#himatriaFinish').value,
+    'Pendant size: '+$('#himatriaSize').value,
+    'Chain: '+$('#himatriaChain').value,
+    'Price: Please provide a made-to-order quote before production.',
+    'Please confirm materials, natural turquoise availability, final price, and estimated production time.'
+   ].join('\n');
+   $('#interest').value='Specific piece';
+   $('#customerMessage').value=details;
+   $('#contact').scrollIntoView({behavior:'smooth'});
+   $('#customerName').focus({preventScroll:true});
+ });
+
  // Build a draft locally; no backend or personal data transmission is connected.
  $('#contactForm').addEventListener('submit',e => {
    e.preventDefault();
