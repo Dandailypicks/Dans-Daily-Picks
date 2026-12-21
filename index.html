@@ -3569,5 +3569,58 @@ html body #dp-identity-stage .hero-tile .tile-back-content .tile-state{
 }
 </style>
 
+
+<style id="dp-compact-diamond-back-copy-v60">
+/* The reverse side is a narrow diamond, not a rectangle. Keep only the
+   essential three lines inside its safe central area. */
+html body #dp-identity-stage .hero-tile .tile-back{
+  display:block!important;overflow:hidden!important;padding:0!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back-content{
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:64%!important;max-width:64%!important;
+  height:auto!important;max-height:54%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:3px!important;text-align:center!important;
+  white-space:normal!important;overflow:hidden!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back-content .tile-league{
+  display:block!important;width:100%!important;
+  font-size:clamp(7px,1.7vw,9px)!important;
+  line-height:1!important;letter-spacing:.08em!important;
+  text-align:center!important;overflow-wrap:anywhere!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back-content .tile-pick{
+  display:block!important;width:100%!important;max-width:100%!important;
+  font-size:clamp(9px,2.2vw,12px)!important;
+  font-weight:800!important;line-height:1.08!important;
+  letter-spacing:0!important;text-align:center!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back-content .tile-market{
+  display:block!important;width:100%!important;
+  font-size:clamp(6px,1.45vw,7px)!important;
+  line-height:1!important;letter-spacing:0!important;
+  text-align:center!important;overflow-wrap:anywhere!important;
+}
+/* Status text was forcing a fourth line into the pointed part of the diamond. */
+html body #dp-identity-stage .hero-tile .tile-back-content .tile-state{
+  display:none!important;
+}
+@media(max-width:600px){
+ html body #dp-identity-stage .hero-tile .tile-back-content{
+   width:62%!important;max-width:62%!important;max-height:52%!important;gap:2px!important;
+ }
+ html body #dp-identity-stage .hero-tile .tile-back-content .tile-league{font-size:7px!important}
+ html body #dp-identity-stage .hero-tile .tile-back-content .tile-pick{font-size:clamp(8px,2.3vw,10px)!important;line-height:1.05!important}
+ html body #dp-identity-stage .hero-tile .tile-back-content .tile-market{font-size:6px!important}
+}
+</style>
+
 </body>
 </html>
