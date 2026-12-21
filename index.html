@@ -3419,5 +3419,78 @@ html body main #picksGrid .vs-mark{flex:0 0 auto!important;width:34px!important;
 }
 </style>
 
+
+<style id="dp-diamond-reverse-text-fix-v58">
+/* Give the reverse-side copy the usable center area of each small diamond. */
+html body #dp-identity-stage .hero-tile .tile-back{
+  padding:0!important;
+  overflow:hidden!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back-content{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:76%!important;
+  max-width:76%!important;
+  max-height:68%!important;
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(1px,.35vw,4px)!important;
+  padding:0!important;
+  text-align:center!important;
+  overflow:hidden!important;
+}
+html body #dp-identity-stage .hero-tile .tile-league{
+  display:block!important;
+  width:100%!important;
+  font-size:clamp(6px,1vw,9px)!important;
+  line-height:1.1!important;
+  letter-spacing:.12em!important;
+  overflow-wrap:anywhere!important;
+}
+html body #dp-identity-stage .hero-tile .tile-pick{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  font-size:clamp(8px,1.35vw,13px)!important;
+  line-height:1.12!important;
+  letter-spacing:0!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  text-wrap:pretty!important;
+}
+html body #dp-identity-stage .hero-tile .tile-market{
+  display:block!important;
+  width:100%!important;
+  font-size:clamp(5px,.82vw,8px)!important;
+  line-height:1.12!important;
+  letter-spacing:.07em!important;
+  overflow-wrap:anywhere!important;
+}
+html body #dp-identity-stage .hero-tile .tile-state{
+  display:block!important;
+  width:100%!important;
+  margin-top:1px!important;
+  font-size:clamp(5px,.78vw,7px)!important;
+  line-height:1.1!important;
+  letter-spacing:.05em!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:600px){
+ html body #dp-identity-stage .hero-tile .tile-back-content{
+   width:74%!important;max-width:74%!important;max-height:66%!important;
+   gap:2px!important;
+ }
+ html body #dp-identity-stage .hero-tile .tile-pick{font-size:clamp(7px,2.45vw,10px)!important;line-height:1.08!important}
+ html body #dp-identity-stage .hero-tile .tile-league{font-size:6px!important}
+ html body #dp-identity-stage .hero-tile .tile-market{font-size:5.5px!important}
+ html body #dp-identity-stage .hero-tile .tile-state{font-size:5px!important}
+}
+</style>
+
 </body>
 </html>
