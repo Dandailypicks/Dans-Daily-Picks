@@ -3454,72 +3454,80 @@ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-obj
 }
 </style>
 
-
-<style id="dp-diamond-back-copy-clean-v68">
-/* One consistent layout for the text on the reverse of all four hero diamonds. */
-html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back{
+<style id="dp-flip-backface-and-copy-v69">
+/* Repair the actual card flip, then lay out readable copy on its reverse face. */
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner{
+  position:absolute!important;inset:0!important;
   display:block!important;
-  position:absolute!important;
-  overflow:hidden!important;
-  padding:0!important;
+  transform-style:preserve-3d!important;
+  -webkit-transform-style:preserve-3d!important;
+  transition:transform .82s cubic-bezier(.18,.78,.18,1)!important;
+  -webkit-transition:-webkit-transform .82s cubic-bezier(.18,.78,.18,1)!important;
+  animation:none!important;-webkit-animation:none!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg)!important;
+  -webkit-transform:rotateY(180deg)!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile:not(.is-flipped) .tile-inner{
+  transform:rotateY(0deg)!important;
+  -webkit-transform:rotateY(0deg)!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face{
+  position:absolute!important;inset:0!important;
+  display:block!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-front{
+  transform:translateZ(1px)!important;-webkit-transform:translateZ(1px)!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back{
+  transform:rotateY(180deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+  display:block!important;position:absolute!important;inset:0!important;
+  overflow:hidden!important;padding:0!important;
+  opacity:1!important;visibility:visible!important;
+  background:radial-gradient(ellipse at 50% 45%,#302515 0%,#0b0a08 72%,#030303 100%)!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back:before{
+  content:""!important;display:block!important;position:absolute!important;inset:4%!important;
+  border:1px solid #d9b86c!important;
+  background:linear-gradient(145deg,#ffffff0b,#0000 58%,#d9b86c12)!important;
 }
 html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{
-  position:absolute!important;
-  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
-  inset:auto!important;
-  transform:translate(-50%,-50%) rotate(0deg)!important;
-  -webkit-transform:translate(-50%,-50%) rotate(0deg)!important;
-  transform-origin:center!important;
-  width:70%!important;max-width:70%!important;
-  height:auto!important;max-height:58%!important;min-width:0!important;
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;inset:auto!important;
+  transform:translate(-50%,-50%)!important;-webkit-transform:translate(-50%,-50%)!important;
+  width:72%!important;max-width:72%!important;height:auto!important;max-height:62%!important;
   margin:0!important;padding:0!important;
-  display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
   gap:4px!important;overflow:hidden!important;
-  text-align:center!important;white-space:normal!important;
+  color:#fff4d5!important;text-align:center!important;
   writing-mode:horizontal-tb!important;text-orientation:mixed!important;
-  text-shadow:0 1px 4px #000,0 0 8px #000!important;
+  white-space:normal!important;text-shadow:0 1px 4px #000,0 0 8px #000!important;
 }
 html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content > *{
-  position:static!important;inset:auto!important;
-  transform:none!important;-webkit-transform:none!important;
-  display:block!important;flex:0 1 auto!important;
+  position:static!important;display:block!important;flex:0 1 auto!important;
   width:100%!important;max-width:100%!important;min-width:0!important;
-  height:auto!important;max-height:none!important;
-  margin:0!important;padding:0!important;
-  text-align:center!important;white-space:normal!important;
-  writing-mode:horizontal-tb!important;text-orientation:mixed!important;
-  overflow-wrap:anywhere!important;word-break:normal!important;
-  letter-spacing:0!important;
+  margin:0!important;padding:0!important;transform:none!important;-webkit-transform:none!important;
+  text-align:center!important;white-space:normal!important;writing-mode:horizontal-tb!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;letter-spacing:0!important;
 }
 html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-league{
-  color:#f0d28c!important;font:900 9px/1.1 Arial,sans-serif!important;
-  letter-spacing:.11em!important;
+  color:#f0d28c!important;font:900 9px/1.1 Arial,sans-serif!important;letter-spacing:.11em!important;
 }
 html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-pick{
-  color:#fff4d5!important;font:700 13px/1.12 Georgia,serif!important;
-  text-wrap:balance!important;overflow-wrap:anywhere!important;
+  color:#fff4d5!important;font:700 13px/1.12 Georgia,serif!important;text-wrap:balance!important;
 }
 html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-market{
-  color:#e6cf9a!important;font:800 8px/1.1 Arial,sans-serif!important;
-  letter-spacing:.035em!important;
+  color:#e6cf9a!important;font:800 8px/1.1 Arial,sans-serif!important;letter-spacing:.035em!important;
 }
-html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-state{
-  display:none!important;
-}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-state{display:none!important}
 @media(max-width:600px){
-  html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{
-    width:70%!important;max-width:70%!important;max-height:58%!important;gap:3px!important;
-  }
-  html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-league{
-    font-size:8px!important;line-height:1.05!important;
-  }
-  html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-pick{
-    font-size:clamp(9px,2.6vw,11px)!important;line-height:1.08!important;
-  }
-  html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-market{
-    font-size:6.5px!important;line-height:1.05!important;
-  }
+ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{width:72%!important;max-width:72%!important;max-height:62%!important;gap:3px!important}
+ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-league{font-size:8px!important}
+ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-pick{font-size:clamp(9px,2.6vw,11px)!important;line-height:1.08!important}
+ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-market{font-size:6.5px!important}
 }
 </style>
 
