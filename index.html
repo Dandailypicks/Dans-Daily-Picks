@@ -619,7 +619,7 @@ footer{color:#85785e}
 .hero-tile.mlb{left:25.5743%!important;top:52.0958%!important;width:48.8515%!important;height:47.9042%!important;background-image:url('assets/diamond-mlb.png')!important}
 .hero-tile.is-flipped{background-image:none!important}
 .hero-tile .tile-inner{position:absolute!important;inset:0!important;z-index:1!important}
-.hero-tile .tile-front{opacity:0!important;visibility:hidden!important}
+.hero-tile .tile-front{opacity:1!important;visibility:visible!important}
 .hero-tile .tile-back{opacity:1!important;visibility:visible!important}
 @media(max-width:760px){.diamond-object-wrap{width:96vw!important}}</style>
 
@@ -916,7 +916,7 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
 }
 #guaranteed-panel-visibility .hero-tile.is-flipped{background-image:none!important}
 #guaranteed-panel-visibility .hero-tile .tile-inner{position:absolute!important;inset:0!important}
-#guaranteed-panel-visibility .hero-tile .tile-front{opacity:0!important;visibility:hidden!important}
+#guaranteed-panel-visibility .hero-tile .tile-front{opacity:1!important;visibility:visible!important}
 #guaranteed-panel-visibility .hero-tile .tile-back{opacity:1!important;visibility:visible!important}
 </style>
 <style id="dp-d-cutout-float-v25">
@@ -1123,7 +1123,7 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
   clip-path:none!important;-webkit-clip-path:none!important;
   background:radial-gradient(circle at 50% 42%,#1b5037,#07170f 75%)!important;
 }
-.hero-tile .tile-front img{display:none!important}
+.hero-tile .tile-front img{display:block!important}
 .hero-tile .tile-front:after{
   content:"";white-space:pre;text-align:center;
   display:block;color:#f5dfad;font-family:Georgia,serif;
@@ -1257,7 +1257,7 @@ body,.wrap,main,.section,.intro-stage,#gameCard,.picks-grid,.pick-card,.dashboar
  transform:translateZ(1px)!important;
  background:radial-gradient(circle at 50% 42%,#1b5037,#07170f 78%)!important;
 }
-.intro-stage .hero-tile .tile-front img{display:none!important}
+.intro-stage .hero-tile .tile-front img{display:block!important}
 .intro-stage .hero-tile .tile-front:after{
  content:"";white-space:pre;text-align:center;display:block;
  color:#f5dfad;font-family:Georgia,serif;font-size:clamp(22px,5.2vw,43px);
@@ -1339,7 +1339,7 @@ html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-obj
 html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile span.tile-front{
  background:linear-gradient(145deg,#173b2a,#07140d)!important;transform:translateZ(1px)!important;
 }
-html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile span.tile-front img{display:none!important}
+html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile span.tile-front img{display:block!important}
 html body .wrap main section.intro-stage div.diamond-object-wrap div.diamond-object button.hero-tile span.tile-front:after{
  display:block!important;white-space:pre!important;text-align:center!important;
  color:#f5dfad!important;font-family:Georgia,serif!important;
@@ -1615,7 +1615,7 @@ html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object bu
  opacity:1!important;visibility:visible!important;
  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
 }
-html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front img{display:none!important}
+html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front img{display:block!important}
 html body .wrap main section.intro-stage .diamond-object-wrap .diamond-object button.hero-tile span.tile-front:after{
  content:none!important;display:none!important;
 }
@@ -3819,6 +3819,20 @@ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-obj
 
 
 
+
+
+<style id="dp-front-panel-visibility-v67">
+/* Keep the four original league artwork faces visible on the default side.
+   The reverse side appears only when the inner card rotates. */
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-front,
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-front img{
+ display:block!important;opacity:1!important;visibility:visible!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-front img{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;object-fit:fill!important;filter:none!important;
+}
+</style>
 
 </body>
 </html>
