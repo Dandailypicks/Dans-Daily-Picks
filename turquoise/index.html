@@ -320,6 +320,14 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 .gematria-pendant-preview .gematria-real-jewelry-photo{max-width:320px;height:250px}
 .gematria-pendant-preview .gematria-real-jewelry-photo img{object-fit:contain}
 @media(max-width:680px){.gematria-real-jewelry-photo{height:190px}.gematria-pendant-preview .gematria-real-jewelry-photo{height:230px}}
+
+/* Symbol cards: show real jewelry photography, never drawn SVG emblems. */
+.gematria-card .symbol-mark{display:none!important}
+.gematria-pendant-preview .gematria-real-jewelry-photo{width:min(100%,260px);height:210px;margin:8px auto 10px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(25,180,184,.12),#050707 72%);border:1px solid rgba(199,166,107,.24);overflow:hidden}
+.gematria-pendant-preview .gematria-real-jewelry-photo img{display:block;width:100%;height:100%;object-fit:contain;filter:contrast(1.08) saturate(1.12);mix-blend-mode:screen}
+.gematria-card .gematria-pendant-preview .gematria-real-jewelry-photo{height:175px;width:100%}
+.gematria-card .gematria-pendant-preview svg{display:none!important}
+.gematria-pendant-preview .preview-label{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -659,15 +667,15 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 
  // Gematria: transparent English ordinal name values + birth-date digit sum.
  const symbolByNumber = {
-  1:{name:'North Star',mark:'✦',shape:'star',meaning:'Direction, initiative, and the courage to begin.',imageIndex:0},
-  2:{name:'Infinity',mark:'∞',shape:'infinity',meaning:'Connection, partnership, and continuity.',imageIndex:2},
-  3:{name:'Tree of Life',mark:'♧',shape:'leaf',meaning:'Growth, creativity, and rootedness.',imageIndex:1},
-  4:{name:'Cross',mark:'✚',shape:'cross',meaning:'Faith, balance, and a steady path.',imageIndex:2},
-  5:{name:'Arrow',mark:'➤',shape:'arrow',meaning:'Change, curiosity, and moving forward.',imageIndex:2},
-  6:{name:'Flower',mark:'✿',shape:'flower',meaning:'Care, harmony, and renewal.',imageIndex:3},
-  7:{name:'Circle',mark:'●',shape:'circle',meaning:'Reflection, wholeness, and awareness.',imageIndex:0},
-  8:{name:'Sun',mark:'☼',shape:'sun',meaning:'Confidence, warmth, and abundance as an aspiration.',imageIndex:1},
-  9:{name:'Heart',mark:'♥',shape:'heart',meaning:'Love, compassion, and enduring connection.'}
+  1:{name:'Sun Emblem',mark:'',shape:'sun',meaning:'Confidence, ambition, and abundance as an aspiration.',imageIndex:2},
+  2:{name:'Infinity',mark:'',shape:'infinity',meaning:'Connection, partnership, and continuity.',imageIndex:2},
+  3:{name:'Tree of Life',mark:'',shape:'tree',meaning:'Growth, creativity, and rootedness.',imageIndex:2},
+  4:{name:'Cross',mark:'',shape:'cross',meaning:'Faith, balance, and a steady path.',imageIndex:2},
+  5:{name:'Arrow',mark:'',shape:'arrow',meaning:'Change, curiosity, and moving forward.',imageIndex:2},
+  6:{name:'Lotus',mark:'',shape:'lotus',meaning:'Care, harmony, and renewal.',imageIndex:2},
+  7:{name:'Medallion',mark:'',shape:'medallion',meaning:'Reflection, wholeness, and awareness.',imageIndex:2},
+  8:{name:'Sunburst',mark:'',shape:'sunburst',meaning:'Warmth, confidence, and abundance.',imageIndex:2},
+  9:{name:'Heart',mark:'',shape:'heart',meaning:'Love, compassion, and enduring connection.',imageIndex:2}
  };
  const pendantMarkup = symbol => {
    // Use the actual jewelry photographs already featured in the collection,
