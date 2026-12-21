@@ -391,6 +391,46 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
   </div>
  </div>
 </section>
+<section class="section gematria" id="gematria">
+ <div class="section-inner">
+  <div class="section-head">
+   <p class="eyebrow">A personal jewelry experience</p>
+   <h2>Discover the Symbol That <em>Resonates With You.</em></h2>
+   <p>When you're ready, enter your full name and birth date to explore four symbolic pathways. Each number is calculated transparently and paired with a symbol you can make your own in turquoise and silver.</p>
+  </div>
+  <div class="gematria-shell">
+   <form class="gematria-form" id="gematriaForm">
+    <div class="gematria-form-title"><span>01 / YOUR DETAILS</span><h3>Begin with your name and date of birth.</h3></div>
+    <label for="gematriaName">Full name <small>Use the name you want calculated</small></label>
+    <input id="gematriaName" name="fullName" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
+    <label for="gematriaBirth">Date of birth</label>
+    <input id="gematriaBirth" name="birthDate" type="date" required>
+    <button class="btn" type="submit">Discover my symbols <span>↗</span></button>
+    <p class="gematria-privacy">Your details are calculated in this browser only. They are not saved or sent to the store.</p>
+   </form>
+   <div class="gematria-intro-art">
+    <div class="gematria-orbit"><span>✧</span><b>NAME</b><i>✦</i><b>NUMBER</b><span>✧</span></div>
+    <p>Three personal numbers. Three symbols. One custom piece designed around your choice.</p>
+   </div>
+  </div>
+  <div id="gematriaResults" class="gematria-results" hidden aria-live="polite">
+   <div class="gematria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="gematriaGreeting">Your three personal numbers</h3><p id="gematriaSummary"></p></div><div class="gematria-total"><span>THREE NUMBERS</span><strong id="gematriaDateLabel">—</strong></div></div>
+   <div class="gematria-cards" id="gematriaCards"></div>
+   <div class="gematria-order" id="gematriaOrder">
+    <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p><div class="gematria-pendant-preview" id="gematriaChosenPreview" aria-live="polite"><span class="preview-label">Your turquoise & silver design preview</span><div class="pendant-caption">North Star · custom pendant concept</div></div></div>
+    <form id="gematriaOrderForm" class="gematria-order-form">
+     <label for="gematriaSelected">Your chosen symbol</label><select id="gematriaSelected" required></select>
+     <label for="gematriaFinish">Metal and stone finish</label><select id="gematriaFinish"><option>Sterling silver with turquoise accent</option><option>Turquoise inlay with sterling silver</option><option>Sterling silver only</option><option>Premium natural turquoise (subject to availability)</option></select>
+     <label for="gematriaSize">Pendant size</label><select id="gematriaSize"><option>Small / understated</option><option>Medium / classic</option><option>Large / statement</option><option>Help me choose</option></select>
+     <label for="gematriaChain">Chain preference</label><select id="gematriaChain"><option>18-inch chain</option><option>20-inch chain</option><option>22-inch chain</option><option>24-inch chain</option><option>Pendant only</option><option>Help me choose</option></select>
+     <div class="gematria-price"><span>MADE-TO-ORDER PRICE</span><strong>Custom quote</strong><small>Final price depends on the stone, silver weight, size, and craftsmanship. No payment is taken here.</small></div>
+     <button class="btn" type="submit">Request my custom necklace <span>↗</span></button>
+    </form>
+   </div>
+  </div>
+  <p class="gematria-disclaimer">This is a contemporary interpretive experience combining English ordinal letter values (A=1 through Z=26) with a birth-date digit-sum method. It is not a traditional Hebrew gematria calculation, a scientific assessment, or a promise of spiritual or physical effects. Symbol meanings vary across cultures and traditions; the interpretations here are offered for personal reflection.</p>
+ </div>
+</section>
 <section class="section marketplace" id="ebay">
  <div class="section-inner marketplace-inner">
   <div><p class="eyebrow">Prefer shopping on eBay?</p><h2>Find the right listing.<br><em>Buy with confidence.</em></h2>
@@ -489,46 +529,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 
 
 
-<section class="section gematria" id="gematria">
- <div class="section-inner">
-  <div class="section-head">
-   <p class="eyebrow">A personal jewelry experience</p>
-   <h2>Discover the Symbol That <em>Resonates With You.</em></h2>
-   <p>When you're ready, enter your full name and birth date to explore four symbolic pathways. Each number is calculated transparently and paired with a symbol you can make your own in turquoise and silver.</p>
-  </div>
-  <div class="gematria-shell">
-   <form class="gematria-form" id="gematriaForm">
-    <div class="gematria-form-title"><span>01 / YOUR DETAILS</span><h3>Begin with your name and date of birth.</h3></div>
-    <label for="gematriaName">Full name <small>Use the name you want calculated</small></label>
-    <input id="gematriaName" name="fullName" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
-    <label for="gematriaBirth">Date of birth</label>
-    <input id="gematriaBirth" name="birthDate" type="date" required>
-    <button class="btn" type="submit">Discover my symbols <span>↗</span></button>
-    <p class="gematria-privacy">Your details are calculated in this browser only. They are not saved or sent to the store.</p>
-   </form>
-   <div class="gematria-intro-art">
-    <div class="gematria-orbit"><span>✧</span><b>NAME</b><i>✦</i><b>NUMBER</b><span>✧</span></div>
-    <p>Three personal numbers. Three symbols. One custom piece designed around your choice.</p>
-   </div>
-  </div>
-  <div id="gematriaResults" class="gematria-results" hidden aria-live="polite">
-   <div class="gematria-result-heading"><div><p class="eyebrow">02 / YOUR PERSONAL READING</p><h3 id="gematriaGreeting">Your three personal numbers</h3><p id="gematriaSummary"></p></div><div class="gematria-total"><span>THREE NUMBERS</span><strong id="gematriaDateLabel">—</strong></div></div>
-   <div class="gematria-cards" id="gematriaCards"></div>
-   <div class="gematria-order" id="gematriaOrder">
-    <div><p class="eyebrow">03 / MAKE IT YOURS</p><h3>Turn your chosen symbol into a custom piece.</h3><p>Select a symbol above, choose your finish and chain, and request a made-to-order quote. Robert can confirm the final price, materials, and production time before you commit.</p><div class="gematria-pendant-preview" id="gematriaChosenPreview" aria-live="polite"><span class="preview-label">Your turquoise & silver design preview</span><div class="pendant-caption">North Star · custom pendant concept</div></div></div>
-    <form id="gematriaOrderForm" class="gematria-order-form">
-     <label for="gematriaSelected">Your chosen symbol</label><select id="gematriaSelected" required></select>
-     <label for="gematriaFinish">Metal and stone finish</label><select id="gematriaFinish"><option>Sterling silver with turquoise accent</option><option>Turquoise inlay with sterling silver</option><option>Sterling silver only</option><option>Premium natural turquoise (subject to availability)</option></select>
-     <label for="gematriaSize">Pendant size</label><select id="gematriaSize"><option>Small / understated</option><option>Medium / classic</option><option>Large / statement</option><option>Help me choose</option></select>
-     <label for="gematriaChain">Chain preference</label><select id="gematriaChain"><option>18-inch chain</option><option>20-inch chain</option><option>22-inch chain</option><option>24-inch chain</option><option>Pendant only</option><option>Help me choose</option></select>
-     <div class="gematria-price"><span>MADE-TO-ORDER PRICE</span><strong>Custom quote</strong><small>Final price depends on the stone, silver weight, size, and craftsmanship. No payment is taken here.</small></div>
-     <button class="btn" type="submit">Request my custom necklace <span>↗</span></button>
-    </form>
-   </div>
-  </div>
-  <p class="gematria-disclaimer">This is a contemporary interpretive experience combining English ordinal letter values (A=1 through Z=26) with a birth-date digit-sum method. It is not a traditional Hebrew gematria calculation, a scientific assessment, or a promise of spiritual or physical effects. Symbol meanings vary across cultures and traditions; the interpretations here are offered for personal reflection.</p>
- </div>
-</section>
+
 
 <section class="section contact" id="contact">
  <div class="section-inner contact-grid">
