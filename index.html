@@ -3622,5 +3622,63 @@ html body #dp-identity-stage .hero-tile .tile-back-content .tile-state{
 }
 </style>
 
+
+<style id="dp-back-text-upright-final">
+/* Rebuild reverse-face typography in the actual diamond's center.
+   Explicitly cancel legacy -45deg counter-rotations from older stylesheets. */
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{
+  position:absolute!important;
+  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  inset:auto!important;
+  transform:translate(-50%,-50%) rotate(0deg)!important;
+  -webkit-transform:translate(-50%,-50%) rotate(0deg)!important;
+  transform-origin:center center!important;
+  width:76%!important;max-width:76%!important;
+  height:auto!important;max-height:66%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:4px!important;
+  text-align:center!important;white-space:normal!important;
+  writing-mode:horizontal-tb!important;text-orientation:mixed!important;
+  overflow:hidden!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content > *{
+  position:static!important;display:block!important;
+  transform:none!important;-webkit-transform:none!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  text-align:center!important;writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;white-space:normal!important;
+  overflow-wrap:break-word!important;word-break:normal!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-league{
+  color:#e4c783!important;font-family:Arial,sans-serif!important;
+  font-size:clamp(8px,2vw,10px)!important;font-weight:900!important;
+  line-height:1.05!important;letter-spacing:.08em!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-pick{
+  color:#fff1c8!important;font-family:Georgia,serif!important;
+  font-size:clamp(10px,2.7vw,14px)!important;font-weight:800!important;
+  line-height:1.08!important;letter-spacing:0!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-market{
+  color:#dfc78f!important;font-family:Arial,sans-serif!important;
+  font-size:clamp(6px,1.7vw,8px)!important;font-weight:800!important;
+  line-height:1.05!important;letter-spacing:.025em!important;
+}
+html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-state{
+  display:none!important;
+}
+@media(max-width:600px){
+ html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content{
+   width:76%!important;max-width:76%!important;max-height:66%!important;gap:3px!important;
+ }
+ html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-league{font-size:8px!important}
+ html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-pick{font-size:clamp(9px,2.8vw,11px)!important}
+ html body .wrap main section#dp-identity-stage .diamond-object button.hero-tile .tile-back-content .tile-market{font-size:6px!important}
+}
+</style>
+
 </body>
 </html>
