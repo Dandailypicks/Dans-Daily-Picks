@@ -2773,6 +2773,15 @@ async function playHeroFlipSound(){
  document.querySelectorAll(".hero-tile").forEach(function(tile){
   const inner=tile.querySelector(".tile-inner");
   if(!inner)return;
+  let overlay=tile.querySelector(".tile-reverse-overlay");
+  if(!overlay){
+   overlay=document.createElement("span");overlay.className="tile-reverse-overlay";overlay.setAttribute("aria-hidden","true");
+   const panel=document.createElement("span");panel.className="tile-reverse-panel";
+   const league=document.createElement("span");league.className="tile-reverse-league";
+   const pick=document.createElement("strong");pick.className="tile-reverse-pick";
+   const market=document.createElement("span");market.className="tile-reverse-market";
+   panel.append(league,pick,market);overlay.append(panel);tile.append(overlay);
+  }
   let flipped=tile.classList.contains("is-flipped");
   inner.style.removeProperty("transform");
   inner.style.removeProperty("-webkit-transform");
@@ -3002,11 +3011,20 @@ function renderHeroTiles(){
   const pickEl=tile.querySelector(".tile-pick");
   const marketEl=tile.querySelector(".tile-market");
   const stateEl=tile.querySelector(".tile-state");
+  const reverse=tile.querySelector(".tile-reverse-overlay");
   tile.classList.toggle("result-correct",!!current&&resultOf(current)==="correct");
   tile.classList.toggle("result-incorrect",!!current&&resultOf(current)==="incorrect");
   if(pickEl)pickEl.textContent=pickText;
   if(marketEl)marketEl.textContent=marketText;
   if(stateEl)stateEl.textContent=stateText;
+  if(reverse){
+   const reverseLeague=reverse.querySelector(".tile-reverse-league");
+   const reversePick=reverse.querySelector(".tile-reverse-pick");
+   const reverseMarket=reverse.querySelector(".tile-reverse-market");
+   if(reverseLeague)reverseLeague.textContent=league;
+   if(reversePick)reversePick.textContent=pickText;
+   if(reverseMarket)reverseMarket.textContent=marketText;
+  }
   tile.setAttribute("aria-label",league+": "+pickText+"; "+marketText+"; "+stateText+". Click to reveal.");
  });
 }
@@ -3532,77 +3550,33 @@ html body .wrap main section#dp-identity-stage .diamond-object-wrap .diamond-obj
 </style>
 
 
-<style id="dp-show-reverse-copy-v71">
-/* No 3-D/backface rendering: the active face is explicitly displayed. */
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner{
- position:absolute!important;inset:0!important;display:block!important;
- transform:none!important;-webkit-transform:none!important;
- transform-style:flat!important;-webkit-transform-style:flat!important;
- animation:none!important;-webkit-animation:none!important;
- transition:none!important;-webkit-transition:none!important;
+<style id="dp-independent-reverse-overlay-v72">
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile{position:absolute!important;overflow:visible!important;isolation:isolate!important}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-overlay{
+ position:absolute!important;inset:0!important;z-index:100!important;display:none!important;
+ align-items:center!important;justify-content:center!important;overflow:hidden!important;
+ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ background:radial-gradient(ellipse at center,#3a2b16 0%,#100d08 68%,#050505 100%)!important;
+ border:2px solid #d8b56a!important;box-sizing:border-box!important;pointer-events:none!important;
 }
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face{
- position:absolute!important;inset:0!important;
- backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
- transform:none!important;-webkit-transform:none!important;
- transition:none!important;-webkit-transition:none!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-front{
- display:block!important;visibility:visible!important;opacity:1!important;z-index:2!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back{
- display:none!important;visibility:hidden!important;opacity:0!important;z-index:1!important;
- transform:none!important;-webkit-transform:none!important;
- clip-path:inherit!important;-webkit-clip-path:inherit!important;
- padding:0!important;align-items:center!important;justify-content:center!important;
- background:linear-gradient(145deg,#d9b76b 0%,#17130c 18%,#050505 55%,#332716 100%)!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped .tile-inner .tile-face.tile-front{
- display:none!important;visibility:hidden!important;opacity:0!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile.is-flipped .tile-inner .tile-face.tile-back{
- display:flex!important;visibility:visible!important;opacity:1!important;z-index:5!important;
- animation:dpReverseFaceReveal .28s ease-out both!important;
-}
-@keyframes dpReverseFaceReveal{0%{clip-path:inset(0 50% 0 50%)}100%{clip-path:inset(0 0 0 0)}}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back:before{
- content:""!important;position:absolute!important;inset:5px!important;
- clip-path:inherit!important;-webkit-clip-path:inherit!important;
- border:1px solid #f2d995!important;background:radial-gradient(ellipse at center,#332716 0%,#080705 78%)!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{
- position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
- inset:auto!important;width:78%!important;max-width:78%!important;height:auto!important;max-height:70%!important;
- margin:0!important;padding:0!important;z-index:8!important;
- transform:translate(-50%,-50%)!important;-webkit-transform:translate(-50%,-50%)!important;
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile.is-flipped .tile-reverse-overlay{display:flex!important;animation:dpOverlayReveal72 .24s ease-out both!important}
+@keyframes dpOverlayReveal72{from{opacity:.25;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile.is-flipped .tile-inner{visibility:hidden!important}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile:not(.is-flipped) .tile-inner{visibility:visible!important}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-panel{
+ position:relative!important;z-index:2!important;width:72%!important;max-width:72%!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- gap:5px!important;overflow:visible!important;text-align:center!important;
- color:#fff4d5!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;
- white-space:normal!important;text-shadow:0 1px 4px #000,0 0 8px #000!important;
+ gap:clamp(2px,.7vw,6px)!important;text-align:center!important;visibility:visible!important;opacity:1!important;
 }
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content>*{
- position:static!important;display:block!important;flex:0 1 auto!important;
- width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;
- margin:0!important;padding:0!important;transform:none!important;-webkit-transform:none!important;
- text-align:center!important;white-space:normal!important;writing-mode:horizontal-tb!important;
- overflow-wrap:anywhere!important;word-break:normal!important;letter-spacing:0!important;
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-panel>*{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;padding:0!important;
+ text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+ writing-mode:horizontal-tb!important;visibility:visible!important;opacity:1!important;text-shadow:0 1px 4px #000,0 0 8px #000!important;
 }
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-league{
- color:#f0d28c!important;font:900 9px/1.1 Arial,sans-serif!important;letter-spacing:.11em!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-pick{
- color:#fff4d5!important;font:700 13px/1.12 Georgia,serif!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-market{
- color:#e6cf9a!important;font:800 8px/1.1 Arial,sans-serif!important;letter-spacing:.035em!important;
-}
-html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-state{display:none!important}
-@media(max-width:600px){
- html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content{width:78%!important;max-width:78%!important;gap:3px!important}
- html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-league{font-size:8px!important}
- html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-pick{font-size:clamp(9px,2.6vw,11px)!important}
- html body .wrap main #dp-identity-stage .diamond-object-wrap .diamond-object button.hero-tile .tile-inner .tile-face.tile-back .tile-back-content .tile-market{font-size:6.5px!important}
-}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-league{color:#f0d28c!important;font:900 clamp(8px,1.4vw,11px)/1.1 Arial,sans-serif!important;letter-spacing:.12em!important}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-pick{color:#fff4d5!important;font:700 clamp(10px,1.8vw,16px)/1.12 Georgia,serif!important}
+html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-reverse-market{color:#e6cf9a!important;font:800 clamp(6px,1.1vw,9px)/1.1 Arial,sans-serif!important;letter-spacing:.025em!important}
 </style>
 
 </body>
