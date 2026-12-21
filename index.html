@@ -3616,5 +3616,25 @@ html body .wrap main #dp-identity-stage .diamond-object button.hero-tile .tile-r
 }
 </style>
 
+
+ 
+<!-- Final targeted correction: center only the bottom MLB diamond beneath the two side panels.
+     This is deliberately last in the document so earlier legacy alignment rules cannot override it.
+     The tile's existing front/back structure and flip behavior remain unchanged. -->
+<style id="dp-bottom-square-centering-final-v75">
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb {
+  left: 28.3308% !important;
+  top: 50.2994% !important;
+  width: 43.3384% !important;
+  height: 42.3653% !important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb .tile-front,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb .tile-back,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb .tile-reverse-overlay {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+  -webkit-clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+}
+</style>
+
 </body>
 </html>
