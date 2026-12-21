@@ -2614,6 +2614,48 @@ html body .wrap main #picksGrid .vs-mark{
 }
 </style>
 
+
+<style id="dp-restore-missing-league-diamonds-v66">
+/* Restore the four original front-face SVG panels. A mobile cleanup rule had
+   hidden every front face while the reverse face remained turned away. */
+html body .wrap main #dp-identity-stage .diamond-object{
+  pointer-events:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;overflow:visible!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-inner{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-face{
+  display:block!important;position:absolute!important;inset:0!important;
+  visibility:visible!important;backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;pointer-events:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  display:block!important;opacity:1!important;visibility:visible!important;
+  background:transparent!important;filter:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front{
+  transform:rotateY(0deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(0deg) translateZ(1px)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-front img{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:fill!important;pointer-events:none!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile .tile-back{
+  opacity:1!important;visibility:visible!important;
+  transform:rotateY(180deg) translateZ(1px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+}
+html body .wrap main #dp-identity-stage .hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;
+}
+</style>
 </head>
 <body>
 <div class="wrap">
