@@ -311,6 +311,15 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 @media(max-width:680px){.marketplace-inner{grid-template-columns:1fr;gap:22px}.marketplace-action{padding:22px}.product-facts{gap:10px}}
 
  .live-price{margin:0 0 12px;color:#d9c69e;font-family:Georgia,serif;font-size:16px}.ebay-product-link{margin-left:3px}.product-actions{row-gap:10px}
+
+/* Real jewelry photography in the personal-symbol reading */
+.gematria-card .symbol-mark{display:none!important}
+.gematria-pendant-preview{min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gematria-real-jewelry-photo{width:100%;height:220px;overflow:hidden;background:#070b0c;border:1px solid rgba(32,198,204,.22)}
+.gematria-real-jewelry-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.gematria-pendant-preview .gematria-real-jewelry-photo{max-width:320px;height:250px}
+.gematria-pendant-preview .gematria-real-jewelry-photo img{object-fit:contain}
+@media(max-width:680px){.gematria-real-jewelry-photo{height:190px}.gematria-pendant-preview .gematria-real-jewelry-photo{height:230px}}
 </style>
 </head>
 <body>
@@ -650,53 +659,25 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
 
  // Gematria: transparent English ordinal name values + birth-date digit sum.
  const symbolByNumber = {
-  1:{name:'North Star',mark:'✦',shape:'star',meaning:'Direction, initiative, and the courage to begin.'},
-  2:{name:'Infinity',mark:'∞',shape:'infinity',meaning:'Connection, partnership, and continuity.'},
-  3:{name:'Tree of Life',mark:'♧',shape:'leaf',meaning:'Growth, creativity, and rootedness.'},
-  4:{name:'Cross',mark:'✚',shape:'cross',meaning:'Faith, balance, and a steady path.'},
-  5:{name:'Arrow',mark:'➤',shape:'arrow',meaning:'Change, curiosity, and moving forward.'},
-  6:{name:'Flower',mark:'✿',shape:'flower',meaning:'Care, harmony, and renewal.'},
-  7:{name:'Circle',mark:'●',shape:'circle',meaning:'Reflection, wholeness, and awareness.'},
-  8:{name:'Sun',mark:'☼',shape:'sun',meaning:'Confidence, warmth, and abundance as an aspiration.'},
+  1:{name:'North Star',mark:'✦',shape:'star',meaning:'Direction, initiative, and the courage to begin.',imageIndex:0},
+  2:{name:'Infinity',mark:'∞',shape:'infinity',meaning:'Connection, partnership, and continuity.',imageIndex:2},
+  3:{name:'Tree of Life',mark:'♧',shape:'leaf',meaning:'Growth, creativity, and rootedness.',imageIndex:1},
+  4:{name:'Cross',mark:'✚',shape:'cross',meaning:'Faith, balance, and a steady path.',imageIndex:2},
+  5:{name:'Arrow',mark:'➤',shape:'arrow',meaning:'Change, curiosity, and moving forward.',imageIndex:2},
+  6:{name:'Flower',mark:'✿',shape:'flower',meaning:'Care, harmony, and renewal.',imageIndex:3},
+  7:{name:'Circle',mark:'●',shape:'circle',meaning:'Reflection, wholeness, and awareness.',imageIndex:0},
+  8:{name:'Sun',mark:'☼',shape:'sun',meaning:'Confidence, warmth, and abundance as an aspiration.',imageIndex:1},
   9:{name:'Heart',mark:'♥',shape:'heart',meaning:'Love, compassion, and enduring connection.'}
  };
  const pendantMarkup = symbol => {
-   const shapes = {
-    star:'<path d="M120 66 L143 108 L190 116 L156 150 L164 198 L120 176 L76 198 L84 150 L50 116 L97 108 Z"/>',
-    infinity:'<path d="M120 132 C91 91 52 99 52 137 C52 176 94 181 120 142 C146 103 188 98 188 137 C188 176 149 181 120 142"/>',
-    leaf:'<path d="M120 65 C173 80 194 119 169 164 C145 205 101 209 68 191 C71 144 81 96 120 65 Z"/>',
-    cross:'<path d="M103 62 H137 V105 H180 V141 H137 V204 H103 V141 H60 V105 H103 Z"/>',
-    arrow:'<path d="M49 116 H139 V82 L194 137 L139 192 V158 H49 Z"/>',
-    flower:'<path d="M120 105 C101 54 56 79 79 121 C31 138 55 188 103 166 C98 215 142 215 137 166 C185 188 209 138 161 121 C184 79 139 54 120 105 Z"/>',
-    circle:'<circle cx="120" cy="137" r="62"/>',
-    sun:'<circle cx="120" cy="137" r="39"/><path d="M120 54 V75 M120 199 V220 M37 137 H58 M182 137 H203 M61 78 L77 94 M163 180 L179 196 M179 78 L163 94 M77 180 L61 196" fill="none" stroke-width="13"/>',
-    heart:'<path d="M120 201 C101 181 48 145 48 106 C48 65 101 57 120 98 C139 57 192 65 192 106 C192 145 139 181 120 201 Z"/>'
-   };
-   const shape=shapes[symbol.shape]||shapes.circle;
-   const infinity=symbol.shape==='infinity';
-   const silhouette=infinity
-    ? '<path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="none" stroke="url(#silverRim)" stroke-width="43"/><path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="none" stroke="url(#stone)" stroke-width="30"/><path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="none" stroke="url(#matrix)" stroke-width="27"/>'
-    : '<path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="url(#silverRim)" stroke="#f5f0e5" stroke-width="2"/><path d="'+shape.match(/d="([^"]+)/)[1]+'" transform="translate(0 3)" fill="#020707" opacity=".65"/><path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="url(#stone)" stroke="url(#silverInner)" stroke-width="4"/><path d="'+shape.match(/d="([^"]+)/)[1]+'" fill="url(#matrix)" opacity=".9"/>';
-   return '<svg viewBox="0 0 240 270" role="img" aria-label="'+symbol.name+' turquoise and sterling silver pendant">' +
-    '<defs>'+
-    '<linearGradient id="silverRim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffef6"/><stop offset=".12" stop-color="#737b7b"/><stop offset=".28" stop-color="#f9f6e9"/><stop offset=".48" stop-color="#737b7b"/><stop offset=".7" stop-color="#fffdf4"/><stop offset=".88" stop-color="#656e6d"/><stop offset="1" stop-color="#e7e1d4"/></linearGradient>'+
-    '<linearGradient id="silverInner" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#747d7c"/><stop offset=".65" stop-color="#f6f0e4"/><stop offset="1" stop-color="#596260"/></linearGradient>'+
-    '<radialGradient id="stone" cx="29%" cy="17%" r="87%"><stop stop-color="#e2fff0"/><stop offset=".12" stop-color="#9ce9dc"/><stop offset=".3" stop-color="#46c9c2"/><stop offset=".56" stop-color="#159da2"/><stop offset=".8" stop-color="#08656e"/><stop offset="1" stop-color="#022e37"/></radialGradient>'+
-    '<pattern id="matrix" width="57" height="49" patternUnits="userSpaceOnUse"><path d="M-7 12 Q7 2 19 12 T43 12 T68 7 M-8 39 Q8 25 23 38 T51 35 T69 30" fill="none" stroke="#d8c9a5" stroke-width="2.4" opacity=".72"/><path d="M12 -5 L20 11 M39 17 L48 34 M-3 25 L7 35" fill="none" stroke="#f7e9c9" stroke-width="1.1" opacity=".46"/></pattern>'+
-    '<radialGradient id="gloss" cx="25%" cy="13%" r="70%"><stop stop-color="#fff" stop-opacity=".58"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
-    '<filter id="depth" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>'+
-    '<filter id="shine" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter>'+
-    '</defs>'+
-    '<ellipse cx="120" cy="235" rx="72" ry="12" fill="#000" opacity=".7" filter="url(#depth)"/>'+
-    '<path d="M91 5 C93 34 102 49 120 66 C138 49 147 34 149 5" fill="none" stroke="#777f7c" stroke-width="8"/><path d="M91 5 C93 34 102 49 120 66 C138 49 147 34 149 5" fill="none" stroke="url(#silverRim)" stroke-width="5"/>'+
-    '<ellipse cx="120" cy="68" rx="18" ry="22" fill="url(#silverRim)" stroke="#f5f0e5" stroke-width="2"/><ellipse cx="120" cy="68" rx="9" ry="13" fill="#060a0a" stroke="#aeb5ae" stroke-width="2"/>'+
-    '<g stroke-linejoin="round" stroke-linecap="round">'+silhouette+'</g>'+
-    (infinity?'':'<g fill="url(#silverRim)" stroke="#fff8e8" stroke-width="1.2"><circle cx="120" cy="78" r="4"/><circle cx="68" cy="137" r="3.4"/><circle cx="172" cy="137" r="3.4"/><circle cx="120" cy="198" r="3.4"/></g>')+
-    '<path d="M79 112 Q93 88 119 91" fill="none" stroke="#fff" stroke-width="5" opacity=".23" filter="url(#shine)"/>'+
-    '<path d="M83 108 Q98 92 116 94" fill="none" stroke="#fff" stroke-width="2.2" opacity=".45"/>'+
-    '<ellipse cx="105" cy="112" rx="35" ry="19" fill="url(#gloss)" transform="rotate(-28 105 112)"/>'+
-    '<path d="M78 210 Q120 225 162 210" fill="none" stroke="#fff" stroke-width="1.5" opacity=".18"/>'+
-    '</svg>';
+   // Use the actual jewelry photographs already featured in the collection,
+   // rather than illustrative emblem drawings for the personal-symbol results.
+   const photoCards = $$('#productGrid .product-image img');
+   const photoIndex = Number.isInteger(symbol.imageIndex) ? symbol.imageIndex : 0;
+   const photo = photoCards[photoIndex % Math.max(photoCards.length,1)];
+   const src = photo ? photo.src : '';
+   const alt = photo ? (photo.alt || 'Turquoise and sterling silver jewelry') : 'Turquoise and sterling silver jewelry';
+   return '<div class="gematria-real-jewelry-photo"><img src="'+src+'" alt="'+alt.replace(/"/g,'&quot;')+'" loading="lazy"></div>';
  };
  const updatePendantPreview = symbol => {
    const root=$('#gematriaChosenPreview');
@@ -718,7 +699,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(35px,4.2vw,55px);lin
    const soul=nameValue(fullName,ch=>'AEIOU'.includes(ch));
    const personality=nameValue(fullName,ch=>/[A-Z]/.test(ch)&&!'AEIOU'.includes(ch));
    const values=[
-    {kind:'Expression / full name',raw:expression,number:numberFor(expression)},
+    {kind:'Expression / full name',raw:expression,number:numberFor(expression),imageIndex:2},
     {kind:'Soul / vowels',raw:soul,number:numberFor(soul)},
     {kind:'Personality / consonants',raw:personality,number:numberFor(personality)}
    ];
