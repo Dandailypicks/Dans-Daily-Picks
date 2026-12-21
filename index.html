@@ -2523,6 +2523,97 @@ html body .wrap main #dp-identity-stage .hero-tile .tile-back-content{
  html body .wrap main #dp-identity-stage .diamond-object{animation:none!important}
 }
 </style>
+
+<style id="dp-real-mobile-correction-v57">
+/* The emblem artwork is already a complete composition. Do not stack four
+   separately-rendered PNG canvases over it: that created the black wedges. */
+html body #dp-identity-stage .diamond-object-wrap{
+  width:min(62vw,36svh,270px)!important;
+  max-width:min(62vw,36svh,270px)!important;
+  aspect-ratio:653/668!important;
+}
+html body #dp-identity-stage img.d-frame-art{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  opacity:1!important;visibility:visible!important;
+  mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+  filter:none!important;z-index:1!important;
+}
+html body #dp-identity-stage .diamond-object{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  transform:none!important;-webkit-transform:none!important;background:transparent!important;
+  z-index:2!important;pointer-events:none!important;
+}
+html body #dp-identity-stage .hero-tile{
+  pointer-events:auto!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+html body #dp-identity-stage .hero-tile .tile-front,
+html body #dp-identity-stage .hero-tile .tile-front img{
+  opacity:0!important;visibility:hidden!important;background:transparent!important;
+  background-color:transparent!important;box-shadow:none!important;filter:none!important;
+}
+html body #dp-identity-stage .hero-tile .tile-back{
+  opacity:1!important;visibility:visible!important;
+}
+/* Compact mobile hero: the old 59svh minimum left a large empty gap above the card. */
+@media(max-width:600px){
+  html body .wrap main #dp-identity-stage.intro-stage{
+    height:clamp(275px,39svh,340px)!important;min-height:0!important;
+    padding:4px 0 8px!important;margin:0!important;
+    display:grid!important;place-items:center!important;
+  }
+  html body #dp-identity-stage .diamond-object-wrap{
+    width:min(62vw,34svh,250px)!important;
+    max-width:min(62vw,34svh,250px)!important;
+  }
+}
+/* Correct the actual rendered matchup diamond on the pick card. */
+html body .wrap main #picksGrid .pick-card{
+  width:100%!important;max-width:560px!important;min-width:0!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+}
+html body .wrap main #picksGrid .diamond-stage{
+  width:100%!important;display:grid!important;place-items:center!important;
+  padding:4px 0 5px!important;overflow:visible!important;
+}
+html body .wrap main #picksGrid .pick-diamond{
+  display:block!important;position:relative!important;
+  width:min(100%,430px)!important;max-width:430px!important;
+  height:clamp(150px,40vw,190px)!important;
+  margin:0 auto!important;flex:none!important;
+}
+html body .wrap main #picksGrid .diamond-face{
+  position:absolute!important;inset:0!important;
+}
+html body .wrap main #picksGrid .back-content{
+  inset:7px 8%!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;
+}
+html body .wrap main #picksGrid .match-side{
+  flex:1 1 0!important;width:50%!important;min-width:0!important;
+  padding:8px 5px!important;gap:5px!important;
+}
+html body .wrap main #picksGrid .match-side-name{
+  max-width:100%!important;font-size:clamp(10px,2.8vw,14px)!important;
+  line-height:1.12!important;overflow-wrap:anywhere!important;
+}
+html body .wrap main #picksGrid .match-side-line{font-size:clamp(10px,2.6vw,13px)!important}
+html body .wrap main #picksGrid .dan-label{font-size:7px!important;padding:4px 6px!important}
+html body .wrap main #picksGrid .vs-mark{
+  width:29px!important;height:29px!important;flex:none!important;
+}
+@media(max-width:520px){
+  html body .wrap main #picksGrid .pick-diamond{
+    width:min(100%,410px)!important;height:clamp(145px,39vw,168px)!important;
+  }
+  html body .wrap main #picksGrid .back-content{inset:6px 7%!important}
+  html body .wrap main #picksGrid .match-side{padding:6px 4px!important}
+  html body .wrap main #picksGrid .match-side-name{font-size:clamp(9px,2.7vw,12px)!important}
+  html body .wrap main #picksGrid .vs-mark{width:26px!important;height:26px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
