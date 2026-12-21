@@ -2637,6 +2637,24 @@ html body .wrap main #dp-identity-stage .hero-tile.is-flipped .tile-inner{
   transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;
 }
 </style>
+
+<style id="dp-bottom-mlb-panel-alignment-v74">
+/* Only adjust the bottom MLB square: center it beneath the two side panels
+   and keep its diamond the same scale as the top NFL square. */
+html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb{
+  left:28.3308%!important;
+  top:50.2994%!important;
+  width:43.3384%!important;
+  height:42.3653%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-front,
+html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-back,
+html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-reverse-overlay{
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+  -webkit-clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
