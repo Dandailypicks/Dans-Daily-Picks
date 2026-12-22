@@ -3080,6 +3080,10 @@ function settleHypotheticalBetIfReady(){
  userState.hypotheticalBet=Object.assign({},bet,{status:won?"won":"lost",finalAmount:finalAmount,settledAt:new Date().toISOString()});
  userState.hypothetical=String(finalAmount);
  saveUserState();
+ if(won&&soundEnabled){
+  if(soundReady)playCelebrationSound();
+  else pendingAudioCelebration=true;
+ }
 }
 function formatAmount(value){
  const number=Number(value);
@@ -3116,11 +3120,13 @@ function renderStake(){
  status.textContent=message;
 }
 async function playLockInSound(){
+ if(!soundEnabled)return;
  const AudioCtor=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtor)throw new Error("Audio is not supported in this browser.");
  heroAudioContext=heroAudioContext||new AudioCtor();
  const ctx=heroAudioContext;
  if(ctx.state==="suspended")await ctx.resume();
+ if(ctx.state!=="running")throw new Error("Audio context is not running.");
  const now=ctx.currentTime+.025;
  const master=ctx.createGain();master.gain.value=.82;master.connect(ctx.destination);
  function reserveClick(at,volume,brightness){
