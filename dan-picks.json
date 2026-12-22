@@ -1,7 +1,22 @@
 {
-  "roundId": "2026-12-20",
-  "updatedAt": "2026-12-20",
+  "roundId": "2026-12-21",
+  "updatedAt": "2026-12-21",
   "picks": [
+    {
+      "id": "suns-spread-plus-8-5-timberwolves-2026-12-21",
+      "league": "NBA",
+      "region": "US",
+      "sport": "Basketball",
+      "matchup": {
+        "away": "Phoenix Suns",
+        "home": "Minnesota Timberwolves"
+      },
+      "market": "spread",
+      "selection": "Phoenix Suns",
+      "line": "+8.5",
+      "scheduledDate": "2026-12-21",
+      "status": "published"
+    },
     {
       "id": "pistons-spread-plus-9-5-celtics-2026-12-20",
       "league": "NBA",
