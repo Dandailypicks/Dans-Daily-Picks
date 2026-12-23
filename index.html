@@ -3015,7 +3015,7 @@ function renderHeroTiles(){
   if(current){
    const selection=String(current.selection||"").trim();
    const line=String(current.line||"").trim();
-   pickText=(selection+(line?" "+line:"")).trim()||(es?"PICK PUBLICADO":"PICK PUBLISHED");
+   pickText=String(current.heroLabel||((selection+(line?" "+line:"")).trim())||(es?"PICK PUBLICADO":"PICK PUBLISHED"));
    const market=String(current.market||"moneyline").toUpperCase();
    marketText=market+" · "+(es?"PICK DE DAN":"DAN'S PICK");
    const result=resultOf(current);
@@ -3196,6 +3196,17 @@ function renderPicks(){
  const grid=$("picksGrid");
  if(!picks.length){grid.innerHTML='<div class="empty-state">'+esc(t("noPicks"))+'</div>';return}
  grid.innerHTML=picks.map(function(p,i){
+   if(Array.isArray(p.legs)&&p.legs.length){
+     const date=dateText(p.scheduledDate||"");
+     const result=resultOf(p);
+     const legsMarkup=p.legs.map(function(leg,index){
+       const matchup=leg.matchup||{};
+       return '<div class="parlay-leg"><div class="parlay-leg-top"><span>LEG '+(index+1)+'</span><span>'+esc(String(leg.market||"spread").toUpperCase())+'</span></div><div class="parlay-matchup">'+esc(matchup.away||"")+' <span>vs.</span> '+esc(matchup.home||"")+'</div><div class="parlay-selection">'+esc(leg.selection||"")+' <strong>'+esc(leg.line||"")+'</strong></div></div>';
+     }).join("");
+     const resultText=result==="pending"?"BOTH LEGS MUST COVER FOR THE PARLAY TO HIT.":(result==="correct"?"PARLAY HIT":result==="incorrect"?"PARLAY MISSED":"PARLAY PUSH");
+     return '<article class="pick-card parlay-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms"><div class="game-date">'+esc(date)+'</div><div class="pick-card-head"><span class="sport-tag">🏀 NBA</span><span class="market-tag">2-LEG SPREAD PARLAY</span></div><div class="parlay-heading">DAN’S COMBINED PICK</div><div class="parlay-legs">'+legsMarkup+'</div><div class="parlay-footer">'+esc(resultText)+'</div></article>';
+   }
+
    const away=p.matchup&&p.matchup.away||"Away team",home=p.matchup&&p.matchup.home||"Home team",side=pickSide(p),mine=userState.choices[p.id]||"",result=resultOf(p),chosenAway=mine.toLowerCase()===away.toLowerCase(),chosenHome=mine.toLowerCase()===home.toLowerCase(),awayLine=side==="away"&&p.line?p.line:"",homeLine=side==="home"&&p.line?p.line:"",sport=String(p.league||p.sport||"SPORT").toUpperCase(),market=String(p.market||"moneyline").toUpperCase();
    const marketName=market==="SPREAD"?"SPREAD":market==="MONEYLINE"?"MONEYLINE":market;
    const date=dateText(p.scheduledDate||"");
@@ -3643,5 +3654,18 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb .
 }
 </style>
 
+<style id="dp-two-leg-parlay-card">
+.parlay-card{max-width:560px!important}
+.parlay-heading{text-align:center;color:#f2d995;font:900 10px/1.2 Arial,sans-serif;letter-spacing:.2em;margin:18px 0 13px}
+.parlay-legs{display:grid;gap:10px}
+.parlay-leg{border:1px solid #c8a05255;border-radius:12px;padding:13px 14px;background:linear-gradient(145deg,#17140d,#080807)}
+.parlay-leg-top{display:flex;justify-content:space-between;align-items:center;color:#c8a052;font:900 8px/1 Arial,sans-serif;letter-spacing:.14em}
+.parlay-leg-top span:last-child{color:#a99d83}
+.parlay-matchup{text-align:center;color:#f7f2e7;font-size:12px;font-weight:800;margin:10px 0 7px;line-height:1.3}
+.parlay-matchup span{color:#a99d83;font-size:9px;font-weight:600;margin:0 4px}
+.parlay-selection{text-align:center;color:#f2d995;font:900 17px/1.2 Arial,sans-serif}
+.parlay-footer{margin-top:12px;padding:10px;border:1px solid #c8a05244;border-radius:9px;text-align:center;color:#e8d5a8;font-size:8px;font-weight:850;letter-spacing:.1em;line-height:1.5}
+@media(max-width:520px){.parlay-matchup{font-size:11px}.parlay-selection{font-size:16px}}
+</style>
 </body>
 </html>
