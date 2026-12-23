@@ -1,7 +1,22 @@
 {
-  "roundId": "2026-12-21",
-  "updatedAt": "2026-12-21",
+  "roundId": "2026-12-22",
+  "updatedAt": "2026-12-22",
   "picks": [
+    {
+      "id": "nhl-kings-spread-plus-1-5-wild-2026-12-22",
+      "league": "NHL",
+      "region": "US",
+      "sport": "Hockey",
+      "matchup": {
+        "away": "Los Angeles Kings",
+        "home": "Minnesota Wild"
+      },
+      "market": "spread",
+      "selection": "Los Angeles Kings",
+      "line": "+1.5",
+      "scheduledDate": "2026-12-22",
+      "status": "published"
+    },
     {
       "id": "suns-spread-plus-8-5-timberwolves-2026-12-21",
       "league": "NBA",
