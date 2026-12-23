@@ -1,7 +1,45 @@
 {
-  "roundId": "2026-12-22",
-  "updatedAt": "2026-12-22",
+  "roundId": "2026-12-23",
+  "updatedAt": "2026-12-23",
   "picks": [
+    {
+      "id": "nba-2-leg-parlay-raptors-plus-6-5-nuggets-plus-3-5-2026-12-23",
+      "league": "NBA",
+      "region": "US",
+      "sport": "Basketball",
+      "market": "2-leg spread parlay",
+      "selection": "Toronto Raptors +6.5 / Denver Nuggets +3.5",
+      "heroLabel": "2-LEG PARLAY",
+      "scheduledDate": "2026-12-23",
+      "status": "published",
+      "result": "pending",
+      "legs": [
+        {
+          "league": "NBA",
+          "sport": "Basketball",
+          "matchup": {
+            "away": "Toronto Raptors",
+            "home": "Memphis Grizzlies"
+          },
+          "market": "spread",
+          "selection": "Toronto Raptors",
+          "line": "+6.5",
+          "scheduledDate": "2026-12-23"
+        },
+        {
+          "league": "NBA",
+          "sport": "Basketball",
+          "matchup": {
+            "away": "Denver Nuggets",
+            "home": "Los Angeles Lakers"
+          },
+          "market": "spread",
+          "selection": "Denver Nuggets",
+          "line": "+3.5",
+          "scheduledDate": "2026-12-23"
+        }
+      ]
+    },
     {
       "id": "nhl-kings-spread-plus-1-5-wild-2026-12-22",
       "league": "NHL",
