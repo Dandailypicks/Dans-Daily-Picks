@@ -78,6 +78,7 @@ header{height:69px;display:flex;align-items:center;justify-content:space-between
 .choice-line{font-size:8px;color:var(--gold2);font-weight:850}
 .choice-button.is-selected .choice-line{color:#e4ffed}
 .pick-lock-note{min-height:14px;text-align:center;margin-top:7px;color:#a7b4a7;font-size:8px}
+.market-note{margin:10px auto 0;max-width:520px;padding:9px 11px;border:1px solid #d5ae5d55;border-radius:9px;background:#d5ae5d10;color:#f1d99e;font-size:9px;line-height:1.5;text-align:center}
 .pick-lock-note strong{color:#b8f4ce}
 .empty-state{grid-column:1/-1;padding:27px 15px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:11px}
 .record-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#181e19,#0c100d);padding:16px 17px;box-shadow:var(--shadow)}
@@ -3218,7 +3219,7 @@ function renderPicks(){
     '<div class="choice-row">'+
       '<button type="button" class="choice-button'+(chosenAway?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(away)+'" '+awayLock+'><span class="choice-name">'+esc(away)+'</span>'+(awayOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
       '<button type="button" class="choice-button'+(chosenHome?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(home)+'" '+homeLock+'><span class="choice-name">'+esc(home)+'</span>'+(homeOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
-    '</div>'+resultMarkup+'<div class="pick-lock-note">'+lockText+'</div></article>';
+    '</div>'+resultMarkup+(p.id==="nhl-kings-spread-plus-1-5-wild-2026-12-22"?'<div class="market-note"><strong>KALSHI MARKET NOTE</strong><br>As checked Dec. 22, the exact Los Angeles Kings +1.5 market is not listed. Do not substitute Minnesota Wild -1.5. This pick is for tracking only unless the exact market is available elsewhere.</div>':"")+'<div class="pick-lock-note">'+lockText+'</div></article>';
  }).join("");
  requestAnimationFrame(function(){grid.querySelectorAll(".pick-card").forEach(function(card,i){setTimeout(function(){card.classList.add("revealed")},450+i*160)})});
  grid.querySelectorAll(".choice-button").forEach(function(button){
