@@ -2940,25 +2940,32 @@ async function playCelebrationSound(){
   const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();const ctx=heroAudioContext;
   if(ctx.state==="suspended")await ctx.resume();if(ctx.state!=="running")return;
-  const now=ctx.currentTime+.03,master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);
-  function coin(at,frequency,decay){
-   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";
-   osc.frequency.setValueAtTime(frequency,at);osc.frequency.exponentialRampToValueAtTime(frequency*1.65,at+.055);osc.frequency.exponentialRampToValueAtTime(frequency*.72,at+decay);
-   gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.16,at+.008);gain.gain.exponentialRampToValueAtTime(.0001,at+decay);
-   osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+decay+.02);
+  const now=ctx.currentTime+.035,master=ctx.createGain();master.gain.setValueAtTime(.0001,now);master.gain.linearRampToValueAtTime(.34,now+.08);master.gain.setValueAtTime(.30,now+2.0);master.gain.linearRampToValueAtTime(.0001,now+2.65);master.connect(ctx.destination);
+  function tone(at,frequency,duration,volume,type){
+   const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type||"sine";
+   osc.frequency.setValueAtTime(frequency,at);
+   gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(volume,at+.012);gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+   osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+duration+.025);
   }
-  [0,.13,.27,.44,.66,.82,1.08].forEach(function(offset,i){coin(now+offset,[1046,1318,1568,1175,1760,1397,2093][i],.24)});
-  const length=Math.floor(ctx.sampleRate*1.85),buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
-  for(let i=0;i<length;i++)samples[i]=Math.random()*2-1;
-  const noise=ctx.createBufferSource();noise.buffer=buffer;
-  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.value=750;
-  const band=ctx.createBiquadFilter();band.type="peaking";band.frequency.value=2200;band.Q.value=.7;band.gain.value=3;
-  const applause=ctx.createGain();applause.gain.setValueAtTime(.0001,now+.12);applause.gain.linearRampToValueAtTime(.075,now+.30);
-  applause.gain.setValueAtTime(.06,now+.90);applause.gain.linearRampToValueAtTime(.0001,now+1.9);
-  noise.connect(high);high.connect(band);band.connect(applause);applause.connect(master);noise.start(now+.12);noise.stop(now+1.95);
-  master.gain.setValueAtTime(.22,now);master.gain.setValueAtTime(.22,now+1.55);master.gain.linearRampToValueAtTime(.0001,now+2.15);
-  setTimeout(function(){try{master.disconnect()}catch(e){}},2300);
- }catch(e){/* Audio may require a visitor gesture; the visual celebration still works. */}
+  // Bright cash-register "cha-ching" followed by a cascade of winning coins.
+  tone(now,1480,.85,.20,"sine");tone(now+.035,2217,.72,.13,"triangle");tone(now+.12,2960,.55,.075,"sine");
+  [0,.16,.31,.48,.66,.84,1.02,1.20].forEach(function(offset,i){
+   tone(now+.24+offset,[1318,1760,2093,1568,2349,1976,2637,3136][i],.28,.095,"sine");
+  });
+  // Short celebratory crowd applause synthesized from filtered noise.
+  const length=Math.floor(ctx.sampleRate*2.25),buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){
+   const t=i/ctx.sampleRate;
+   const envelope=(.35+.65*Math.pow(Math.sin(Math.PI*t/2.25),.7))*(.65+.35*Math.sin(2*Math.PI*7.5*t));
+   samples[i]=(Math.random()*2-1)*envelope;
+  }
+  const crowd=ctx.createBufferSource();crowd.buffer=buffer;
+  const high=ctx.createBiquadFilter();high.type="highpass";high.frequency.value=900;
+  const low=ctx.createBiquadFilter();low.type="lowpass";low.frequency.value=6200;
+  const applause=ctx.createGain();applause.gain.setValueAtTime(.0001,now+.12);applause.gain.linearRampToValueAtTime(.12,now+.38);applause.gain.setValueAtTime(.105,now+1.55);applause.gain.linearRampToValueAtTime(.0001,now+2.35);
+  crowd.connect(high);high.connect(low);low.connect(applause);applause.connect(master);crowd.start(now+.12);crowd.stop(now+2.4);
+  setTimeout(function(){try{master.disconnect()}catch(e){}},2800);
+ }catch(e){/* Browser audio may require a visitor gesture; keep the visual celebration regardless. */}
 }
 async function refreshOfficialResults(){
  const picks=(feed.picks||[]).filter(function(p){
