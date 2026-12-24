@@ -3005,6 +3005,26 @@ async function refreshOfficialResults(){
  return {unavailable:unavailable,checked:picks.length};
 }
 
+function updateHeroResultGlow(){
+ const stage=$("dp-identity-stage");
+ if(!stage)return;
+ const graded=(Array.isArray(feed.picks)?feed.picks:[]).filter(function(p){
+  const state=String(p.status||"published").toLowerCase();
+  return !["draft","inactive","cancelled","canceled","void","unpublished"].includes(state)
+   &&["correct","incorrect","push"].includes(resultOf(p));
+ }).sort(function(a,b){return String(b.scheduledDate||"").localeCompare(String(a.scheduledDate||""));});
+ let glow="pending";
+ if(graded.length){
+  const latestDate=String(graded[0].scheduledDate||"");
+  const latestRound=graded.filter(function(p){return String(p.scheduledDate||"")===latestDate;});
+  const outcomes=latestRound.map(resultOf);
+  glow=outcomes.includes("incorrect")?"loss":outcomes.includes("correct")?"win":"push";
+ }
+ stage.classList.remove("dp-result-win","dp-result-loss","dp-result-push","dp-result-pending");
+ stage.classList.add("dp-result-"+(glow==="win"?"win":glow==="loss"?"loss":glow==="push"?"push":"pending"));
+ stage.dataset.resultGlow=glow;
+ stage.setAttribute("aria-label","Dan’s Daily Picks emblem. Latest settled result: "+glow+".");
+}
 function renderHeroTiles(){
  const picks=Array.isArray(feed.picks)?feed.picks:[];
  const es=lang==="es";
@@ -3056,6 +3076,7 @@ function renderHeroTiles(){
   }
   tile.setAttribute("aria-label",league+": "+pickText+"; "+marketText+"; "+stateText+". Click to reveal.");
  });
+ updateHeroResultGlow();
 }
 function activePendingPick(){
  const picks=Array.isArray(feed.picks)?feed.picks:[];
@@ -3673,6 +3694,44 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb .
 .parlay-selection{text-align:center;color:#f2d995;font:900 17px/1.2 Arial,sans-serif}
 .parlay-footer{margin-top:12px;padding:10px;border:1px solid #c8a05244;border-radius:9px;text-align:center;color:#e8d5a8;font-size:8px;font-weight:850;letter-spacing:.1em;line-height:1.5}
 @media(max-width:520px){.parlay-matchup{font-size:11px}.parlay-selection{font-size:16px}}
+</style>
+
+<style id="dp-result-glow-behind-emblem-v76">
+/* A subtle result light sits behind the original gold D; the artwork itself is untouched. */
+html body .wrap main #dp-identity-stage .diamond-object-wrap{
+ position:relative!important;
+ isolation:isolate!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object-wrap:before{
+ content:""!important;
+ position:absolute!important;
+ z-index:0!important;
+ left:50%!important;top:50%!important;
+ width:112%!important;height:112%!important;
+ transform:translate(-50%,-50%)!important;
+ border-radius:50%!important;
+ background:radial-gradient(ellipse at center,#c8a05238 0%,#c8a05218 34%,transparent 70%)!important;
+ filter:blur(25px)!important;
+ opacity:.58!important;
+ pointer-events:none!important;
+ transition:background .7s ease,opacity .7s ease,filter .7s ease!important;
+}
+html body .wrap main #dp-identity-stage.dp-result-win .diamond-object-wrap:before{
+ background:radial-gradient(ellipse at center,#22c96a68 0%,#22c96a35 34%,#22c96a0c 62%,transparent 74%)!important;
+ opacity:.82!important;filter:blur(29px)!important;
+}
+html body .wrap main #dp-identity-stage.dp-result-loss .diamond-object-wrap:before{
+ background:radial-gradient(ellipse at center,#e0444480 0%,#e044443d 34%,#e044440e 62%,transparent 74%)!important;
+ opacity:.84!important;filter:blur(29px)!important;
+}
+html body .wrap main #dp-identity-stage.dp-result-push .diamond-object-wrap:before,
+html body .wrap main #dp-identity-stage.dp-result-pending .diamond-object-wrap:before{
+ background:radial-gradient(ellipse at center,#c8a05238 0%,#c8a05218 34%,transparent 70%)!important;
+ opacity:.58!important;filter:blur(25px)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main #dp-identity-stage .diamond-object-wrap:before{transition:none!important}
+}
 </style>
 </body>
 </html>
