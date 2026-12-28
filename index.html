@@ -3397,6 +3397,15 @@ loadFeed();
 window.addEventListener("focus",function(){loadFeed()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)loadFeed()});
 setInterval(function(){if(!document.hidden)loadFeed()},60000);
+
+/* Shared button feedback: keep the selected Black Label Reserve sound for
+   ordinary controls. The diamond, sound switch and wager button retain
+   their dedicated sounds above. */
+document.addEventListener("click",function(event){
+ const button=event.target&&event.target.closest?event.target.closest("button"):null;
+ if(!button||button.classList.contains("hero-tile")||button.id==="soundToggle"||button.id==="lockBetButton")return;
+ if(soundEnabled)playLockInSound();
+});
 </script>
 
 <style id="dp-final-cutout-d-registration-v53">
@@ -3731,6 +3740,76 @@ html body .wrap main #dp-identity-stage.dp-result-pending .diamond-object-wrap:b
 }
 @media(prefers-reduced-motion:reduce){
  html body .wrap main #dp-identity-stage .diamond-object-wrap:before{transition:none!important}
+}
+</style>
+
+<style id="dp-precision-layout-v77">
+/* One final, symmetric geometry pass replaces the older competing placements. */
+html body .wrap main #dp-identity-stage.intro-stage{
+ display:grid!important;place-items:center!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ margin:0 auto!important;padding:clamp(8px,2.2vw,18px) 0 clamp(16px,3vw,28px)!important;
+ overflow:visible!important;background:transparent!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object-wrap{
+ position:relative!important;
+ width:min(92vw,56svh,540px)!important;max-width:540px!important;
+ height:auto!important;aspect-ratio:653/668!important;
+ margin:0 auto!important;padding:0!important;overflow:visible!important;
+ background:transparent!important;transform:none!important;animation:none!important;
+}
+html body .wrap main #dp-identity-stage img.d-frame-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ background:transparent!important;mix-blend-mode:normal!important;
+ filter:none!important;pointer-events:none!important;z-index:0!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ margin:0!important;padding:0!important;transform:none!important;animation:none!important;
+ background:transparent!important;filter:none!important;overflow:visible!important;z-index:1!important;
+}
+/* Four equal panels, mathematically mirrored around the emblem center. */
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile{
+ position:absolute!important;width:43.3384%!important;height:42.3653%!important;
+ margin:0!important;padding:0!important;border:0!important;
+ background:transparent!important;overflow:visible!important;
+ transform:none!important;box-shadow:none!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nfl{
+ left:28.3308%!important;top:8.6826%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nhl{
+ left:6.6616%!important;top:29.3413%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nba{
+ left:50%!important;top:29.3413%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb{
+ left:28.3308%!important;top:50.2994%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-back,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-reverse-overlay{
+ clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+ -webkit-clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-front img{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;object-fit:fill!important;background:transparent!important;
+ mix-blend-mode:normal!important;filter:none!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile:focus-visible{
+ outline:2px solid #f3d990!important;outline-offset:2px!important;
+}
+@media(max-width:520px){
+ html body .wrap main #dp-identity-stage .diamond-object-wrap{
+  width:min(92vw,56svh,540px)!important;max-width:540px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main #dp-identity-stage .diamond-object-wrap,
+ html body .wrap main #dp-identity-stage .diamond-object{animation:none!important}
 }
 </style>
 </body>
