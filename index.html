@@ -3228,8 +3228,10 @@ function renderPicks(){
      const date=dateText(p.scheduledDate||"");
      const result=resultOf(p);
      const legsMarkup=p.legs.map(function(leg,index){
-       const matchup=leg.matchup||{};
-       return '<div class="parlay-leg"><div class="parlay-leg-top"><span>LEG '+(index+1)+'</span><span>'+esc(String(leg.market||"spread").toUpperCase())+'</span></div><div class="parlay-matchup">'+esc(matchup.away||"")+' <span>vs.</span> '+esc(matchup.home||"")+'</div><div class="parlay-selection">'+esc(leg.selection||"")+' <strong>'+esc(leg.line||"")+'</strong></div></div>';
+       const matchup=leg.matchup||{},legResult=resultOf(leg);
+       const legStatus=legResult==="correct"?(lang==="es"?"ACIERTO":"LEG WON"):legResult==="incorrect"?(lang==="es"?"ERROR":"LEG LOST"):legResult==="push"?(lang==="es"?"NULO":"LEG PUSH"):(lang==="es"?"PENDIENTE":"LEG PENDING");
+       const score=leg.espnScore?'<div class="parlay-leg-score">'+esc(leg.espnScore.away||"")+' '+esc(leg.espnScore.awayScore==null?"":leg.espnScore.awayScore)+' — '+esc(leg.espnScore.home||"")+' '+esc(leg.espnScore.homeScore==null?"":leg.espnScore.homeScore)+'</div>':"";
+       return '<div class="parlay-leg '+(legResult==="correct"?"is-correct":legResult==="incorrect"?"is-incorrect":legResult==="push"?"is-push":"")+'"><div class="parlay-leg-top"><span>LEG '+(index+1)+'</span><span>'+esc(String(leg.market||"spread").toUpperCase())+'</span></div><div class="parlay-matchup">'+esc(matchup.away||"")+' <span>vs.</span> '+esc(matchup.home||"")+'</div><div class="parlay-selection">'+esc(leg.selection||"")+' <strong>'+esc(leg.line||"")+'</strong></div><div class="parlay-leg-result">'+esc(legStatus)+'</div>'+score+'</div>';
      }).join("");
      const resultText=result==="pending"?"BOTH LEGS MUST COVER FOR THE PARLAY TO HIT.":(result==="correct"?"PARLAY HIT":result==="incorrect"?"PARLAY MISSED":"PARLAY PUSH");
      return '<article class="pick-card parlay-card" data-id="'+esc(p.id)+'" style="animation-delay:'+Math.min(i*90,360)+'ms"><div class="game-date">'+esc(date)+'</div><div class="pick-card-head"><span class="sport-tag">🏀 NBA</span><span class="market-tag">2-LEG SPREAD PARLAY</span></div><div class="parlay-heading">DAN’S COMBINED PICK</div><div class="parlay-legs">'+legsMarkup+'</div><div class="parlay-footer">'+esc(resultText)+'</div></article>';
@@ -3811,6 +3813,15 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile:focus
  html body .wrap main #dp-identity-stage .diamond-object-wrap,
  html body .wrap main #dp-identity-stage .diamond-object{animation:none!important}
 }
+</style>
+
+<style id="dp-parlay-leg-results-v78">
+.parlay-leg.is-correct{border-color:#35d27d88!important;background:linear-gradient(145deg,#102219,#080807)!important}
+.parlay-leg.is-incorrect{border-color:#e76a6a88!important;background:linear-gradient(145deg,#241312,#080807)!important}
+.parlay-leg-result{margin-top:8px;text-align:center;font:900 8px/1.2 Arial,sans-serif;letter-spacing:.12em;color:var(--gold2)}
+.parlay-leg.is-correct .parlay-leg-result{color:var(--green)}
+.parlay-leg.is-incorrect .parlay-leg-result{color:var(--red)}
+.parlay-leg-score{text-align:center;font-size:10px;line-height:1.35;color:var(--muted);margin-top:4px}
 </style>
 </body>
 </html>
