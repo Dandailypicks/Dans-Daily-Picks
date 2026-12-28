@@ -1,6 +1,6 @@
 {
   "roundId": "2026-12-23",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-28",
   "picks": [
     {
       "id": "nba-2-leg-parlay-raptors-plus-6-5-nuggets-plus-3-5-2026-12-23",
@@ -12,7 +12,7 @@
       "heroLabel": "2-LEG PARLAY",
       "scheduledDate": "2026-12-23",
       "status": "published",
-      "result": "pending",
+      "result": "incorrect",
       "legs": [
         {
           "league": "NBA",
@@ -24,7 +24,16 @@
           "market": "spread",
           "selection": "Toronto Raptors",
           "line": "+6.5",
-          "scheduledDate": "2026-12-23"
+          "scheduledDate": "2026-12-23",
+          "result": "incorrect",
+          "espnScore": {
+            "away": "Toronto Raptors",
+            "awayScore": 104,
+            "home": "Memphis Grizzlies",
+            "homeScore": 141
+          },
+          "espnWinner": "Memphis Grizzlies",
+          "espnSourceUrl": "https://www.espn.com/nba/game/_/gameId/401910180"
         },
         {
           "league": "NBA",
@@ -36,9 +45,20 @@
           "market": "spread",
           "selection": "Denver Nuggets",
           "line": "+3.5",
-          "scheduledDate": "2026-12-23"
+          "scheduledDate": "2026-12-23",
+          "result": "correct",
+          "espnScore": {
+            "away": "Denver Nuggets",
+            "awayScore": 132,
+            "home": "Los Angeles Lakers",
+            "homeScore": 110
+          },
+          "espnWinner": "Denver Nuggets",
+          "espnSourceUrl": "https://www.espn.com/nba/game/_/gameId/401910184"
         }
-      ]
+      ],
+      "resultSource": "ESPN",
+      "resultNote": "ESPN finals: Toronto Raptors lost 104-141 and did not cover +6.5; Denver Nuggets won 132-110 and covered +3.5. The parlay lost because the Raptors leg failed."
     },
     {
       "id": "nhl-kings-spread-plus-1-5-wild-2026-12-22",
@@ -54,9 +74,19 @@
       "line": "+1.5",
       "scheduledDate": "2026-12-22",
       "status": "published",
-      "result": "incorrect",
-      "resultSource": "manual",
-      "resultNote": "Outcome recorded from Dan's report; awaiting automatic ESPN verification."
+      "result": "correct",
+      "resultSource": "ESPN",
+      "resultNote": "ESPN final: Los Angeles Kings defeated Minnesota Wild 9-3; Kings +1.5 covered.",
+      "espnScore": {
+        "away": "Los Angeles Kings",
+        "awayScore": 9,
+        "home": "Minnesota Wild",
+        "homeScore": 3
+      },
+      "espnWinner": "Los Angeles Kings",
+      "espnStatus": "Final",
+      "espnFinal": true,
+      "espnSourceUrl": "https://www.espn.com/nhl/game/_/gameId/401892991"
     },
     {
       "id": "suns-spread-plus-8-5-timberwolves-2026-12-21",
@@ -71,7 +101,20 @@
       "selection": "Phoenix Suns",
       "line": "+8.5",
       "scheduledDate": "2026-12-21",
-      "status": "published"
+      "status": "published",
+      "result": "correct",
+      "resultSource": "ESPN",
+      "resultNote": "ESPN final: Phoenix Suns defeated Minnesota Timberwolves 119-113; Suns +8.5 covered.",
+      "espnScore": {
+        "away": "Phoenix Suns",
+        "awayScore": 119,
+        "home": "Minnesota Timberwolves",
+        "homeScore": 113
+      },
+      "espnWinner": "Phoenix Suns",
+      "espnStatus": "Final",
+      "espnFinal": true,
+      "espnSourceUrl": "https://www.espn.com/nba/game/_/gameId/401910164"
     },
     {
       "id": "pistons-spread-plus-9-5-celtics-2026-12-20",
@@ -86,7 +129,20 @@
       "selection": "Detroit Pistons",
       "line": "+9.5",
       "scheduledDate": "2026-12-20",
-      "status": "published"
+      "status": "published",
+      "result": "correct",
+      "resultSource": "ESPN",
+      "resultNote": "ESPN final: Detroit Pistons lost 115-118 but covered +9.5.",
+      "espnScore": {
+        "away": "Detroit Pistons",
+        "awayScore": 115,
+        "home": "Boston Celtics",
+        "homeScore": 118
+      },
+      "espnWinner": "Boston Celtics",
+      "espnStatus": "Final",
+      "espnFinal": true,
+      "espnSourceUrl": "https://www.espn.com/nba/game/_/gameId/401910156"
     },
     {
       "id": "thunder-spread-plus-1-5-hawks-2026-12-20",
@@ -101,7 +157,20 @@
       "selection": "Oklahoma City Thunder",
       "line": "+1.5",
       "scheduledDate": "2026-12-20",
-      "status": "published"
+      "status": "published",
+      "result": "correct",
+      "resultSource": "ESPN",
+      "resultNote": "ESPN final: Oklahoma City Thunder defeated Atlanta Hawks 120-110; Thunder +1.5 covered.",
+      "espnScore": {
+        "away": "Oklahoma City Thunder",
+        "awayScore": 120,
+        "home": "Atlanta Hawks",
+        "homeScore": 110
+      },
+      "espnWinner": "Oklahoma City Thunder",
+      "espnStatus": "Final",
+      "espnFinal": true,
+      "espnSourceUrl": "https://www.espn.com/nba/game/_/gameId/401910154"
     },
     {
       "id": "nhl-kings-moneyline-penguins-2026-12-17",
@@ -115,7 +184,20 @@
       "market": "moneyline",
       "selection": "Los Angeles Kings",
       "scheduledDate": "2026-12-17",
-      "status": "published"
+      "status": "published",
+      "result": "correct",
+      "resultSource": "ESPN",
+      "resultNote": "ESPN final: Los Angeles Kings defeated Pittsburgh Penguins 3-2 in overtime.",
+      "espnScore": {
+        "away": "Los Angeles Kings",
+        "awayScore": 3,
+        "home": "Pittsburgh Penguins",
+        "homeScore": 2
+      },
+      "espnWinner": "Los Angeles Kings",
+      "espnStatus": "Final/OT",
+      "espnFinal": true,
+      "espnSourceUrl": "https://www.espn.com/nhl/scoreboard/_/date/20261217"
     }
   ]
 }
