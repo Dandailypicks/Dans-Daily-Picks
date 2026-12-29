@@ -2656,6 +2656,27 @@ html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-rev
 }
 </style>
 
+
+<style id="dp-collapsible-past-guesses-v80">
+#picksGrid>details.past-guesses{
+  width:min(100%,560px);margin:12px auto 0;padding:13px 15px;
+  border:1px solid #c8a05255;border-radius:13px;
+  background:linear-gradient(145deg,#0d0c09,#030303);
+}
+#picksGrid>details.past-guesses>summary{
+  color:#f2d995;font:900 9px/1.3 Arial,sans-serif;
+  letter-spacing:.16em;cursor:pointer;list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+#picksGrid>details.past-guesses>summary::-webkit-details-marker{display:none}
+#picksGrid>details.past-guesses>summary:after{
+  content:"+";font-size:17px;line-height:1;color:#d5ae5d;
+}
+#picksGrid>details.past-guesses[open]>summary:after{content:"−"}
+#picksGrid .past-guesses-list{display:grid;justify-items:center;gap:16px;margin-top:15px}
+#picksGrid .past-guesses-list .pick-card{width:100%;max-width:560px}
+</style>
+
 </head>
 <body>
 <div class="wrap">
@@ -3222,8 +3243,15 @@ function renderStats(){
 function renderPicks(){
  const picks=Array.isArray(feed.picks)?feed.picks:[];
  const grid=$("picksGrid");
- if(!picks.length){grid.innerHTML='<div class="empty-state">'+esc(t("noPicks"))+'</div>';return}
- grid.innerHTML=picks.map(function(p,i){
+ const eligible=picks.filter(function(p){
+  const state=String(p.status||"published").toLowerCase();
+  return !["draft","inactive","cancelled","canceled","void","unpublished"].includes(state);
+ });
+ const currentPicks=eligible.filter(function(p){return resultOf(p)==="pending"})
+  .sort(function(a,b){return String(b.scheduledDate||"").localeCompare(String(a.scheduledDate||""));});
+ const pastPicks=eligible.filter(function(p){return resultOf(p)!=="pending"})
+  .sort(function(a,b){return String(b.scheduledDate||"").localeCompare(String(a.scheduledDate||""));});
+ const renderCards=function(items){return items.map(function(p,i){
    if(Array.isArray(p.legs)&&p.legs.length){
      const date=dateText(p.scheduledDate||"");
      const result=resultOf(p);
@@ -3261,7 +3289,9 @@ function renderPicks(){
       '<button type="button" class="choice-button'+(chosenAway?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(away)+'" '+awayLock+'><span class="choice-name">'+esc(away)+'</span>'+(awayOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
       '<button type="button" class="choice-button'+(chosenHome?" is-selected":"")+'" data-pick="'+esc(p.id)+'" data-team="'+esc(home)+'" '+homeLock+'><span class="choice-name">'+esc(home)+'</span>'+(homeOfficial&&p.line?'<span class="choice-line">'+esc(p.line)+'</span>':"")+'</button>'+
     '</div>'+resultMarkup+(p.id==="nhl-kings-spread-plus-1-5-wild-2026-12-22"?'<div class="market-note"><strong>KALSHI MARKET NOTE</strong><br>As checked Dec. 22, the exact Los Angeles Kings +1.5 market is not listed. Do not substitute Minnesota Wild -1.5. This pick is for tracking only unless the exact market is available elsewhere.</div>':"")+'<div class="pick-lock-note">'+lockText+'</div></article>';
- }).join("");
+ }).join("");};
+ grid.innerHTML=(currentPicks.length?renderCards(currentPicks):'<div class="empty-state">'+(lang==="es"?"Ninguno":"None")+'</div>')+
+  (pastPicks.length?'<details class="past-guesses"><summary>'+(lang==="es"?"PRONÓSTICOS ANTERIORES":"PAST GUESSES")+' · '+pastPicks.length+'</summary><div class="past-guesses-list">'+renderCards(pastPicks)+'</div></details>':"");
  requestAnimationFrame(function(){grid.querySelectorAll(".pick-card").forEach(function(card,i){setTimeout(function(){card.classList.add("revealed")},450+i*160)})});
  grid.querySelectorAll(".choice-button").forEach(function(button){
   button.addEventListener("click",function(){
@@ -3841,6 +3871,35 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile
   -webkit-clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
 }
 </style>
+
+<style id="dp-exact-emblem-placement-v80">
+/* Four square panels are positioned by their centers: each neighboring center is
+   exactly half a panel-width and half a panel-height away, matching the emblem. */
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile{
+  position:absolute!important;
+  width:40.5%!important;height:39.6%!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nfl{
+  left:29.75%!important;top:8%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nhl{
+  left:9.5%!important;top:27.8%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nba{
+  left:50%!important;top:27.8%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb{
+  left:29.75%!important;top:47.6%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-back,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-reverse-overlay{
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+  -webkit-clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+}
+</style>
+
 
 <style id="dp-parlay-leg-results-v78">
 .parlay-leg.is-correct{border-color:#35d27d88!important;background:linear-gradient(145deg,#102219,#080807)!important}
