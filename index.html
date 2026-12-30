@@ -3909,5 +3909,48 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile
 .parlay-leg.is-incorrect .parlay-leg-result{color:var(--red)}
 .parlay-leg-score{text-align:center;font-size:10px;line-height:1.35;color:var(--muted);margin-top:4px}
 </style>
+
+<style id="dp-reference-four-diamond-alignment-v81">
+/* Reference-matched four-panel geometry. All four panels are equal physical squares
+   and their diamond tips meet on one shared center point. */
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile{
+  position:absolute!important;width:45%!important;height:44%!important;
+  margin:0!important;padding:0!important;border:0!important;
+  transform:none!important;transform-origin:50% 50%!important;
+  overflow:visible!important;touch-action:manipulation!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nfl{
+  left:27.5%!important;top:5.5%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nhl{
+  left:5%!important;top:28%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.nba{
+  left:50%!important;top:28%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.mlb{
+  left:27.5%!important;top:50%!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-front,
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-back{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+  -webkit-clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-front img{
+  display:block!important;position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;object-fit:fill!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile-inner{
+  position:absolute!important;inset:0!important;
+  transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+}
+html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile.is-flipped .tile-inner{
+  transform:rotateY(180deg) translateZ(8px)!important;
+  -webkit-transform:rotateY(180deg) translateZ(8px)!important;
+}
+</style>
+
 </body>
 </html>
