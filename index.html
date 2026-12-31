@@ -2688,25 +2688,25 @@ html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-rev
     <div class="diamond-object">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nfl-transparent.svg?v=restore83" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-panel-nfl.svg?v=original84" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nhl" type="button" data-league="NHL" aria-label="Flip the NHL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nhl-transparent.svg?v=restore83" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-panel-nhl.svg?v=original84" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nba" type="button" data-league="NBA" aria-label="Flip the NBA square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nba-transparent.svg?v=restore83" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-panel-nba.svg?v=original84" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile mlb" type="button" data-league="MLB" aria-label="Flip the MLB square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-mlb-transparent.svg?v=restore83" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-panel-mlb.svg?v=original84" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
@@ -3930,6 +3930,32 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile
 #dp-identity-stage .diamond-object > button.hero-tile .tile-back{transform:rotateY(180deg) translateZ(1px)!important}
 #dp-identity-stage .diamond-object > button.hero-tile.intro-turn .tile-inner,
 #dp-identity-stage .diamond-object > button.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important}
+</style>
+
+<style id="dp-exact-source-coordinate-panels-v84">
+/* Four interactive faces use exact 256x256 crops of the original 653x668 logo.
+   Their boxes are registered to the crop viewBoxes, not approximated by eye. */
+#dp-identity-stage .diamond-object-wrap{aspect-ratio:653 / 668!important}
+#dp-identity-stage .diamond-object{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;animation:none!important;pointer-events:none!important}
+#dp-identity-stage .diamond-object > button.hero-tile{
+ position:absolute!important;display:block!important;box-sizing:border-box!important;
+ width:calc(256 / 653 * 100%)!important;height:calc(256 / 668 * 100%)!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ overflow:visible!important;transform:none!important;transform-origin:center!important;
+ background:transparent!important;perspective:1400px!important;
+}
+#dp-identity-stage .diamond-object > button.hero-tile.nfl{left:calc(198 / 653 * 100%)!important;top:calc(10 / 668 * 100%)!important}
+#dp-identity-stage .diamond-object > button.hero-tile.nhl{left:calc(70 / 653 * 100%)!important;top:calc(138 / 668 * 100%)!important}
+#dp-identity-stage .diamond-object > button.hero-tile.nba{left:calc(326 / 653 * 100%)!important;top:calc(138 / 668 * 100%)!important}
+#dp-identity-stage .diamond-object > button.hero-tile.mlb{left:calc(198 / 653 * 100%)!important;top:calc(394 / 668 * 100%)!important}
+#dp-identity-stage .diamond-object > button.hero-tile .tile-inner{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transition:transform .82s cubic-bezier(.18,.78,.18,1)!important}
+#dp-identity-stage .diamond-object > button.hero-tile .tile-front,
+#dp-identity-stage .diamond-object > button.hero-tile .tile-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;overflow:hidden!important}
+#dp-identity-stage .diamond-object > button.hero-tile .tile-front img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:fill!important;opacity:1!important;visibility:visible!important}
+#dp-identity-stage .diamond-object > button.hero-tile .tile-back{transform:rotateY(180deg) translateZ(.8px)!important;-webkit-transform:rotateY(180deg) translateZ(.8px)!important}
+#dp-identity-stage .diamond-object > button.hero-tile.intro-turn .tile-inner,
+#dp-identity-stage .diamond-object > button.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important}
+@media(prefers-reduced-motion:reduce){#dp-identity-stage .diamond-object > button.hero-tile .tile-inner{transition:none!important}}
 </style>
 </body>
 </html>
