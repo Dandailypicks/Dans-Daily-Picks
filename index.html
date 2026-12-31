@@ -2688,25 +2688,25 @@ html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-rev
     <div class="diamond-object">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-panel-nfl.svg?v=original84" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-nfl.png?v=restore85" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nhl" type="button" data-league="NHL" aria-label="Flip the NHL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-panel-nhl.svg?v=original84" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-nhl.png?v=restore85" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nba" type="button" data-league="NBA" aria-label="Flip the NBA square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-panel-nba.svg?v=original84" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-nba.png?v=restore85" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile mlb" type="button" data-league="MLB" aria-label="Flip the MLB square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-panel-mlb.svg?v=original84" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="assets/diamond-mlb.png?v=restore85" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
@@ -4024,6 +4024,25 @@ html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap 
   height:100%!important;
   max-width:none!important;
   object-fit:fill!important;
+}
+</style>
+
+<style id="dp-native-png-panel-render-fix-v85">
+/* Use the repository's original PNG panel artwork directly. This avoids the
+   nested SVG-embedded-image rendering path that can leave black panel faces. */
+html body #dp-identity-stage .hero-tile .tile-front,
+html body #dp-identity-stage .hero-tile .tile-front img{
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+  background:transparent!important;
+  mix-blend-mode:normal!important;
+  -webkit-mix-blend-mode:normal!important;
+  filter:none!important;
+}
+html body #dp-identity-stage .hero-tile .tile-front img{
+  width:100%!important;height:100%!important;
+  max-width:none!important;object-fit:fill!important;
 }
 </style>
 </body>
