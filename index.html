@@ -2684,7 +2684,7 @@ html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-rev
 <main>
 <section id="dp-identity-stage" class="intro-stage" aria-label="Dan’s Daily Picks original gold D emblem">
   <div class="diamond-object-wrap">
-    <img class="d-frame-art" src="assets/diamond-emblem-transparent.svg?v=cutout1" alt="" aria-hidden="true" draggable="false" fetchpriority="high" decoding="async">
+    <img class="d-frame-art" src="assets/diamond-emblem-frame.svg?v=frame87" alt="" aria-hidden="true" draggable="false" fetchpriority="high" decoding="async">
     <div class="diamond-object">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
@@ -3988,6 +3988,18 @@ html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap 
 }
 @media(max-width:600px){
  html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap{width:min(94vw,540px)!important}
+}
+</style>
+
+
+<style id="dp-reference-frame-and-panels-v87">
+/* The D frame and all four faces now come from one identical source image. */
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > img.d-frame-art{
+ mix-blend-mode:screen!important;-webkit-mix-blend-mode:screen!important;
+ filter:none!important;background:transparent!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-front{
+ background-image:url("/assets/diamond-emblem-reference.webp?v=reference87")!important;
 }
 </style>
 
