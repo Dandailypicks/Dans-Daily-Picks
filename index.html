@@ -3913,137 +3913,83 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile
 
 
 
-<style id="dp-restore-visible-original-panels-v83">
-/* Restore the self-contained original sport artwork layers and the known visible
-   panel sizing. The previous v82 crop used SVGs with external nested PNG links. */
-#dp-identity-stage .diamond-object-wrap{aspect-ratio:653 / 668!important}
-#dp-identity-stage .diamond-object{position:relative!important;width:100%!important;height:100%!important;inset:auto!important;transform-style:preserve-3d!important;animation:emblemFloat3D 7.4s ease-in-out 1.15s infinite!important}
-#dp-identity-stage .diamond-object > button.hero-tile{position:absolute!important;margin:0!important;padding:0!important;overflow:visible!important}
-#dp-identity-stage .diamond-object > button.hero-tile.nfl{left:29.75%!important;top:8%!important;width:40.5%!important;height:39.6%!important}
-#dp-identity-stage .diamond-object > button.hero-tile.nhl{left:9.5%!important;top:27.8%!important;width:40.5%!important;height:39.6%!important}
-#dp-identity-stage .diamond-object > button.hero-tile.nba{left:50%!important;top:27.8%!important;width:40.5%!important;height:39.6%!important}
-#dp-identity-stage .diamond-object > button.hero-tile.mlb{left:29.75%!important;top:47.6%!important;width:40.5%!important;height:39.6%!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-inner{position:absolute!important;inset:0!important;transform-style:preserve-3d!important;transition:transform .82s cubic-bezier(.18,.78,.18,1)!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-front,
-#dp-identity-stage .diamond-object > button.hero-tile .tile-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-front img{display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;opacity:1!important;visibility:visible!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-back{transform:rotateY(180deg) translateZ(1px)!important}
-#dp-identity-stage .diamond-object > button.hero-tile.intro-turn .tile-inner,
-#dp-identity-stage .diamond-object > button.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important}
-</style>
 
-<style id="dp-exact-source-coordinate-panels-v84">
-/* Four interactive faces use exact 256x256 crops of the original 653x668 logo.
-   Their boxes are registered to the crop viewBoxes, not approximated by eye. */
-#dp-identity-stage .diamond-object-wrap{aspect-ratio:653 / 668!important}
-#dp-identity-stage .diamond-object{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;animation:none!important;pointer-events:none!important}
-#dp-identity-stage .diamond-object > button.hero-tile{
- position:absolute!important;display:block!important;box-sizing:border-box!important;
- width:calc(256 / 653 * 100%)!important;height:calc(256 / 668 * 100%)!important;
- margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- overflow:visible!important;transform:none!important;transform-origin:center!important;
- background:transparent!important;perspective:1400px!important;
-}
-#dp-identity-stage .diamond-object > button.hero-tile.nfl{left:calc(198 / 653 * 100%)!important;top:calc(10 / 668 * 100%)!important}
-#dp-identity-stage .diamond-object > button.hero-tile.nhl{left:calc(70 / 653 * 100%)!important;top:calc(138 / 668 * 100%)!important}
-#dp-identity-stage .diamond-object > button.hero-tile.nba{left:calc(326 / 653 * 100%)!important;top:calc(138 / 668 * 100%)!important}
-#dp-identity-stage .diamond-object > button.hero-tile.mlb{left:calc(198 / 653 * 100%)!important;top:calc(394 / 668 * 100%)!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-inner{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;transition:transform .82s cubic-bezier(.18,.78,.18,1)!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-front,
-#dp-identity-stage .diamond-object > button.hero-tile .tile-back{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;overflow:hidden!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-front img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:fill!important;opacity:1!important;visibility:visible!important}
-#dp-identity-stage .diamond-object > button.hero-tile .tile-back{transform:rotateY(180deg) translateZ(.8px)!important;-webkit-transform:rotateY(180deg) translateZ(.8px)!important}
-#dp-identity-stage .diamond-object > button.hero-tile.intro-turn .tile-inner,
-#dp-identity-stage .diamond-object > button.hero-tile.is-flipped .tile-inner{transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important}
-@media(prefers-reduced-motion:reduce){#dp-identity-stage .diamond-object > button.hero-tile .tile-inner{transition:none!important}}
-</style>
 
-<style id="dp-final-exact-diamond-alignment">
-/* Final high-specificity geometry override: register each interactive panel to
-   its exact 256px source crop in the 653x668 original emblem. */
+
+
+
+
+
+
+<style id="dp-reference-image-exact-panel-registration-v86">
+/* Source of truth: user's exact 653x668 reference artwork.
+   Each interactive panel displays the correct 272x272 source region. */
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap{
-  position:relative!important;
-  width:min(92vw,56svh,540px)!important;
-  max-width:540px!important;
-  height:auto!important;
-  aspect-ratio:653 / 668!important;
-  margin:0 auto!important;
-  padding:0!important;
+ position:relative!important;display:block!important;flex:none!important;
+ width:min(94vw,540px)!important;max-width:540px!important;height:auto!important;
+ aspect-ratio:653 / 668!important;margin:0 auto!important;padding:0!important;
+ overflow:visible!important;transform:none!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > img.d-frame-art{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:fill!important;opacity:1!important;visibility:visible!important;
+ z-index:1!important;pointer-events:none!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object{
-  position:absolute!important;
-  inset:0!important;
-  width:100%!important;
-  height:100%!important;
-  margin:0!important;
-  padding:0!important;
-  transform:none!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ margin:0!important;padding:0!important;transform:none!important;animation:none!important;
+ background:transparent!important;z-index:2!important;pointer-events:none!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile{
-  position:absolute!important;
-  display:block!important;
-  box-sizing:border-box!important;
-  width:39.2037%!important;
-  height:38.3234%!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  transform:none!important;
-  transform-origin:center!important;
-  overflow:visible!important;
+ position:absolute!important;display:block!important;box-sizing:border-box!important;
+ width:calc(272 / 653 * 100%)!important;height:calc(272 / 668 * 100%)!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+ transform:none!important;transform-origin:center!important;z-index:4!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nfl{
-  left:30.3216%!important;top:1.4970%!important;
+ left:calc(190 / 653 * 100%)!important;top:calc(48 / 668 * 100%)!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nhl{
-  left:10.7198%!important;top:20.6587%!important;
+ left:calc(54 / 653 * 100%)!important;top:calc(184 / 668 * 100%)!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nba{
-  left:49.9234%!important;top:20.6587%!important;
+ left:calc(326 / 653 * 100%)!important;top:calc(184 / 668 * 100%)!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.mlb{
-  left:30.3216%!important;top:58.9820%!important;
+ left:calc(190 / 653 * 100%)!important;top:calc(320 / 668 * 100%)!important;
 }
-html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-inner,
-html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-face{
-  position:absolute!important;
-  inset:0!important;
-  width:100%!important;
-  height:100%!important;
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-inner{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
 }
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-front,
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-back{
-  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
-  -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ clip-path:inherit!important;-webkit-clip-path:inherit!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
 }
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-front{
+ display:block!important;opacity:1!important;visibility:visible!important;
+ background-color:#000!important;
+ background-image:url("assets/diamond-emblem-reference.webp?v=reference86")!important;
+ background-repeat:no-repeat!important;
+ background-size:240.0735% 245.5882%!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nfl .tile-front{background-position:49.8688% 12.1212%!important}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nhl .tile-front{background-position:14.1732% 46.4646%!important}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.nba .tile-front{background-position:85.5643% 46.4646%!important}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile.mlb .tile-front{background-position:49.8688% 80.8081%!important}
 html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap > .diamond-object > button.hero-tile .tile-front img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  object-fit:fill!important;
+ display:none!important;
+}
+@media(max-width:600px){
+ html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap{width:min(94vw,540px)!important}
 }
 </style>
 
-<style id="dp-native-png-panel-render-fix-v85">
-/* Use the repository's original PNG panel artwork directly. This avoids the
-   nested SVG-embedded-image rendering path that can leave black panel faces. */
-html body #dp-identity-stage .hero-tile .tile-front,
-html body #dp-identity-stage .hero-tile .tile-front img{
-  display:block!important;
-  opacity:1!important;
-  visibility:visible!important;
-  background:transparent!important;
-  mix-blend-mode:normal!important;
-  -webkit-mix-blend-mode:normal!important;
-  filter:none!important;
-}
-html body #dp-identity-stage .hero-tile .tile-front img{
-  width:100%!important;height:100%!important;
-  max-width:none!important;object-fit:fill!important;
-}
-</style>
 </body>
 </html>
