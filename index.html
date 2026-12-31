@@ -2688,25 +2688,25 @@ html body .wrap main #dp-identity-stage .diamond-object>.hero-tile.mlb .tile-rev
     <div class="diamond-object">
       <button class="hero-tile nfl" type="button" data-league="NFL" aria-label="Flip the NFL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nfl.png?v=restore85" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="/assets/diamond-panel-nfl.svg?v=panel90" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NFL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nhl" type="button" data-league="NHL" aria-label="Flip the NHL square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nhl.png?v=restore85" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="/assets/diamond-panel-nhl.svg?v=panel90" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NHL</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile nba" type="button" data-league="NBA" aria-label="Flip the NBA square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-nba.png?v=restore85" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="/assets/diamond-panel-nba.svg?v=panel90" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">NBA</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
       <button class="hero-tile mlb" type="button" data-league="MLB" aria-label="Flip the MLB square to reveal Dan’s pick" aria-pressed="false">
         <span class="tile-inner">
-          <span class="tile-face tile-front"><img src="assets/diamond-mlb.png?v=restore85" alt="" draggable="false"></span>
+          <span class="tile-face tile-front"><img src="/assets/diamond-panel-mlb.svg?v=panel90" alt="" draggable="false"></span>
           <span class="tile-face tile-back"><span class="tile-back-content"><span class="tile-league">MLB</span><strong class="tile-pick">NO ACTIVE PICK</strong><span class="tile-market">NOT PUBLISHED</span><small class="tile-state">AWAITING DAN</small></span></span>
         </span>
       </button>
@@ -2775,61 +2775,65 @@ es:{officialCard:"LA CARTILLA",loading:"Cargando…",recordTitle:"RÉCORD DE DAN
 const STORE="ddp_diamond_v6";
 let heroAudioContext=null;
 function playHeroFlipSound(){
+ if(!soundEnabled)return;
+ const AudioCtor=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtor)return;
  try{
-  if(!soundEnabled)return;
-  const AudioCtor=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtor)return;
   heroAudioContext=heroAudioContext||new AudioCtor();
   const ctx=heroAudioContext;
-  // Resume is requested synchronously from the tile's pointer gesture.
-  // Schedule the 7A-1 sound immediately; awaiting resume here loses iOS Safari's gesture activation.
-  if(ctx.state!=="running"&&ctx.state!=="closed"){
-   const resume=ctx.resume();
-   if(resume&&typeof resume.catch==="function")resume.catch(function(){});
+  function schedule(){
+   if(ctx.state!=="running")return;
+   const start=ctx.currentTime+.012;
+   const master=ctx.createGain();
+   master.gain.setValueAtTime(.58,start);
+   master.gain.setValueAtTime(.58,start+.34);
+   master.gain.exponentialRampToValueAtTime(.0001,start+.58);
+   master.connect(ctx.destination);
+   // 7A-1 Clean Cut: the same smooth air sweep and crisp mechanical catch on EVERY flip.
+   const duration=.43,length=Math.floor(ctx.sampleRate*duration);
+   const buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
+   for(let i=0;i<length;i++){
+    const x=i/length,envelope=Math.max(0,Math.min(1,x/.10,(1-x)/.15));
+    samples[i]=(Math.random()*2-1)*envelope;
+   }
+   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),noiseGain=ctx.createGain();
+   noise.buffer=buffer;filter.type="bandpass";filter.Q.value=1.15;
+   filter.frequency.setValueAtTime(320,start);
+   filter.frequency.exponentialRampToValueAtTime(3600,start+.29);
+   filter.frequency.exponentialRampToValueAtTime(850,start+duration);
+   noiseGain.gain.setValueAtTime(.0001,start);
+   noiseGain.gain.linearRampToValueAtTime(.17,start+.17);
+   noiseGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+   noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);
+   noise.start(start);noise.stop(start+duration);
+   const hit=start+.36,osc=ctx.createOscillator(),tone=ctx.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(118,hit);
+   osc.frequency.exponentialRampToValueAtTime(52,hit+.085);
+   tone.gain.setValueAtTime(.0001,hit);
+   tone.gain.linearRampToValueAtTime(.13,hit+.006);
+   tone.gain.exponentialRampToValueAtTime(.0001,hit+.12);
+   osc.connect(tone);tone.connect(master);osc.start(hit);osc.stop(hit+.13);
+   const tick=ctx.createOscillator(),tickFilter=ctx.createBiquadFilter(),tickGain=ctx.createGain();
+   tick.type="triangle";tick.frequency.setValueAtTime(1650,hit);
+   tick.frequency.exponentialRampToValueAtTime(620,hit+.025);
+   tickFilter.type="highpass";tickFilter.frequency.value=950;
+   tickGain.gain.setValueAtTime(.0001,hit);
+   tickGain.gain.linearRampToValueAtTime(.055,hit+.003);
+   tickGain.gain.exponentialRampToValueAtTime(.0001,hit+.045);
+   tick.connect(tickFilter);tickFilter.connect(tickGain);tickGain.connect(master);
+   tick.start(hit);tick.stop(hit+.05);
+   window.setTimeout(function(){try{master.disconnect()}catch(e){}},700);
   }
-  const start=ctx.currentTime+.012;
-  const master=ctx.createGain();
-  master.gain.setValueAtTime(.58,start);
-  master.gain.setValueAtTime(.58,start+.34);
-  master.gain.exponentialRampToValueAtTime(.0001,start+.58);
-  master.connect(ctx.destination);
-  // 7A-1 Clean Cut: smooth rising air sweep, then one crisp mechanical catch.
-  const duration=.43,length=Math.floor(ctx.sampleRate*duration);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate),samples=buffer.getChannelData(0);
-  for(let i=0;i<length;i++){
-   const x=i/length;
-   const envelope=Math.max(0,Math.min(1,x/.10,(1-x)/.15));
-   samples[i]=(Math.random()*2-1)*envelope;
-  }
-  const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),noiseGain=ctx.createGain();
-  noise.buffer=buffer;filter.type="bandpass";filter.Q.value=1.15;
-  filter.frequency.setValueAtTime(320,start);
-  filter.frequency.exponentialRampToValueAtTime(3600,start+.29);
-  filter.frequency.exponentialRampToValueAtTime(850,start+duration);
-  noiseGain.gain.setValueAtTime(.0001,start);
-  noiseGain.gain.linearRampToValueAtTime(.17,start+.17);
-  noiseGain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);
-  noise.start(start);noise.stop(start+duration);
-  const hit=start+.36,osc=ctx.createOscillator(),tone=ctx.createGain();
-  osc.type="sine";osc.frequency.setValueAtTime(118,hit);
-  osc.frequency.exponentialRampToValueAtTime(52,hit+.085);
-  tone.gain.setValueAtTime(.0001,hit);
-  tone.gain.linearRampToValueAtTime(.13,hit+.006);
-  tone.gain.exponentialRampToValueAtTime(.0001,hit+.12);
-  osc.connect(tone);tone.connect(master);osc.start(hit);osc.stop(hit+.13);
-  const tick=ctx.createOscillator(),tickFilter=ctx.createBiquadFilter(),tickGain=ctx.createGain();
-  tick.type="triangle";tick.frequency.setValueAtTime(1650,hit);
-  tick.frequency.exponentialRampToValueAtTime(620,hit+.025);
-  tickFilter.type="highpass";tickFilter.frequency.value=950;
-  tickGain.gain.setValueAtTime(.0001,hit);
-  tickGain.gain.linearRampToValueAtTime(.055,hit+.003);
-  tickGain.gain.exponentialRampToValueAtTime(.0001,hit+.045);
-  tick.connect(tickFilter);tickFilter.connect(tickGain);tickGain.connect(master);
-  tick.start(hit);tick.stop(hit+.05);
-  window.setTimeout(function(){try{master.disconnect()}catch(e){}},700);
+  if(ctx.state==="running"){soundReady=true;schedule();updateSoundButton();return;}
+  const resume=ctx.resume();
+  if(resume&&typeof resume.then==="function")resume.then(function(){
+   if(ctx.state==="running"){soundReady=true;schedule();updateSoundButton();}
+  }).catch(function(){
+   soundReady=false;const button=document.getElementById("soundToggle");
+   if(button&&soundEnabled)button.textContent="SOUND BLOCKED · TAP SOUND ON";
+  });
  }catch(e){
-  const button=document.getElementById("soundToggle");
+  soundReady=false;const button=document.getElementById("soundToggle");
   if(button&&soundEnabled)button.textContent="SOUND BLOCKED · TAP SOUND ON";
  }
 }
@@ -2909,7 +2913,8 @@ function resultOf(p){const v=String(p.result||p.outcome||"pending").toLowerCase(
 
 const ESPN_PATHS={NBA:"basketball/nba",NFL:"football/nfl",MLB:"baseball/mlb",NHL:"hockey/nhl"};
 const espnResultCache={};
-let soundEnabled=localStorage.getItem(STORE+"_sound")!=="off";
+const SOUND_PREF=STORE+"_sound_v2";
+let soundEnabled=localStorage.getItem(SOUND_PREF)!=="off";
 let soundReady=false;
 let pendingAudioCelebration=false;
 let celebrationTimer=null;
@@ -3426,7 +3431,8 @@ async function playSoundTest(){
  if(!AudioCtor)throw new Error("Web Audio is not supported.");
  heroAudioContext=heroAudioContext||new AudioCtor();
  const ctx=heroAudioContext;
- const resume=ctx.state==="suspended"?ctx.resume():Promise.resolve();
+ if(ctx.state!=="running")await ctx.resume();
+ if(ctx.state!=="running")throw new Error("Audio context did not start.");
  const master=ctx.createGain();master.gain.value=.22;master.connect(ctx.destination);
  [660,880].forEach(function(frequency,index){
   const start=ctx.currentTime+.035+index*.19;
@@ -3437,13 +3443,12 @@ async function playSoundTest(){
   gain.gain.exponentialRampToValueAtTime(.0001,start+.15);
   osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+.16);
  });
- await resume;
- if(ctx.state!=="running")throw new Error("Audio context did not start.");
+ window.setTimeout(function(){try{master.disconnect()}catch(e){}},600);
 }
 $("soundToggle").addEventListener("click",async function(){
  if(!soundReady){soundReady=true;soundEnabled=true;}
  else{soundEnabled=!soundEnabled;}
- localStorage.setItem(STORE+"_sound",soundEnabled?"on":"off");
+ localStorage.setItem(SOUND_PREF,soundEnabled?"on":"off");
  if(soundEnabled){
   try{await playSoundTest();updateSoundButton();}
   catch(error){soundReady=false;const button=$("soundToggle");if(button)button.textContent="SOUND BLOCKED · TAP AGAIN";return;}
@@ -4070,5 +4075,97 @@ html body .wrap main #dp-identity-stage .diamond-object > button.hero-tile .tile
  background-image:url("/assets/diamond-emblem-reference.webp?v=reference89")!important;
 }
 </style>
+
+<style id="dp-exact-original-diamonds-and-repeatable-audio-v90">
+/* Geometry copied from the supplied 653 x 668 master emblem.
+   Each panel is its own 272 x 272 diamond; no shared rotated parent. */
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap{
+ position:relative!important;
+ width:min(94vw,680px)!important;
+ max-width:680px!important;
+ aspect-ratio:653/668!important;
+ height:auto!important;
+ overflow:visible!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;
+ transform:none!important;-webkit-transform:none!important;
+ transform-origin:center!important;
+ animation:none!important;overflow:visible!important;
+ background:transparent!important;pointer-events:none!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile{
+ position:absolute!important;
+ display:block!important;box-sizing:border-box!important;
+ width:calc(272 / 653 * 100%)!important;
+ height:calc(272 / 668 * 100%)!important;
+ min-width:0!important;min-height:0!important;
+ max-width:none!important;max-height:none!important;
+ padding:0!important;margin:0!important;border:0!important;
+ transform:none!important;-webkit-transform:none!important;
+ overflow:visible!important;background:transparent!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ perspective:1200px!important;z-index:3!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile.nfl{
+ left:calc(190 / 653 * 100%)!important;top:calc(48 / 668 * 100%)!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile.nhl{
+ left:calc(54 / 653 * 100%)!important;top:calc(184 / 668 * 100%)!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile.nba{
+ left:calc(326 / 653 * 100%)!important;top:calc(184 / 668 * 100%)!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap>.diamond-object>button.hero-tile.mlb{
+ left:calc(190 / 653 * 100%)!important;top:calc(320 / 668 * 100%)!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-inner{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;transform:rotateY(0deg)!important;
+ -webkit-transform:rotateY(0deg)!important;
+ transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+ transition:transform 1.05s cubic-bezier(.2,.72,.18,1)!important;
+ -webkit-transition:-webkit-transform 1.05s cubic-bezier(.2,.72,.18,1)!important;
+ animation:none!important;-webkit-animation:none!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile.is-flipped .tile-inner{
+ transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-face{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;overflow:hidden!important;
+ clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ -webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)!important;
+ backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
+ opacity:1!important;visibility:visible!important;pointer-events:none!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-front{
+ transform:translateZ(1px)!important;-webkit-transform:translateZ(1px)!important;
+ background:#050505!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-front img{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:fill!important;mix-blend-mode:normal!important;
+ filter:none!important;opacity:1!important;visibility:visible!important;
+}
+html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-back{
+ transform:rotateY(180deg) translateZ(1px)!important;
+ -webkit-transform:rotateY(180deg) translateZ(1px)!important;
+ background:#050505!important;
+}
+@media(max-width:600px){
+ html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap{
+  width:min(94vw,680px)!important;max-width:680px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body .wrap main section#dp-identity-stage.intro-stage .diamond-object-wrap .hero-tile .tile-inner{
+  transition:none!important;-webkit-transition:none!important;
+ }
+}
+</style>
+
 </body>
 </html>
